@@ -87,3 +87,5 @@ $cbm.CompileFile('/PageName.aspx')
 | `PracticeHistory.aspx` | `.prh-*` | Hero + Profile Strip + KPI + DataTables.net (`#tbPracticeHistory`) + ปุ่มกรองปีการศึกษา |
 | `StudentSeniorProject.aspx` | `.spj-*` | บันทึกโครงการปริญญานิพนธ์ (ชื่อไทย/อังกฤษ + อ.ที่ปรึกษาหลัก/ร่วม + รายบุคคล/รายกลุ่ม) sync `Students.SeniorProjectID` |
 | `ResultPage.aspx` | `.res-*` | การ์ดแจ้งผลลัพธ์ตรงกลาง เปลี่ยนสี/ไอคอนอัตโนมัติตามสถานะ (สำเร็จ/เตือน/จำกัดสิทธิ์) |
+| `Site.Master` | `.ppep-*` (`css/ppep-layout.css`) | ธีม Shell ทันสมัย (Topbar สีชมพูจุฬาฯ + Sidebar เขียวเข้ม + ย้ายโปรไฟล์ผู้ใช้เป็น Dropdown มุมขวาบน) |
+| `StudentEmployment.aspx` | `.emp-*` | บันทึกข้อมูลการได้งานทำครั้งที่ 1 (รอบคณะ) ตามข้อ 3.3 พร้อม conditional sections และ JSON snapshot สำหรับ Recheck ใน CU-PFIS |

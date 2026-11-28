@@ -15,7 +15,6 @@
     </RootNamespace>
     <AssemblyName>BigLion.Chula.PPS</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <CodePage>65001</CodePage>
     <MyType>Custom</MyType>
     <UseIISExpress>true</UseIISExpress>
     <FileUpgradeFlags>
@@ -223,8 +222,10 @@
     <Content Include="PC2_StudentSelection.aspx" />
     <Content Include="Student.aspx" />
     <Content Include="StudentCert.aspx" />
+    <Content Include="StudentEmployment.aspx" />
     <Content Include="StudentPrintCert.aspx" />
     <Content Include="PC2_Subject.aspx" />
+    <Content Include="StudentSeniorProject.aspx" />
     <Content Include="SupervisionPlan.aspx" />
     <Content Include="SupervisorSelect.aspx" />
     <Content Include="TimelineSetting.aspx" />
@@ -289,9 +290,12 @@
     <Content Include="Student_Bio.aspx" />
     <Content Include="Person_Reg.aspx" />
     <Content Include="PracticeHistory.aspx" />
-    <Content Include="StudentSeniorProject.aspx" />
     <Content Include="StudentAchievement.aspx" />
     <Content Include="StudentAchievementModify.aspx" />
+    <Content Include="css\ppep-default.css" />
+    <Content Include="css\ppep-home.css" />
+    <Content Include="css\ppep-location.css" />
+    <Content Include="css\ppep-preceptor.css" />
     <Content Include="css\student-achievement.css" />
     <Content Include="Reports\printStudentBio.aspx" />
     <Content Include="ResultPage.aspx" />
@@ -374,6 +378,8 @@
     <Compile Include="BasePage.vb">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Controllers\StudentEmploymentController.vb" />
+    <Compile Include="Controllers\StudentSeniorProjectController.vb" />
     <Compile Include="Models\PersonInfo.vb" />
     <Compile Include="PC2_Report.aspx.designer.vb">
       <DependentUpon>PC2_Report.aspx</DependentUpon>
@@ -781,6 +787,13 @@
       <DependentUpon>StudentCert.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="StudentEmployment.aspx.designer.vb">
+      <DependentUpon>StudentEmployment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StudentEmployment.aspx.vb">
+      <DependentUpon>StudentEmployment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="StudentPrintCert.aspx.designer.vb">
       <DependentUpon>StudentPrintCert.aspx</DependentUpon>
     </Compile>
@@ -793,6 +806,13 @@
     </Compile>
     <Compile Include="PC2_Subject.aspx.vb">
       <DependentUpon>PC2_Subject.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentSeniorProject.aspx.designer.vb">
+      <DependentUpon>StudentSeniorProject.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StudentSeniorProject.aspx.vb">
+      <DependentUpon>StudentSeniorProject.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="SupervisionPlan.aspx.designer.vb">
@@ -1239,7 +1259,6 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controllers\StudentAchievementController.vb" />
-    <Compile Include="Controllers\StudentSeniorProjectController.vb" />
     <Compile Include="PracticeHistory.aspx.designer.vb">
       <DependentUpon>PracticeHistory.aspx</DependentUpon>
     </Compile>
@@ -1259,13 +1278,6 @@
     </Compile>
     <Compile Include="StudentAchievementModify.aspx.vb">
       <DependentUpon>StudentAchievementModify.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="StudentSeniorProject.aspx.designer.vb">
-      <DependentUpon>StudentSeniorProject.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="StudentSeniorProject.aspx.vb">
-      <DependentUpon>StudentSeniorProject.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Reports\printStudentBio.aspx.designer.vb">

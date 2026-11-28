@@ -1,12 +1,14 @@
-﻿Public Class Home
+Public Class Home
     Inherits System.Web.UI.Page
     Dim dt As New DataTable
     Dim ctlT As New StudentController
     Dim ctlU As New UserController
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 
-        If Request.Cookies("Username").Value Is Nothing Then
-            Response.Redirect("Default.aspx?logout=YES")
+        Dim userCookie As HttpCookie = Request.Cookies("Username")
+        If userCookie Is Nothing OrElse String.IsNullOrWhiteSpace(userCookie.Value) Then
+            Response.Redirect("Default.aspx", True)
+            Exit Sub
         End If
 
         If Not IsPostBack Then

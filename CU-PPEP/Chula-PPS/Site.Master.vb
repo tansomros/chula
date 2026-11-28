@@ -1,31 +1,32 @@
-﻿Imports System.IO
+Imports System.IO
 Imports Newtonsoft.Json
 Public Class Site
     Inherits System.Web.UI.MasterPage
 
     Dim dt As New DataTable
 
+    Protected Sub Page_Init(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Init
+        Dim userCookie As HttpCookie = Request.Cookies("Username")
+        Dim uidCookie As HttpCookie = Request.Cookies("UserID")
+
+        If userCookie Is Nothing OrElse String.IsNullOrWhiteSpace(userCookie.Value) OrElse
+           uidCookie Is Nothing OrElse String.IsNullOrWhiteSpace(uidCookie.Value) Then
+            Response.Cache.SetCacheability(HttpCacheability.NoCache)
+            Response.Cache.SetNoStore()
+            Response.Redirect("~/Default.aspx", True)
+            Exit Sub
+        End If
+
+        Response.Cache.SetCacheability(HttpCacheability.NoCache)
+        Response.Cache.SetNoStore()
+        Response.Cache.SetExpires(DateTime.UtcNow.AddMinutes(-1))
+    End Sub
+
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
-        'If Request.Cookies("RoleID") = isShopAccess Then
-        '    hlnkUserName.NavigateUrl = "LocationsEdit.aspx?id=" & Request.Cookies("LocationID").Value
-        'Else
-        '    hlnkUserName.NavigateUrl = "#"
-        'End If
-
-        'Dim userCookie As HttpCookie = Request.Cookies("Username")
-
-        'If userCookie Is Nothing OrElse String.IsNullOrEmpty(userCookie.Value) Then
-        '    Response.Redirect("Default.aspx?logout=YES")
-        'End If
-
-
-        'If Request.Cookies("Username").Value Is Nothing Then
-        '    Response.Redirect("Default.aspx?logout=YES")
-        'End If
-
         If Not IsPostBack Then
 
-            If Request.Cookies("LANG").Value.ToLower() = "en" Then
+            Dim langCookie As HttpCookie = Request.Cookies("LANG")
+            If langCookie IsNot Nothing AndAlso String.Equals(String.Concat(langCookie.Value).Trim(), "en", StringComparison.OrdinalIgnoreCase) Then
                 lblProgramName.Text = "Pharmacy Professional Experience Practice, "
                 lblFacultyName.Text = "Faculty of Pharmacy, Chulalongkorn University"
                 lblFooterName.Text = "Office of Professional Experience Program, Faculty of Pharmacy, Chulalongkorn University"

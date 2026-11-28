@@ -1,4 +1,4 @@
-﻿Imports System.Net.Mail
+Imports System.Net.Mail
 Public Class _Default
     Inherits System.Web.UI.Page
 
@@ -11,39 +11,54 @@ Public Class _Default
         Dim jsString As String = "if ((event.which && event.which == 13) || (event.keyCode && event.keyCode == 13)) {document.forms[0].all['" + cmdLogin.ClientID + "'].click();return false;} else return true; "
         txtPassword.Attributes.Add("onkeydown", jsString)
 
-        If Request("logout") = "YES" Then
-            Session.Contents.RemoveAll()
-
-            'For Each key As String In Request.Cookies.AllKeys
-            '    Dim cookie As New HttpCookie(key)
-            '    cookie.Expires = DateTime.Now.AddDays(-1)
-            '    Response.Cookies.Add(cookie)
-            'Next
-
-            Session.Clear()
-            Session.Abandon()
-
-
+        If Not IsPostBack AndAlso String.Equals(String.Concat(Request("logout")).Trim(), "YES", StringComparison.OrdinalIgnoreCase) Then
+            ClearAllSessionAndCookies()
+            Response.Redirect("Default.aspx", False)
+            Context.ApplicationInstance.CompleteRequest()
+            Exit Sub
         End If
 
         If Not IsPostBack Then
-            ' ModalPopupExtender1.Hide()
-            lblVersion.Text = "3.0.0"
-            If Request("logout") = "YES" Then
-                'For Each key As String In Request.Cookies.AllKeys
-                '    Dim cookie As New HttpCookie(key)
-                '    cookie.Expires = DateTime.Now.AddDays(-1)
-                '    Response.Cookies.Add(cookie)
-                'Next
-
-                Session.Clear()
-                Session.Abandon()
-            End If
             LoadNewsToGrid()
             'SendAlertPreceptor()
             LoadUserOnline()
             txtUserName.Focus()
         End If
+    End Sub
+
+    Private Sub ClearAllSessionAndCookies()
+        Session.Contents.RemoveAll()
+        Session.Clear()
+        Session.Abandon()
+
+        Dim cookieNames As New System.Collections.Generic.HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+        If Request.Cookies IsNot Nothing Then
+            For Each key As String In Request.Cookies.AllKeys
+                If Not String.IsNullOrEmpty(key) Then
+                    cookieNames.Add(key)
+                End If
+            Next
+        End If
+
+        Dim knownCookies() As String = {
+            "UserID", "Username", "NameOfUser", "UserProfileID", "ProfileID", "LocationID",
+            "ROLE_STD", "ROLE_TCH", "ROLE_ADV", "ROLE_PCT", "ROLE_ADM", "ROLE_SPA", "ROLE_CO1",
+            "EDUYEAR", "ASSMYEAR", "LANG", "ASP.NET_SessionId"
+        }
+        For Each name As String In knownCookies
+            cookieNames.Add(name)
+        Next
+
+        For Each name As String In cookieNames
+            Dim expiredCookie As New HttpCookie(name, "")
+            expiredCookie.Expires = DateTime.UtcNow.AddDays(-1)
+            expiredCookie.Path = "/"
+            Response.Cookies.Set(expiredCookie)
+        Next
+
+        Response.Cache.SetCacheability(HttpCacheability.NoCache)
+        Response.Cache.SetNoStore()
+        Response.Cache.SetExpires(DateTime.UtcNow.AddMinutes(-1))
     End Sub
 
     Private Sub SendAlertPreceptor()
@@ -339,10 +354,10 @@ Public Class _Default
             '    Case 4 'Admin
             'Response.Redirect("Home.aspx")
 
-            If acc.User_CheckPolicyAccept(StrNull2Zero(Request.Cookies("userid").Value)) = "Y" Then
+            If acc.User_CheckPolicyAccept(StrNull2Zero(ckUserID.Value)) = "Y" Then
                 If Not Request("p") Is Nothing Then
                     Session("AssessorRoleID") = "P"
-                    Session("AssessorUID") = Request.Cookies("ProfileID").Value
+                    Session("AssessorUID") = ckProfileID.Value
                     Response.Redirect("AssesseeList.aspx?ActionType=3&p=a&ph=" & Request("ph") & "&lid=" & Request("lid") & "&u=" & Request("u"))
                 Else
                     Response.Redirect("Home.aspx?m=h")
@@ -350,7 +365,7 @@ Public Class _Default
             Else
                 If Not Request("p") Is Nothing Then
                     Session("AssessorRoleID") = "P"
-                    Session("AssessorUID") = Request.Cookies("ProfileID").Value
+                    Session("AssessorUID") = ckProfileID.Value
                     Response.Redirect("AssesseeList.aspx?ActionType=3&p=a&ph=" & Request("ph") & "&lid=" & Request("lid") & "&u=" & Request("u"))
                 Else
                     Response.Redirect("PrivacyPolicy.aspx?p=log")

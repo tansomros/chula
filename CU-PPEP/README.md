@@ -247,7 +247,7 @@ ds = SqlHelper.ExecuteDataset(ConnectionString, CommandType.Text, SQL)
 ### Database Table Naming Convention (`chula_pps`)
 
 - New tables created in `chula_pps` **must NOT use a `PFIS_` prefix**.
-- Name new tables in clean `PascalCase` matching existing `chula_pps` domain tables (e.g., `dbo.StudentAchievements`, `dbo.StudentProfileExt`, `dbo.StudentLicenseResults`, `dbo.StudentEmploymentRound1`), and always use parameterized `SqlCommand` queries.
+- Name new tables in clean `PascalCase` matching existing `chula_pps` domain tables (e.g., `dbo.StudentAchievements`, `dbo.StudentProfileExt`, `dbo.StudentLicenseResults`, `dbo.StudentEmployment`), and always use parameterized `SqlCommand` queries.
 
 ---
 

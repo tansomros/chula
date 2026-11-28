@@ -87,11 +87,13 @@ Public Class ReportConditionBySubject
     End Sub
 
     Private Sub LoadYearToDDL()
-        Dim y As Integer = StrNull2Zero(DisplayYear(ctlCs.GET_DATE_SERVER))
+        Dim y As Integer = StrNull2Zero(ctlCs.GET_DATE_SERVER.Year)
         Dim LastRow As Integer
         dt = ctlCs.Courses_GetYearByLang(Request.Cookies("LANG").Value)
         LastRow = dt.Rows.Count - 1
-
+        If Request.Cookies("LANG").Value.ToLower() = "th" Then
+            y = y + 543
+        End If
         If dt.Rows.Count > 0 Then
             With ddlYear
                 .Enabled = True

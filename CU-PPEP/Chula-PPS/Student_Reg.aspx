@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Student_Reg.aspx.vb" Inherits=".Student_Reg" %>
+<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Student_Reg.aspx.vb" Inherits=".Student_Reg" %>
 
 <%@ Register Assembly="FUA" Namespace="Subgurim.Controles" TagPrefix="cc1" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc2" %>
@@ -242,10 +242,10 @@
          <label>รอบสมัครเข้าศึกษา</label>
          <asp:DropDownList ID="ddlAdmissionRound" runat="server" CssClass="form-control select2">
              <asp:ListItem Text="-- กรุณาเลือก --" Value="" />
-             <asp:ListItem Text="รอบ Portfolio" Value="" disabled="true" style="font-weight:bold" />
+             <asp:ListItem Text="รอบ Portfolio" Value="_grp_portfolio" disabled="true" style="font-weight:bold" />
              <asp:ListItem Text="  - Port โอลิมปิกวิชาการ" Value="1" />
              <asp:ListItem Text="  - Port ภาษาอังกฤษ" Value="2" />
-             <asp:ListItem Text="รอบ Quota" Value="" disabled="true" style="font-weight:bold" />
+             <asp:ListItem Text="รอบ Quota" Value="_grp_quota" disabled="true" style="font-weight:bold" />
              <asp:ListItem Text="  - Quota สาธิตจุฬาฯ" Value="3" />
              <asp:ListItem Text="  - Quota กีฬาชาติ" Value="4" />
              <asp:ListItem Text="  - Quota จุฬาชนบท" Value="5" />

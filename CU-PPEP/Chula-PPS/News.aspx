@@ -1,135 +1,122 @@
-﻿<%@ Page Title="Forgot Password" Language="vb"  AutoEventWireup="false"  CodeBehind="News.aspx.vb" Inherits=".News" %>
-
+<%@ Page Title="รายละเอียดข่าวประชาสัมพันธ์" Language="vb" AutoEventWireup="false" CodeBehind="News.aspx.vb" Inherits=".News" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=windows-874" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</title>
-    <link rel="icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">  
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>รายละเอียดข่าวประชาสัมพันธ์ — ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
 
-<link rel="stylesheet" type="text/css" href="css/loginstyles.css">
-<link rel="stylesheet" type="text/css" href="css/uidialog.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="components/bootstrap/dist/css/bootstrap.min.css"> 
-  <link rel="stylesheet" href="components/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="components/Ionicons/css/ionicons.min.css">
-  <link rel="stylesheet" href="css/Login.min.css">
-  <link rel="stylesheet" href="css/skins/_all-skins.min.css">  
+    <link rel="stylesheet" href="components/bootstrap/dist/css/bootstrap.min.css?v=2" />
+    <link rel="stylesheet" href="components/font-awesome/css/font-awesome.min.css?v=2" />
+    <link rel="stylesheet" href="css/ppep-default.css?v=6" />
 
-     <link  href="css/royalslider.css" rel="stylesheet" type="text/css" media="all"> 
- <link  href="css/rs-minimal-white.css" rel="stylesheet" type="text/css" media="all"> 
-
-     
-<!-- JS -->
-<script type="text/javascript" src="css/jquery-1.6.3.min.js"></script>
-
+    <script src="components/jquery/dist/jquery.min.js"></script>
+    <script src="components/bootstrap/dist/js/bootstrap.min.js"></script>
 </head>
+<body>
+    <form id="form1" name="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
 
-<body class="hold-transition skin-blue sidebar-mini">
- 
-<form id="form1" name="form1"  runat="server">
+        <div class="login-portal">
 
- <asp:ScriptManager ID="ScriptManager1" runat="server">
-        </asp:ScriptManager>
-  
-    
-<div class="wrapper">
+            <!-- ==================== TOP BRAND BAR ==================== -->
+            <header class="login-topbar">
+                <div class="login-topbar-inner">
+                    <a href="Default.aspx" class="login-brand">
+                        <span class="login-brand-badge">
+                            <img src="images/chulalogo-w.png" alt="Chulalongkorn University" class="login-brand-logo" />
+                        </span>
+                        <div class="login-brand-copy">
+                            <div class="login-brand-title">
+                                <span>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ</span>
+                                <span class="login-brand-pill">Chula-PPEP</span>
+                            </div>
+                            <div class="login-brand-sub">
+                                คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย · Pharmacy Professional Experience Practice
+                            </div>
+                        </div>
+                    </a>
 
-  <header class="main-header">    
-    <a href="#" class="logo">
-    <span class="logo-mini"><b>PPEP</b></span>
-    <span class="logo-lg"><b>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ</b></span>
-    </a>
-    <nav class="navbar navbar-static-top">     
-        <div class="slk-header" >
-            <span  class="header-mini">ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ </span>
-           <span  class="header-full">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</span>
+                    <div class="login-topbar-actions">
+                        <a href="NewsAll.aspx" class="login-top-link">
+                            <i class="fa fa-bullhorn"></i> ข่าวทั้งหมด
+                        </a>
+                        <a href="javascript:window.close();" class="login-top-link">
+                            <i class="fa fa-times"></i> ปิดหน้านี้
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==================== ARTICLE CONTENT ==================== -->
+            <main class="newsdetail-main">
+                <div class="newsdetail-breadcrumb">
+                    <div class="newsdetail-crumb-links">
+                        <a href="Default.aspx"><i class="fa fa-home"></i> หน้าหลัก</a>
+                        <span>/</span>
+                        <a href="NewsAll.aspx">ข่าวประชาสัมพันธ์ทั้งหมด</a>
+                        <span>/</span>
+                        <span>รายละเอียดประกาศ</span>
+                    </div>
+                    <button type="button" class="portal-btn-outline" onclick="window.print();">
+                        <i class="fa fa-print"></i> พิมพ์ประกาศ
+                    </button>
+                </div>
+
+                <article class="login-card login-card-pink">
+                    <div class="newsdetail-header">
+                        <div class="newsdetail-meta-row">
+                            <span class="newsdetail-tag">
+                                <i class="fa fa-bullhorn"></i> ข่าวประชาสัมพันธ์
+                            </span>
+                            <span class="newsdetail-date">
+                                <i class="fa fa-calendar-o"></i>
+                                วันที่ประกาศ: <asp:Label ID="lblDate" runat="server"></asp:Label>
+                            </span>
+                        </div>
+                        <h1 class="newsdetail-title">
+                            <asp:Label ID="lblTitle" runat="server"></asp:Label>
+                        </h1>
+                    </div>
+
+                    <div class="newsdetail-body">
+                        <asp:Label ID="lblContent" runat="server"></asp:Label>
+                    </div>
+
+                    <div class="newsdetail-footer">
+                        <a href="NewsAll.aspx" class="portal-btn-outline">
+                            <i class="fa fa-arrow-left"></i> ดูข่าวประชาสัมพันธ์ทั้งหมด
+                        </a>
+                        <a href="Default.aspx" class="portal-btn-outline">
+                            <i class="fa fa-home"></i> กลับหน้าหลักระบบ
+                        </a>
+                    </div>
+                </article>
+            </main>
+
+            <!-- ==================== MODERN FOOTER ==================== -->
+            <footer class="login-footer">
+                <div class="login-footer-inner">
+                    <div>
+                        <div class="login-footer-org">หน่วยฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</div>
+                        <div>254 ถนนพญาไท เขตปทุมวัน กรุงเทพมหานคร 10330 · โทรศัพท์ 02-218-8450-1 · โทรสาร 02-218-8450</div>
+                    </div>
+                    <div class="login-footer-meta">
+                        <div><strong>Copyright &copy; 2018-2020</strong> <a href="http://www.tansomros.com" target="_blank" style="color: #008749;">tansomros</a>. All rights reserved.</div>
+                        <div><strong>Version</strong> <asp:Label ID="lblVersion" runat="server" Text="4.0.0"></asp:Label> &nbsp;&middot;&nbsp; <strong>Release</strong> 2027.01.01</div>
+                    </div>
+                </div>
+            </footer>
+
         </div>
-    </nav>
-  </header>
-
-
-
-  <div class="contentCPA">
-   
-    <!-- Main content -->
-<section class="content">  
-
-     <div class="box box-pink">
-
-            <div class="box-header">
-              <i class="fa fa-info-circle"></i>
-
-              <h3 class="box-title">Announcement News</h3>
-             
-                 <div class="box-tools pull-right">
-                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                </button>
-                <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
-              </div>                                 
-            </div>
-            <div class="box-body"> 
-      <table border="0" cellpadding="0" cellspacing="2" width="100%">
- <tr><td align="center" valign="top" class="News_Headline">
-<asp:Label ID="lblTitle" runat="server"></asp:Label>                                  </td>
-                            </tr>
-                              <tr>
-                                <td align="center" valign="top">
-                                  <asp:Label ID="lblContent" runat="server" Width="1000px"></asp:Label>                                  </td>
-                            </tr>
-                    </table>         
- </div>
-            <div class="box-footer clearfix">
-            <table border="0" cellspacing="2" cellpadding="0">
-                                    <tr>
-                                      <td>&nbsp;Announcement date :</td>
-                                      <td>
-                                          <asp:Label ID="lblDate" runat="server"></asp:Label>
-                                        </td>
-                                    </tr>
-                                  </table>
-            </div>
-          </div>                   
-     </section>
-    <!-- /.content -->
-
-</div>
-  <!-- /.content-wrapper -->
-  <footer class="main-footer-login">
-       <div class="pull-right hidden-xs">
-       <strong>Copyright &copy; 2018-2020 <a href="http://www.tansomros.com">tansomros</a>.</strong> All rights
-    reserved.
-       <br />     <b>Version</b> <asp:Label ID="lblVersion" runat="server" Text="2.0.0"></asp:Label>&nbsp;&nbsp;<b>Release</b> 2018.10.01
-    </div>
-       
-
-      <b>หน่วยฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</b>
-        <br />254 ถนนพญาไท เขตปทุมวัน กรุงเทพมหานคร 10330
-          โทรศัพท์  02-218-8450-1 โทรสาร 02-218-8450
-    
-  </footer>
-  
-</div>
-<!-- ./wrapper --> 
-
-
-
-</form>
-
-
-    
-<script src="components/jquery/dist/jquery.min.js"></script>
-<script src="components/jquery-ui/jquery-ui.min.js"></script>
-<script src="components/bootstrap/dist/js/bootstrap.min.js"></script>
-<script src="js/adminlte.min.js"></script>
-
-<!-- Slimscroll -->
-<script src="components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-
+    </form>
 </body>
 </html>

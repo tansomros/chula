@@ -86,15 +86,6 @@ Partial Public Class Home
     Protected WithEvents lblMember8 As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''grdData control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents grdData As Global.System.Web.UI.WebControls.GridView
-
-    '''<summary>
     '''HyperLink2 control.
     '''</summary>
     '''<remarks>
@@ -104,22 +95,13 @@ Partial Public Class Home
     Protected WithEvents HyperLink2 As Global.System.Web.UI.WebControls.HyperLink
 
     '''<summary>
-    '''lblVPNUser control.
+    '''grdData control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblVPNUser As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''lblVPNPass control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblVPNPass As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents grdData As Global.System.Web.UI.WebControls.GridView
 
     '''<summary>
     '''dtlMember control.

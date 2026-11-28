@@ -93,6 +93,9 @@ Public Class Student_Bio
 
 
                 lblAdvisorName.Text = String.Concat(.Item("AdvisorName"))
+                If dt.Columns.Contains("AdmissionRound") Then
+                    lblAdmissionRound.Text = FormatAdmissionRound(String.Concat(.Item("AdmissionRound")).Trim())
+                End If
 
 
                 lblFather_FirstName.Text = DBNull2Str(.Item(objStd.tblField(objStd.fldPos.f16_Father_FirstName).fldName))
@@ -205,6 +208,7 @@ Public Class Student_Bio
         lblMinorName.Text = ""
         'lblSubMinorName.Text = ""
         lblAdvisorName.Text = ""
+        lblAdmissionRound.Text = ""
         lblGPAX.Text = ""
         lblEmail.Text = ""
         lblBirthDate.Text = ""
@@ -250,6 +254,21 @@ Public Class Student_Bio
 
         ' cmdPrint.Visible = False
     End Sub
+
+    Private Shared Function FormatAdmissionRound(ByVal code As String) As String
+        Select Case code
+            Case "1" : Return "รอบ Portfolio — Port โอลิมปิกวิชาการ"
+            Case "2" : Return "รอบ Portfolio — Port ภาษาอังกฤษ"
+            Case "3" : Return "รอบ Quota — Quota สาธิตจุฬาฯ"
+            Case "4" : Return "รอบ Quota — Quota กีฬาชาติ"
+            Case "5" : Return "รอบ Quota — Quota จุฬาชนบท"
+            Case "6" : Return "รอบ Quota — Quota มหาดไทย"
+            Case "7" : Return "รอบ Quota — Quota กำเนิดวิทย์"
+            Case "8" : Return "รอบ กสพท."
+            Case "99" : Return "อื่นๆ"
+            Case Else : Return code
+        End Select
+    End Function
 
 
     'Protected Sub cmdEdit_Click(sender As Object, e As EventArgs) Handles cmdEdit.Click

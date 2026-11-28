@@ -14,13 +14,31 @@ Option Explicit On
 Partial Public Class AssesseeEvaluationGroup
 
     '''<summary>
-    '''picStudent control.
+    '''lblYearEn control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents picStudent As Global.System.Web.UI.WebControls.Image
+    Protected WithEvents lblYearEn As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''lblYear control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblYear As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''lblAssessorRole control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblAssessorRole As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''hdAssessmentID control.
@@ -48,6 +66,15 @@ Partial Public Class AssesseeEvaluationGroup
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents hdPhaseID As Global.System.Web.UI.WebControls.HiddenField
+
+    '''<summary>
+    '''picStudent control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents picStudent As Global.System.Web.UI.WebControls.Image
 
     '''<summary>
     '''lblCode control.
@@ -84,24 +111,6 @@ Partial Public Class AssesseeEvaluationGroup
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblMajorName As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''lblYearEn control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblYearEn As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''lblYear control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblYear As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''lblSubjectCode control.
@@ -147,15 +156,6 @@ Partial Public Class AssesseeEvaluationGroup
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblLocationID As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''lblAssessorRole control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblAssessorRole As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
     '''txtAssessorName control.
@@ -221,6 +221,15 @@ Partial Public Class AssesseeEvaluationGroup
     Protected WithEvents txtComment As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''cmdBack control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdBack As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
     '''cmdSave control.
     '''</summary>
     '''<remarks>
@@ -237,13 +246,4 @@ Partial Public Class AssesseeEvaluationGroup
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdSend As Global.System.Web.UI.WebControls.Button
-
-    '''<summary>
-    '''cmdBack control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cmdBack As Global.System.Web.UI.WebControls.Button
 End Class

@@ -12,7 +12,7 @@ Option Explicit On
 
 
 Partial Public Class _Default
-    
+
     '''<summary>
     '''form2 control.
     '''</summary>
@@ -21,7 +21,7 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents form2 As Global.System.Web.UI.HtmlControls.HtmlForm
-    
+
     '''<summary>
     '''ScriptManager2 control.
     '''</summary>
@@ -30,7 +30,7 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ScriptManager2 As Global.System.Web.UI.ScriptManager
-    
+
     '''<summary>
     '''txtUserName control.
     '''</summary>
@@ -39,7 +39,7 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtUserName As Global.System.Web.UI.WebControls.TextBox
-    
+
     '''<summary>
     '''txtPassword control.
     '''</summary>
@@ -48,7 +48,7 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtPassword As Global.System.Web.UI.WebControls.TextBox
-    
+
     '''<summary>
     '''cmdLogin control.
     '''</summary>
@@ -57,7 +57,7 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdLogin As Global.System.Web.UI.WebControls.Button
-    
+
     '''<summary>
     '''lblUserOnlineCount control.
     '''</summary>
@@ -66,7 +66,7 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblUserOnlineCount As Global.System.Web.UI.WebControls.Label
-    
+
     '''<summary>
     '''lblOnline control.
     '''</summary>
@@ -75,16 +75,7 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblOnline As Global.System.Web.UI.WebControls.Label
-    
-    '''<summary>
-    '''grdData control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents grdData As Global.System.Web.UI.WebControls.GridView
-    
+
     '''<summary>
     '''HyperLink2 control.
     '''</summary>
@@ -93,7 +84,16 @@ Partial Public Class _Default
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents HyperLink2 As Global.System.Web.UI.WebControls.HyperLink
-    
+
+    '''<summary>
+    '''grdData control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents grdData As Global.System.Web.UI.WebControls.GridView
+
     '''<summary>
     '''lblVersion control.
     '''</summary>

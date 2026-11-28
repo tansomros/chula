@@ -97,9 +97,13 @@
                                 <span class="bio-field-label">สาขา (แขนง)</span>
                                 <span class="bio-field-value"><asp:Label ID="lblMinorName" runat="server"></asp:Label></span>
                             </div>
-                            <div class="bio-field bio-field-full">
+                            <div class="bio-field">
                                 <span class="bio-field-label">อาจารย์ที่ปรึกษา (Academic Advisor)</span>
                                 <span class="bio-field-value"><asp:Label ID="lblAdvisorName" runat="server"></asp:Label></span>
+                            </div>
+                            <div class="bio-field">
+                                <span class="bio-field-label">รอบสมัครเข้าศึกษา</span>
+                                <span class="bio-field-value"><asp:Label ID="lblAdmissionRound" runat="server"></asp:Label></span>
                             </div>
                         </div>
                     </div>

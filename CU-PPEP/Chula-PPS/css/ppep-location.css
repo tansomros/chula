@@ -1,0 +1,635 @@
+/* ============================================================================
+   Chula-PPEP Modern Organization Form Theme (Location.aspx)
+   Harmonized with ppep-layout.css & student-achievement.css
+   Scoped strictly with .loc-* classes
+   ============================================================================ */
+
+.loc-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.loc-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569 !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.loc-nav-pill i {
+    color: #008749;
+    font-size: 12px;
+}
+
+.loc-nav-pill:hover {
+    background: #ebfaf2;
+    border-color: #bbe8d3;
+    color: #006b3a !important;
+}
+
+.loc-id-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.loc-card-gap {
+    margin-bottom: 20px;
+}
+
+.loc-card-header-pink {
+    border-top: 3px solid #de5c8e !important;
+}
+
+.loc-card-header-green {
+    border-top: 3px solid #008749 !important;
+}
+
+.loc-card-header-blue {
+    border-top: 3px solid #2563eb !important;
+}
+
+.loc-section-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #ebfaf2;
+    color: #006b3a;
+    border: 1px solid #bbe8d3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.loc-card-sub {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 400;
+    margin-left: auto;
+}
+
+.loc-sub-heading {
+    font-size: 13px;
+    font-weight: 700;
+    color: #006b3a;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 4px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #d1e9dd;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.loc-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 18px 0;
+}
+
+/* ---------- Modern Inputs inside Location Form ---------- */
+.loc-page .form-group {
+    margin-bottom: 14px;
+}
+
+.loc-page .form-control {
+    height: 39px;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    font-size: 13.5px;
+    color: #0f172a;
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.loc-page textarea.form-control {
+    height: auto;
+    min-height: 76px;
+    padding: 10px 12px;
+    line-height: 1.55;
+}
+
+.loc-page .form-control:focus {
+    border-color: #008749 !important;
+    box-shadow: 0 0 0 3px rgba(0, 135, 73, 0.13) !important;
+}
+
+.loc-page .form-control[readonly] {
+    background-color: #f8fafc !important;
+    color: #475569;
+    cursor: default;
+}
+
+.loc-page .select2-container {
+    width: 100% !important;
+}
+
+.loc-label-en {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #64748b;
+    margin-left: 4px;
+}
+
+.loc-req {
+    color: #e11d48;
+    font-weight: 700;
+}
+
+/* ---------- Clean Radio & Checkbox Lists ---------- */
+.loc-radio-inline table,
+.loc-radio-vertical table {
+    width: auto;
+    border-collapse: collapse;
+}
+
+.loc-radio-inline td {
+    padding: 4px 16px 4px 0;
+    vertical-align: middle;
+}
+
+.loc-radio-vertical td {
+    padding: 5px 0;
+    vertical-align: middle;
+}
+
+.loc-radio-inline input[type="radio"],
+.loc-radio-vertical input[type="radio"],
+.loc-check-single input[type="checkbox"],
+.loc-res-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0 7px 0 0;
+    vertical-align: middle;
+    accent-color: #008749;
+    cursor: pointer;
+}
+
+.loc-radio-inline label,
+.loc-radio-vertical label,
+.loc-check-single label,
+.loc-res-option label {
+    display: inline !important;
+    margin: 0 !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+    color: #1e293b !important;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.loc-status-box {
+    height: 39px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: #f3fbf7;
+    border: 1px solid #bbe8d3;
+}
+
+.loc-inline-control-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.loc-inline-control-row .form-control {
+    flex: 1 1 auto;
+    min-width: 160px;
+}
+
+/* ---------- Compensation Toggle Rows ---------- */
+.loc-comp-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.loc-comp-item:last-child {
+    margin-bottom: 0;
+}
+
+.loc-comp-q {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.loc-comp-q-th {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.35;
+}
+
+.loc-comp-q-en {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* ---------- Schedule Box ---------- */
+.loc-schedule-pane {
+    padding: 15px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    height: 100%;
+}
+
+.loc-schedule-pane-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.loc-schedule-pane-title i {
+    color: #008749;
+}
+
+.loc-branch-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f3fbf7;
+    border: 1px solid #d1e9dd;
+}
+
+/* ---------- Multi-Column Work Checklist ---------- */
+.loc-worklist-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+}
+
+.loc-worklist-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.loc-worklist-box tbody {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 16px;
+}
+
+.loc-worklist-box tr {
+    display: block;
+}
+
+.loc-worklist-box td {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.loc-worklist-box td:hover {
+    border-color: #bbe8d3;
+    background: #f3fbf7;
+}
+
+.loc-worklist-box input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: #008749;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.loc-worklist-box label {
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #1e293b !important;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.loc-hint-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.loc-hint-banner i {
+    color: #2563eb;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* ---------- Accommodation Options ---------- */
+.loc-res-option {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+    transition: border-color 0.15s ease;
+}
+
+.loc-res-option:hover {
+    border-color: #bbe8d3;
+}
+
+.loc-res-subpanel {
+    margin: 6px 0 14px 20px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #f3fbf7;
+    border: 1px solid #bbe8d3;
+}
+
+.loc-apt-card {
+    background: #ffffff;
+    border: 1px solid #d1e9dd;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.loc-apt-card:last-child {
+    margin-bottom: 0;
+}
+
+.loc-apt-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #006b3a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.loc-inline-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.loc-inline-unit .form-control {
+    width: 110px !important;
+    text-align: center;
+}
+
+/* ---------- DevExpress GridView Modernization Wrapper ---------- */
+.loc-add-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+}
+
+.loc-add-bar .loc-add-grow {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.loc-add-bar .form-group {
+    margin-bottom: 0;
+}
+
+.loc-dx-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.loc-dx-wrap .dxgvControl_Office2010Blue,
+.loc-dx-wrap .dxgvTable_Office2010Blue {
+    width: 100% !important;
+    font-family: 'K2D', 'Sarabun', sans-serif !important;
+    border: none !important;
+}
+
+.loc-dx-wrap .dxgvHeader_Office2010Blue {
+    background: #f8fafc !important;
+    background-image: none !important;
+    color: #334155 !important;
+    border-color: #e2e8f0 !important;
+    padding: 10px 12px !important;
+    font-weight: 700 !important;
+    font-size: 12.5px !important;
+}
+
+.loc-dx-wrap .dxgvDataRow_Office2010Blue td.dxgv {
+    padding: 10px 12px !important;
+    border-color: #f1f5f9 !important;
+    font-size: 13px !important;
+    color: #1e293b !important;
+}
+
+.loc-dx-wrap .dxgvSearchPanel_Office2010Blue {
+    background: #ffffff !important;
+    padding: 10px 12px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.loc-preceptor-form {
+    padding: 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+}
+
+.loc-warn-inline {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+/* ---------- Bottom Save / Action Bar ---------- */
+.loc-validate-wrap {
+    margin-bottom: 14px;
+}
+
+.loc-validate-wrap .validateAlert {
+    display: block;
+    width: 100% !important;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.loc-action-bar {
+    position: sticky;
+    bottom: 12px;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid #d1e9dd;
+    border-radius: 16px;
+    padding: 14px 22px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.loc-action-hint {
+    font-size: 13px;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.loc-action-hint i {
+    color: #008749;
+}
+
+.loc-action-btns {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.loc-btn-save {
+    min-width: 150px;
+}
+
+/* ---------- Bilingual Stacked Tab Labels ---------- */
+.loc-tabs-bilingual > li > a {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px !important;
+    text-align: left;
+}
+
+.loc-tabs-bilingual > li > a > i {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.loc-tab-label {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.loc-tab-th {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.loc-tab-en {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.loc-tabs-bilingual > li:not(.active) > a:hover .loc-tab-en {
+    color: #006b3a;
+}
+
+.loc-tabs-bilingual > li.active > a .loc-tab-en,
+.loc-tabs-bilingual > li.active > a:hover .loc-tab-en,
+.loc-tabs-bilingual > li.active > a:focus .loc-tab-en {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+    .loc-worklist-box tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .loc-res-subpanel {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .loc-worklist-box tbody {
+        grid-template-columns: 1fr;
+    }
+
+    .loc-action-bar {
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .loc-action-btns {
+        width: 100%;
+    }
+
+    .loc-action-btns .ach-btn {
+        flex: 1 1 0;
+    }
+}

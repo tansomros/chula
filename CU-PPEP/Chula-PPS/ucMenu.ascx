@@ -1,4 +1,4 @@
-﻿<%@ Control Language="vb" AutoEventWireup="false" CodeBehind="ucMenu.ascx.vb" Inherits=".ucMenu" %>
+<%@ Control Language="vb" AutoEventWireup="false" CodeBehind="ucMenu.ascx.vb" Inherits=".ucMenu" %>
     <link rel="stylesheet" type="text/css" href="css/custyles.css"> 
 <ul class="sidebar-menu" data-widget="tree">
        <li class="header">MAIN NAVIGATION</li>
@@ -34,6 +34,12 @@
                 <% Else%>
                   <li><a href="StudentAchievement.aspx?ActionType=port"><i class="fa fa-trophy"></i> <span>ผลงานนิสิต</span></a></li>  
                 <% End If%>    
+
+                <% If Request("ActionType") = "employ" Then%>
+                  <li class="active"><a class="active" href="StudentEmployment.aspx?ActionType=employ"><i class="fa fa-briefcase"></i> <span>การได้งานทำ</span></a></li>
+                <% Else%>
+                  <li><a href="StudentEmployment.aspx?ActionType=employ"><i class="fa fa-briefcase"></i> <span>การได้งานทำ</span></a></li>
+                <% End If%>
      
                 <% If Request.QueryString("ActionType") = "mnuPrintBio" Then%>
                     <li class="active"><a class="active" href="ReportViewerStudentBio.aspx?ActionType=mnuPrintBio" ><i class="fa fa-print"></i> <span>พิมพ์ประวัติ</span></a> </li>

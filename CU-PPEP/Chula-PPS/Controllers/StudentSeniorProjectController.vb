@@ -1,3 +1,4 @@
+Imports System.Collections.Generic
 Imports System.Data
 Imports System.Data.SqlClient
 
@@ -37,6 +38,19 @@ Public Class StudentSeniorProjectController
                 "    CREATE INDEX IX_StudentSeniorProjects_AcademicYear ON dbo.StudentSeniorProjects (AcademicYearBe DESC, StudentCode);" &
                 "    CREATE INDEX IX_StudentSeniorProjects_Advisor ON dbo.StudentSeniorProjects (AdvisorPersonId);" &
                 "    CREATE INDEX IX_StudentSeniorProjects_UpdatedAt ON dbo.StudentSeniorProjects (UpdatedAt);" &
+                "END; " &
+                "IF OBJECT_ID('dbo.StudentSeniorProjectCoAdvisors', 'U') IS NULL " &
+                "BEGIN " &
+                "    CREATE TABLE dbo.StudentSeniorProjectCoAdvisors (" &
+                "        CoAdvisorMapId INT IDENTITY(1,1) NOT NULL PRIMARY KEY," &
+                "        SeniorProjectId INT NOT NULL," &
+                "        PersonId INT NOT NULL," &
+                "        SortOrder INT NOT NULL CONSTRAINT DF_StudentSeniorProjectCoAdvisors_SortOrder DEFAULT (1)," &
+                "        CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_StudentSeniorProjectCoAdvisors_CreatedAt DEFAULT (SYSUTCDATETIME())," &
+                "        CONSTRAINT FK_StudentSeniorProjectCoAdvisors_Project FOREIGN KEY (SeniorProjectId) REFERENCES dbo.StudentSeniorProjects(SeniorProjectId) ON DELETE CASCADE," &
+                "        CONSTRAINT UQ_StudentSeniorProjectCoAdvisors_Project_Person UNIQUE (SeniorProjectId, PersonId)" &
+                "    );" &
+                "    CREATE INDEX IX_StudentSeniorProjectCoAdvisors_PersonId ON dbo.StudentSeniorProjectCoAdvisors (PersonId);" &
                 "END"
 
             Try
@@ -95,6 +109,35 @@ Public Class StudentSeniorProjectController
         Return dt
     End Function
 
+    Public Function SeniorProject_GetCoAdvisorIds(ByVal seniorProjectId As Integer) As List(Of Integer)
+        EnsureSchema()
+
+        Dim ids As New List(Of Integer)()
+        If seniorProjectId <= 0 Then Return ids
+
+        Const sqlText As String =
+            "SELECT PersonId " &
+            "FROM dbo.StudentSeniorProjectCoAdvisors " &
+            "WHERE SeniorProjectId = @SeniorProjectId " &
+            "ORDER BY SortOrder ASC, CoAdvisorMapId ASC;"
+
+        Using conn As New SqlConnection(ConnectionString)
+            conn.Open()
+            Using cmd As New SqlCommand(sqlText, conn)
+                cmd.Parameters.Add("@SeniorProjectId", SqlDbType.Int).Value = seniorProjectId
+                Using rdr As SqlDataReader = cmd.ExecuteReader()
+                    While rdr.Read()
+                        If Not rdr.IsDBNull(0) Then
+                            ids.Add(rdr.GetInt32(0))
+                        End If
+                    End While
+                End Using
+            End Using
+        End Using
+
+        Return ids
+    End Function
+
     Public Function SeniorProject_GetSearch(
         Optional ByVal academicYearBe As Integer = 0,
         Optional ByVal keyword As String = "") As DataTable
@@ -111,6 +154,15 @@ Public Class StudentSeniorProjectController
             "    sp.AcademicYearBe, " &
             "    sp.AdvisorPersonId, " &
             "    LTRIM(RTRIM(CONCAT(ISNULL(px1.PrefixName, N''), N' ', ISNULL(p1.FirstName, N''), N' ', ISNULL(p1.LastName, N'')))) AS AdvisorName, " &
+            "    ISNULL(STUFF((" &
+            "        SELECT N', ' + LTRIM(RTRIM(CONCAT(ISNULL(pxc.PrefixName, N''), N' ', ISNULL(pc.FirstName, N''), N' ', ISNULL(pc.LastName, N'')))) " &
+            "        FROM dbo.StudentSeniorProjectCoAdvisors AS ca " &
+            "        INNER JOIN dbo.Persons AS pc ON pc.PersonID = ca.PersonId " &
+            "        LEFT JOIN dbo.Prefixs AS pxc ON pxc.PrefixID = pc.PrefixID " &
+            "        WHERE ca.SeniorProjectId = sp.SeniorProjectId " &
+            "        ORDER BY ca.SortOrder ASC, ca.CoAdvisorMapId ASC " &
+            "        FOR XML PATH(''), TYPE" &
+            "    ).value('.', 'NVARCHAR(MAX)'), 1, 2, N''), N'') AS CoAdvisorNames, " &
             "    ISNULL(sp.ProjectType, N'รายบุคคล') AS ProjectType, " &
             "    sp.TitleTh, " &
             "    sp.TitleEn, " &
@@ -147,13 +199,13 @@ Public Class StudentSeniorProjectController
     End Function
 
     ''' <summary>
-    ''' Upserts the student's senior project record AND keeps dbo.Students.SeniorProjectID synchronized.
+    ''' Upserts the student's senior project record, replaces 1:N co-advisors, and keeps dbo.Students.SeniorProjectID synchronized.
     ''' </summary>
     Public Function SeniorProject_Save(
         ByVal studentCode As String,
         ByVal academicYearBe As Nullable(Of Integer),
         ByVal advisorPersonId As Integer,
-        ByVal coAdvisorPersonId As Integer,
+        ByVal coAdvisorPersonIds As IEnumerable(Of Integer),
         ByVal projectType As String,
         ByVal groupMembers As String,
         ByVal titleTh As String,
@@ -168,6 +220,17 @@ Public Class StudentSeniorProjectController
         If cleanCode = "" Then
             Throw New ArgumentException("StudentCode is required.", "studentCode")
         End If
+
+        ' Deduplicate & filter valid co-advisor IDs (excluding primary advisor)
+        Dim distinctCoIds As New List(Of Integer)()
+        If coAdvisorPersonIds IsNot Nothing Then
+            For Each pid As Integer In coAdvisorPersonIds
+                If pid > 0 AndAlso pid <> advisorPersonId AndAlso Not distinctCoIds.Contains(pid) Then
+                    distinctCoIds.Add(pid)
+                End If
+            Next
+        End If
+        Dim firstCoAdvisorId As Integer = If(distinctCoIds.Count > 0, distinctCoIds(0), 0)
 
         Using conn As New SqlConnection(ConnectionString)
             conn.Open()
@@ -210,7 +273,7 @@ Public Class StudentSeniorProjectController
                         cmd.Parameters.Add("@StudentCode", SqlDbType.NVarChar, 30).Value = cleanCode
                         cmd.Parameters.Add("@AcademicYearBe", SqlDbType.Int).Value = If(academicYearBe.HasValue AndAlso academicYearBe.Value > 0, CObj(academicYearBe.Value), DBNull.Value)
                         cmd.Parameters.Add("@AdvisorPersonId", SqlDbType.Int).Value = If(advisorPersonId > 0, CObj(advisorPersonId), DBNull.Value)
-                        cmd.Parameters.Add("@CoAdvisorPersonId", SqlDbType.Int).Value = If(coAdvisorPersonId > 0, CObj(coAdvisorPersonId), DBNull.Value)
+                        cmd.Parameters.Add("@CoAdvisorPersonId", SqlDbType.Int).Value = If(firstCoAdvisorId > 0, CObj(firstCoAdvisorId), DBNull.Value)
                         cmd.Parameters.Add("@ProjectType", SqlDbType.NVarChar, 50).Value = ToDbValue(projectType)
                         cmd.Parameters.Add("@GroupMembers", SqlDbType.NVarChar, 1000).Value = ToDbValue(groupMembers)
                         cmd.Parameters.Add("@TitleTh", SqlDbType.NVarChar, 500).Value = titleTh.Trim()
@@ -224,6 +287,27 @@ Public Class StudentSeniorProjectController
                             projectId = Convert.ToInt32(resultObj)
                         End If
                     End Using
+
+                    ' Replace 1:N co-advisor mappings
+                    If projectId > 0 Then
+                        Const delCoSql As String = "DELETE FROM dbo.StudentSeniorProjectCoAdvisors WHERE SeniorProjectId = @SeniorProjectId;"
+                        Using cmdDel As New SqlCommand(delCoSql, conn, tx)
+                            cmdDel.Parameters.Add("@SeniorProjectId", SqlDbType.Int).Value = projectId
+                            cmdDel.ExecuteNonQuery()
+                        End Using
+
+                        Const insCoSql As String =
+                            "INSERT INTO dbo.StudentSeniorProjectCoAdvisors (SeniorProjectId, PersonId, SortOrder) " &
+                            "VALUES (@SeniorProjectId, @PersonId, @SortOrder);"
+                        For i As Integer = 0 To distinctCoIds.Count - 1
+                            Using cmdIns As New SqlCommand(insCoSql, conn, tx)
+                                cmdIns.Parameters.Add("@SeniorProjectId", SqlDbType.Int).Value = projectId
+                                cmdIns.Parameters.Add("@PersonId", SqlDbType.Int).Value = distinctCoIds(i)
+                                cmdIns.Parameters.Add("@SortOrder", SqlDbType.Int).Value = i + 1
+                                cmdIns.ExecuteNonQuery()
+                            End Using
+                        Next
+                    End If
 
                     ' Keep legacy dbo.Students.SeniorProjectID synchronized so reports and CU-PFIS views remain consistent
                     Const syncStudentSql As String =

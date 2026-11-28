@@ -1,4 +1,4 @@
-﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.Master.vb" Inherits=".Site" %>
+<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.Master.vb" Inherits=".Site" %>
 <%@ Register src="ucMenu.ascx" tagname="ucMenu" tagprefix="uc1" %>
 <%@ Register src="ucMenuEn.ascx" tagname="ucMenuEn" tagprefix="uc2" %>
 
@@ -24,7 +24,8 @@
   <link rel="stylesheet" href="components/font-awesome/css/font-awesome.min.css?v=2">
   <link rel="stylesheet" href="components/Ionicons/css/ionicons.min.css?v=2">
   <link rel="stylesheet" href="css/AdminLTE.min.css?v=2">
-  <link rel="stylesheet" href="css/skins/_all-skins.min.css?v=2">  
+  <link rel="stylesheet" href="css/skins/_all-skins.min.css?v=2">
+  <link rel="stylesheet" href="css/ppep-layout.css?v=5">
 
     <!-- fullCalendar -->
   <link rel="stylesheet" href="components/fullcalendar/dist/fullcalendar.min.css?v=2">
@@ -166,49 +167,69 @@
 
  <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>     
 </head>
-<body  class="hold-transition skin-blue sidebar-mini">
+<body class="hold-transition skin-blue sidebar-mini ppep-modern">
 <form id="form2" runat="server">
     <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
 <div class="wrapper">
 
   <header class="main-header">    
     <a href="Home.aspx" class="logo">
-    <span class="logo-mini"><b>PPEP</b></span>
-    <span class="logo-lg"><b>Chula-</b>PPEP</span>
+      <span class="logo-mini"><b>PPEP</b></span>
+      <span class="logo-lg">
+        <span class="ppep-brand-mark"><img src="images/chulalogo-w.png" alt="Chulalongkorn University" class="ppep-brand-logo" /></span>
+        <span class="ppep-brand-text">
+          <span class="ppep-brand-name">Chula-PPEP</span>
+          <span class="ppep-brand-sub"></span>
+        </span>
+      </span>
     </a>
-    <nav class="navbar navbar-static-top">    
-      <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-        <span class="sr-only">Toggle navigation</span>
-      </a>   
-        <div class="slk-header" >
-            <span  class="header-full"><asp:Label ID="lblProgramName" runat="server" Text="Pharmacy Professional Experience Practice,"></asp:Label> </span>
-            <span  class="header-mini"><asp:Label ID="lblFacultyName" runat="server" Text="Faculty of Pharmacy, Chulalongkorn University"></asp:Label></span>
-        </div>     
+    <nav class="navbar navbar-static-top">
+      <div class="ppep-nav-left">
+        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" title="ย่อ/ขยายเมนูด้านข้าง">
+          <span class="sr-only">Toggle navigation</span>
+        </a>
+        <div class="slk-header">
+          <span class="header-full"><asp:Label ID="lblProgramName" runat="server" Text="Pharmacy Professional Experience Practice,"></asp:Label></span>
+          <span class="header-mini"><asp:Label ID="lblFacultyName" runat="server" Text="Faculty of Pharmacy, Chulalongkorn University"></asp:Label></span>
+        </div>
+      </div>
+
+      <!-- Top-Right User Account Menu (Moved from Sidebar) -->
+      <div class="ppep-nav-right">
+        <div class="ppep-user-menu" id="ppepUserMenu">
+          <div class="ppep-user-trigger" id="ppepUserMenuToggle" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="ข้อมูลผู้ใช้งาน">
+            <asp:Image ID="imgUser" runat="server" CssClass="ppep-user-avatar" ImageUrl="images/unpic.jpg" Height="36px" Width="36px" />
+            <div class="ppep-user-meta">
+              <asp:HyperLink ID="hlnkUserName" runat="server" CssClass="ppep-user-name"></asp:HyperLink>
+              <asp:Label ID="lblLocationName" runat="server" CssClass="ppep-user-org"></asp:Label>
+            </div>
+            <i class="fa fa-angle-down ppep-user-caret"></i>
+          </div>
+
+          <div class="ppep-user-dropdown" id="ppepUserDropdown">
+            <div class="ppep-dd-header">
+              <div class="ppep-dd-title">บัญชีผู้ใช้งาน</div>
+              <div class="ppep-dd-sub">จัดการข้อมูลส่วนตัวและความปลอดภัย</div>
+            </div>
+            <asp:LinkButton ID="lnkAccount" runat="server" CssClass="ppep-dd-item" CausesValidation="False">
+              <i class="fa fa-user-circle-o"></i> <span>ข้อมูลผู้ใช้งาน (User Info.)</span>
+            </asp:LinkButton>
+            <asp:LinkButton ID="lnkChangePass" runat="server" CssClass="ppep-dd-item" CausesValidation="False">
+              <i class="fa fa-key"></i> <span>เปลี่ยนรหัสผ่าน (Reset Pwd.)</span>
+            </asp:LinkButton>
+            <div class="ppep-dd-divider"></div>
+            <asp:HyperLink ID="HyperLink1" runat="server" CssClass="ppep-dd-item ppep-dd-item-danger" NavigateUrl="Default.aspx?logout=YES">
+              <i class="fa fa-sign-out"></i> <span>ออกจากระบบ (Logout)</span>
+            </asp:HyperLink>
+          </div>
+        </div>
+      </div>
     </nav>
   </header>
 
   <aside class="main-sidebar">
     <!-- sidebar: style can be found in sidebar.less -->
     <section class="sidebar">
-      <!-- Sidebar user panel -->
-      <div class="user-panel">
-        <div class="pull-left image">
-            <asp:Image ID="imgUser" runat="server" CssClass="img-circle" ImageUrl="images/unpic.jpg" Height="45px" Width="50px" /> 
-        </div>
-        <div class="pull-left info">
-          <p><asp:HyperLink ID="hlnkUserName" runat="server"></asp:HyperLink></p>   
-<asp:Label ID="lblLocationName" runat="server" CssClass="user_mmnu"></asp:Label>
-        </div>
-     <div class="pull-left info2">
-<i class="fa fa-info-circle text-info"></i> <asp:LinkButton ID="lnkAccount" runat="server" CssClass="user_mmnu"> User Info.</asp:LinkButton>
- 
-            <i class="fa fa-key text-warning"></i> <asp:LinkButton ID="lnkChangePass" runat="server" CssClass="user_mmnu">Reset Pwd.</asp:LinkButton>
-         <span class='label label-danger'><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="Default.aspx?logout=YES">Logout</asp:HyperLink></span>
- 
-         </div>
-                
-      </div>
-    
       <!-- sidebar menu: : style can be found in sidebar.less -->
         <% If Request.Cookies("LANG").Value.ToLower() = "en" Then %>
             <uc2:ucMenuEn runat="server" id="ucMenuEn" />
@@ -226,9 +247,9 @@
 
      <footer class="main-footer">
        <div class="pull-right hidden-xs">
-       <strong>Copyright &copy; 2018-2020 <a href="http://www.tansomros.com">tansomros</a>.</strong> All rights
+       <strong>Copyright &copy; 2018-2027 <a href="http://www.tansomros.com">tansomros</a>.</strong> All rights
     reserved.
-       <br />     <b>Version</b> <asp:Label ID="Label1" runat="server" Text="2.0.0"></asp:Label>&nbsp;&nbsp;<b>Release</b> 2018.10.01
+       <br />     <b>Version</b> <asp:Label ID="Label1" runat="server" Text="4.0.0"></asp:Label>&nbsp;&nbsp;<b>Release</b> 2027.01.01
     </div>
        
 
@@ -566,6 +587,37 @@
                 'autoWidth': false,
                 'pageLength': 25
             })
+
+            // Modern Top-Right User Profile Dropdown Toggle (isolated from Bootstrap double-load)
+            var $userMenu = $('#ppepUserMenu');
+            var $userToggle = $('#ppepUserMenuToggle');
+            if ($userMenu.length && $userToggle.length) {
+                $userToggle.on('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var willOpen = !$userMenu.hasClass('open');
+                    $userMenu.toggleClass('open', willOpen);
+                    $userToggle.attr('aria-expanded', willOpen ? 'true' : 'false');
+                });
+                $userToggle.on('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        $userToggle.trigger('click');
+                    }
+                });
+                $(document).on('click', function (e) {
+                    if ($userMenu.hasClass('open') && !$(e.target).closest('#ppepUserMenu').length) {
+                        $userMenu.removeClass('open');
+                        $userToggle.attr('aria-expanded', 'false');
+                    }
+                });
+                $(document).on('keydown', function (e) {
+                    if (e.key === 'Escape' && $userMenu.hasClass('open')) {
+                        $userMenu.removeClass('open');
+                        $userToggle.attr('aria-expanded', 'false');
+                    }
+                });
+            }
         })
     </script>
 </body>

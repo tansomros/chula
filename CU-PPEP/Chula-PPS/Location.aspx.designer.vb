@@ -41,6 +41,15 @@ Partial Public Class Location
     Protected WithEvents lblAuto As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
+    '''lblValidate control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblValidate As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
     '''txtName control.
     '''</summary>
     '''<remarks>
@@ -48,6 +57,33 @@ Partial Public Class Location
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtName As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''optLang control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents optLang As Global.System.Web.UI.WebControls.RadioButtonList
+
+    '''<summary>
+    '''lblStatus control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblStatus As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''chkStatus control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents chkStatus As Global.System.Web.UI.WebControls.CheckBox
 
     '''<summary>
     '''txtAddress control.
@@ -113,15 +149,6 @@ Partial Public Class Location
     Protected WithEvents txtFax As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''txtReceiveName control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtReceiveName As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''txtMail control.
     '''</summary>
     '''<remarks>
@@ -129,6 +156,15 @@ Partial Public Class Location
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtMail As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtReceiveName control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtReceiveName As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtLetterName control.
@@ -176,33 +212,6 @@ Partial Public Class Location
     Protected WithEvents txtLng As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''optLang control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents optLang As Global.System.Web.UI.WebControls.RadioButtonList
-
-    '''<summary>
-    '''lblStatus control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblStatus As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''chkStatus control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents chkStatus As Global.System.Web.UI.WebControls.CheckBox
-
-    '''<summary>
     '''ddlLocationGroup control.
     '''</summary>
     '''<remarks>
@@ -237,6 +246,33 @@ Partial Public Class Location
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlType As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''UpdatePanel6 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel6 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''lblLevel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblLevel As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''ddlLevel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlLevel As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
     '''UpdatePanel5 control.
@@ -293,33 +329,6 @@ Partial Public Class Location
     Protected WithEvents txtDepartment As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''UpdatePanel6 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents UpdatePanel6 As Global.System.Web.UI.UpdatePanel
-
-    '''<summary>
-    '''lblLevel control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblLevel As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''ddlLevel control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlLevel As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''txtBed control.
     '''</summary>
     '''<remarks>
@@ -356,166 +365,40 @@ Partial Public Class Location
     Protected WithEvents txtOfficeHour As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''ddlCourse control.
+    '''ddlZone control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents ddlCourse As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents ddlZone As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''cmdAddSubject control.
+    '''ddlOfficeGroup control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents cmdAddSubject As Global.System.Web.UI.WebControls.Button
+    Protected WithEvents ddlOfficeGroup As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''UpdatePanel9 control.
+    '''optReceive control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents UpdatePanel9 As Global.System.Web.UI.UpdatePanel
+    Protected WithEvents optReceive As Global.System.Web.UI.WebControls.RadioButtonList
 
     '''<summary>
-    '''grdSubject control.
+    '''optPay control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents grdSubject As Global.DevExpress.Web.ASPxGridView
-
-    '''<summary>
-    '''DelSubject control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents DelSubject As Global.DevExpress.Web.GridViewCommandColumnCustomButton
-
-    '''<summary>
-    '''ddlPPrefix control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlPPrefix As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''txtPFname control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtPFname As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtPLname control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtPLname As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtPposition control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtPposition As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''UpdatePanel8 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents UpdatePanel8 As Global.System.Web.UI.UpdatePanel
-
-    '''<summary>
-    '''ddlWork control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlWork As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''lblNoWork control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblNoWork As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
-    '''txtPmail control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtPmail As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''txtPtel control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtPtel As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''cmdAddPreceptor control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cmdAddPreceptor As Global.System.Web.UI.WebControls.Button
-
-    '''<summary>
-    '''UpdatePanel10 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents UpdatePanel10 As Global.System.Web.UI.UpdatePanel
-
-    '''<summary>
-    '''grdPreceptor control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents grdPreceptor As Global.DevExpress.Web.ASPxGridView
-
-    '''<summary>
-    '''DelPreceptor control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents DelPreceptor As Global.DevExpress.Web.GridViewCommandColumnCustomButton
+    Protected WithEvents optPay As Global.System.Web.UI.WebControls.RadioButtonList
 
     '''<summary>
     '''optDay control.
@@ -579,42 +462,6 @@ Partial Public Class Location
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtBrunchDetail As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
-    '''ddlZone control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlZone As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''ddlOfficeGroup control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlOfficeGroup As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
-    '''optReceive control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents optReceive As Global.System.Web.UI.WebControls.RadioButtonList
-
-    '''<summary>
-    '''optPay control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents optPay As Global.System.Web.UI.WebControls.RadioButtonList
 
     '''<summary>
     '''pnWorkList control.
@@ -878,6 +725,168 @@ Partial Public Class Location
     Protected WithEvents txtDistance3 As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''ddlCourse control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlCourse As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''cmdAddSubject control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdAddSubject As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''UpdatePanel9 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel9 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''grdSubject control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents grdSubject As Global.DevExpress.Web.ASPxGridView
+
+    '''<summary>
+    '''DelSubject control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents DelSubject As Global.DevExpress.Web.GridViewCommandColumnCustomButton
+
+    '''<summary>
+    '''ddlPPrefix control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlPPrefix As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''txtPFname control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPFname As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPLname control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPLname As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPposition control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPposition As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''UpdatePanel8 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel8 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''ddlWork control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents ddlWork As Global.System.Web.UI.WebControls.DropDownList
+
+    '''<summary>
+    '''lblNoWork control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblNoWork As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
+    '''txtPmail control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPmail As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtPtel control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtPtel As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''cmdAddPreceptor control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdAddPreceptor As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''UpdatePanel10 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents UpdatePanel10 As Global.System.Web.UI.UpdatePanel
+
+    '''<summary>
+    '''grdPreceptor control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents grdPreceptor As Global.DevExpress.Web.ASPxGridView
+
+    '''<summary>
+    '''DelPreceptor control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents DelPreceptor As Global.DevExpress.Web.GridViewCommandColumnCustomButton
+
+    '''<summary>
     '''ddlPerson control.
     '''</summary>
     '''<remarks>
@@ -923,13 +932,13 @@ Partial Public Class Location
     Protected WithEvents txtCuTel As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
-    '''lblValidate control.
+    '''cmdClear control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents lblValidate As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents cmdClear As Global.System.Web.UI.WebControls.Button
 
     '''<summary>
     '''cmdSave control.
@@ -939,13 +948,4 @@ Partial Public Class Location
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents cmdSave As Global.System.Web.UI.WebControls.Button
-
-    '''<summary>
-    '''cmdClear control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cmdClear As Global.System.Web.UI.WebControls.Button
 End Class

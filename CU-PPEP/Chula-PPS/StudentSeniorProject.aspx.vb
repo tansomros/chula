@@ -1,3 +1,4 @@
+Imports System.Collections.Generic
 Imports System.Data
 Imports System.Globalization
 Imports System.Web
@@ -72,9 +73,19 @@ Public Class StudentSeniorProject
             lnkStudentBio.NavigateUrl = "Student_Bio.aspx?stdcode=" & HttpUtility.UrlEncode(studentCode)
         End If
 
+        BindAcademicYearDropdown()
         BindAdvisorDropdowns()
         LoadStudentAndProjectData(studentCode)
         ApplyEditMode(canEdit)
+    End Sub
+
+    Private Sub BindAcademicYearDropdown()
+        ddlAcademicYear.Items.Clear()
+        Dim currentYearBe As Integer = GetCurrentAcademicYearBe()
+        For y As Integer = currentYearBe + 1 To currentYearBe - 10 Step -1
+            ddlAcademicYear.Items.Add(New ListItem(y.ToString(), y.ToString()))
+        Next
+        SelectDropdownValue(ddlAcademicYear, currentYearBe.ToString())
     End Sub
 
     Private Sub BindAdvisorDropdowns()
@@ -85,10 +96,13 @@ Public Class StudentSeniorProject
             ddlSeniorProjectAdvisor.DataValueField = "PersonID"
             ddlSeniorProjectAdvisor.DataBind()
 
-            ddlCoAdvisor.DataSource = dtTeachers
-            ddlCoAdvisor.DataTextField = "PersonName"
-            ddlCoAdvisor.DataValueField = "PersonID"
-            ddlCoAdvisor.DataBind()
+            lstCoAdvisors.Items.Clear()
+            For Each r As DataRow In dtTeachers.Rows
+                Dim pid As Integer = DBNull2Zero(r("PersonID"))
+                If pid > 0 Then
+                    lstCoAdvisors.Items.Add(New ListItem(String.Concat(r("PersonName")).Trim(), pid.ToString()))
+                End If
+            Next
         End If
     End Sub
 
@@ -117,12 +131,24 @@ Public Class StudentSeniorProject
         Dim dtProj As DataTable = ctlSpj.SeniorProject_GetByStudentCode(studentCode)
         If dtProj IsNot Nothing AndAlso dtProj.Rows.Count > 0 Then
             Dim row As DataRow = dtProj.Rows(0)
+            Dim savedYear As Integer = DBNull2Zero(row("AcademicYearBe"))
+            If savedYear > 0 Then
+                EnsureDropdownHasYear(ddlAcademicYear, savedYear)
+                SelectDropdownValue(ddlAcademicYear, savedYear.ToString())
+            End If
+
             Dim savedAdvId As Integer = DBNull2Zero(row("AdvisorPersonId"))
             If savedAdvId <= 0 AndAlso legacyAdvisorId > 0 Then
                 savedAdvId = legacyAdvisorId
             End If
             SelectDropdownValue(ddlSeniorProjectAdvisor, savedAdvId.ToString())
-            SelectDropdownValue(ddlCoAdvisor, DBNull2Zero(row("CoAdvisorPersonId")).ToString())
+
+            Dim projId As Integer = DBNull2Zero(row("SeniorProjectId"))
+            Dim coIds As List(Of Integer) = ctlSpj.SeniorProject_GetCoAdvisorIds(projId)
+            If coIds.Count = 0 AndAlso DBNull2Zero(row("CoAdvisorPersonId")) > 0 Then
+                coIds.Add(DBNull2Zero(row("CoAdvisorPersonId")))
+            End If
+            SelectCoAdvisors(coIds)
 
             Dim pType As String = String.Concat(row("ProjectType")).Trim()
             If pType = "รายกลุ่ม" Then
@@ -153,7 +179,7 @@ Public Class StudentSeniorProject
             Else
                 SelectDropdownValue(ddlSeniorProjectAdvisor, "0")
             End If
-            SelectDropdownValue(ddlCoAdvisor, "0")
+            lstCoAdvisors.ClearSelection()
             rblProjectType.SelectedValue = "รายบุคคล"
             txtGroupMembers.Text = ""
             txtTitleTh.Text = ""
@@ -168,9 +194,10 @@ Public Class StudentSeniorProject
     End Sub
 
     Private Sub ApplyEditMode(ByVal canEdit As Boolean)
+        ddlAcademicYear.Enabled = canEdit
         rblProjectType.Enabled = canEdit
         ddlSeniorProjectAdvisor.Enabled = canEdit
-        ddlCoAdvisor.Enabled = canEdit
+        lstCoAdvisors.Enabled = canEdit
         txtGroupMembers.ReadOnly = Not canEdit
         txtTitleTh.ReadOnly = Not canEdit
         txtTitleEn.ReadOnly = Not canEdit
@@ -188,7 +215,16 @@ Public Class StudentSeniorProject
         End If
 
         Dim advisorId As Integer = StrNull2Zero(ddlSeniorProjectAdvisor.SelectedValue)
-        Dim coAdvisorId As Integer = StrNull2Zero(ddlCoAdvisor.SelectedValue)
+        Dim coAdvisorIds As New List(Of Integer)()
+        For Each item As ListItem In lstCoAdvisors.Items
+            If item.Selected Then
+                Dim pid As Integer = StrNull2Zero(item.Value)
+                If pid > 0 Then
+                    coAdvisorIds.Add(pid)
+                End If
+            End If
+        Next
+        Dim academicYear As Integer = StrNull2Zero(ddlAcademicYear.SelectedValue)
         Dim titleTh As String = txtTitleTh.Text.Trim()
         Dim titleEn As String = txtTitleEn.Text.Trim()
 
@@ -197,7 +233,7 @@ Public Class StudentSeniorProject
             Exit Sub
         End If
 
-        If coAdvisorId > 0 AndAlso coAdvisorId = advisorId Then
+        If coAdvisorIds.Contains(advisorId) Then
             ShowError("อาจารย์ที่ปรึกษาร่วมต้องไม่ซ้ำกับอาจารย์ที่ปรึกษาหลัก")
             Exit Sub
         End If
@@ -223,9 +259,9 @@ Public Class StudentSeniorProject
 
         ctlSpj.SeniorProject_Save(
             studentCode,
-            Nothing,
+            If(academicYear > 0, New Nullable(Of Integer)(academicYear), Nothing),
             advisorId,
-            coAdvisorId,
+            coAdvisorIds,
             projectType,
             groupMembers,
             titleTh,
@@ -253,6 +289,23 @@ Public Class StudentSeniorProject
         If studentCode <> "" Then
             LoadStudentAndProjectData(studentCode)
         End If
+    End Sub
+
+    Protected Function FormatCoAdvisorSubtext(ByVal value As Object) As String
+        Dim s As String = String.Concat(value).Trim()
+        If s = "" Then Return ""
+        Return "<span class=""ach-subtext""><i class=""fa fa-users""></i> ที่ปรึกษาร่วม: " & HttpUtility.HtmlEncode(s) & "</span>"
+    End Function
+
+    Private Sub SelectCoAdvisors(ByVal ids As IEnumerable(Of Integer))
+        lstCoAdvisors.ClearSelection()
+        If ids Is Nothing Then Exit Sub
+        For Each pid As Integer In ids
+            Dim item As ListItem = lstCoAdvisors.Items.FindByValue(pid.ToString())
+            If item IsNot Nothing Then
+                item.Selected = True
+            End If
+        Next
     End Sub
 
     Private Sub ShowError(ByVal message As String)
@@ -304,6 +357,19 @@ Public Class StudentSeniorProject
         End If
         Return ck.Value.Trim()
     End Function
+
+    Private Shared Function GetCurrentAcademicYearBe() As Integer
+        Dim nowDate As Date = Date.Now
+        Dim yearBe As Integer = If(nowDate.Year < 2400, nowDate.Year + 543, nowDate.Year)
+        Return yearBe
+    End Function
+
+    Private Shared Sub EnsureDropdownHasYear(ByVal ddl As DropDownList, ByVal yearBe As Integer)
+        Dim val As String = yearBe.ToString()
+        If ddl.Items.FindByValue(val) Is Nothing Then
+            ddl.Items.Add(New ListItem(val, val))
+        End If
+    End Sub
 
     Private Shared Sub SelectDropdownValue(ByVal ddl As DropDownList, ByVal value As String)
         Dim item As ListItem = ddl.Items.FindByValue(value)

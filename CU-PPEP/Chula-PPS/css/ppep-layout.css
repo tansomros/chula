@@ -1,0 +1,591 @@
+/* =============================================================================
+   Chula-PPEP Modern Application Shell Theme (Site.Master)
+   Harmonized with Chula-PPEP Green (#008749) & Modern Page Primitives (.ach-*)
+   ============================================================================= */
+
+body.ppep-modern {
+    font-family: 'K2D', 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    background-color: #f4f7fa !important;
+    color: #1e293b;
+}
+
+/* ---------- Top Header Bar ---------- */
+body.ppep-modern .main-header {
+    position: relative;
+    height: auto !important;
+    max-height: none !important;
+    z-index: 1030;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+body.ppep-modern .main-header .logo {
+    width: 240px;
+    height: 60px;
+    line-height: 60px;
+    padding: 0 18px;
+    background: linear-gradient(135deg, #008749 0%, #006b3a 100%) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: 'K2D', sans-serif !important;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-align: left;
+    transition: width 0.25s ease-in-out;
+}
+
+body.ppep-modern .main-header .logo:hover {
+    background: linear-gradient(135deg, #007640 0%, #005930 100%) !important;
+}
+
+body.ppep-modern .main-header .logo .logo-lg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 60px;
+}
+
+body.ppep-modern .ppep-brand-mark {
+    width: 38px;
+    height: 38px;
+    padding: 4px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    /* border: 1px solid rgba(255, 255, 255, 0.26); */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+body.ppep-modern .ppep-brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+body.ppep-modern .ppep-brand-text {
+    line-height: 1.15;
+    display: flex;
+    flex-direction: column;
+}
+
+body.ppep-modern .ppep-brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+}
+
+body.ppep-modern .ppep-brand-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.02em;
+}
+
+body.ppep-modern .main-header .logo .logo-mini {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.03em;
+}
+
+body.ppep-modern .main-header .navbar {
+    margin-left: 240px;
+    min-height: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #de5c8e 0%, #ef76a7 55%, #f68ebb 100%) !important;
+    border-bottom: 1px solid rgba(190, 24, 93, 0.18) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px 0 8px;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+body.ppep-modern .main-header .navbar::before,
+body.ppep-modern .main-header .navbar::after {
+    display: none !important;
+    content: none !important;
+}
+
+body.ppep-modern .ppep-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+body.ppep-modern .main-header .sidebar-toggle {
+    float: none !important;
+    width: 38px;
+    height: 38px;
+    padding: 0 !important;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    transition: all 0.16s ease;
+    flex-shrink: 0;
+}
+
+body.ppep-modern .main-header .sidebar-toggle:hover,
+body.ppep-modern .main-header .sidebar-toggle:focus {
+    background: rgba(255, 255, 255, 0.26) !important;
+    color: #ffffff !important;
+}
+
+body.ppep-modern .main-header .slk-header {
+    float: none !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+body.ppep-modern .main-header .slk-header .header-full {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(131, 24, 67, 0.22);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.ppep-modern .main-header .slk-header .header-mini {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Top-Right User Profile Menu ---------- */
+body.ppep-modern .ppep-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    margin-left: 16px;
+}
+
+body.ppep-modern .ppep-user-menu {
+    position: relative;
+}
+
+body.ppep-modern .ppep-user-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 13px 4px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.50);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 10px rgba(131, 24, 67, 0.14);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    user-select: none;
+}
+
+body.ppep-modern .ppep-user-trigger:hover,
+body.ppep-modern .ppep-user-menu.open .ppep-user-trigger {
+    background: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(131, 24, 67, 0.22);
+}
+
+body.ppep-modern .ppep-user-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 2px #bbe8d3;
+    background: #e2e8f0;
+    flex-shrink: 0;
+}
+
+body.ppep-modern .ppep-user-meta {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.2;
+    max-width: 220px;
+}
+
+body.ppep-modern .ppep-user-name,
+body.ppep-modern .ppep-user-name:hover {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a !important;
+    text-shadow: none;
+    text-decoration: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+body.ppep-modern .ppep-user-org {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569 !important;
+    padding: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+body.ppep-modern .ppep-user-caret {
+    color: #334155;
+    font-size: 13px;
+    margin-left: 2px;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+
+body.ppep-modern .ppep-user-menu.open .ppep-user-caret {
+    transform: rotate(180deg);
+    color: #008749;
+}
+
+body.ppep-modern .ppep-user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 256px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    padding: 8px;
+    z-index: 1100;
+}
+
+body.ppep-modern .ppep-user-menu.open .ppep-user-dropdown {
+    display: block;
+}
+
+body.ppep-modern .ppep-dd-header {
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f3fbf7 0%, #ebfaf2 100%);
+    border: 1px solid #d5f3e4;
+    text-align: left;
+}
+
+body.ppep-modern .ppep-dd-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #006b3a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+}
+
+body.ppep-modern .ppep-dd-sub {
+    font-size: 12px;
+    color: #475569;
+}
+
+body.ppep-modern .ppep-dd-item {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px !important;
+    border-radius: 9px;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    text-decoration: none !important;
+    line-height: 1.35 !important;
+    transition: all 0.14s ease;
+}
+
+body.ppep-modern .ppep-dd-item i {
+    width: 18px;
+    text-align: center;
+    color: #008749;
+    font-size: 14px;
+}
+
+body.ppep-modern .ppep-dd-item:hover {
+    background: #f1f5f9;
+    color: #0f172a !important;
+}
+
+body.ppep-modern .ppep-dd-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 6px 4px;
+}
+
+body.ppep-modern .ppep-dd-item-danger {
+    color: #dc2626 !important;
+}
+
+body.ppep-modern .ppep-dd-item-danger i {
+    color: #dc2626;
+}
+
+body.ppep-modern .ppep-dd-item-danger:hover {
+    background: #fff1f2;
+    color: #b91c1c !important;
+}
+
+/* ---------- Modern Dark Sidebar ---------- */
+body.ppep-modern .main-sidebar,
+body.ppep-modern .left-side {
+    width: 240px;
+    padding-top: 60px;
+    background: linear-gradient(180deg, #162420 0%, #101b18 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.ppep-modern .sidebar {
+    padding-top: 10px;
+    padding-bottom: 24px;
+}
+
+body.ppep-modern .sidebar-menu>li.header {
+    background: transparent !important;
+    color: #6b877d !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 10px 20px 8px 20px !important;
+}
+
+body.ppep-modern .sidebar-menu>li {
+    margin: 2px 10px;
+}
+
+body.ppep-modern .sidebar-menu>li>a {
+    border-left: 0 !important;
+    border-radius: 10px;
+    padding: 10px 14px !important;
+    color: #cbd5e1 !important;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.16s ease;
+}
+
+body.ppep-modern .sidebar-menu>li>a>.fa,
+body.ppep-modern .sidebar-menu>li>a>.glyphicon,
+body.ppep-modern .sidebar-menu>li>a>.ion {
+    width: 22px;
+    text-align: center;
+    margin-right: 6px;
+    color: #86a79b;
+    transition: color 0.16s ease;
+}
+
+body.ppep-modern .sidebar-menu>li:hover>a {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+body.ppep-modern .sidebar-menu>li:hover>a>.fa {
+    color: #5eead4;
+}
+
+body.ppep-modern .sidebar-menu>li.active>a,
+body.ppep-modern .sidebar-menu>li.menu-open>a {
+    background: linear-gradient(135deg, #008749 0%, #006b3a 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 135, 73, 0.32);
+}
+
+body.ppep-modern .sidebar-menu>li.active>a>.fa,
+body.ppep-modern .sidebar-menu>li.menu-open>a>.fa {
+    color: #ffffff !important;
+}
+
+body.ppep-modern .sidebar-menu>li>.treeview-menu {
+    margin: 4px 0 6px 0 !important;
+    padding: 4px 0 4px 8px !important;
+    background: rgba(0, 0, 0, 0.18) !important;
+    border-radius: 10px;
+}
+
+body.ppep-modern .sidebar-menu .treeview-menu>li>a {
+    padding: 8px 12px !important;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #b7cbc4 !important;
+}
+
+body.ppep-modern .sidebar-menu .treeview-menu>li>a:hover,
+body.ppep-modern .sidebar-menu .treeview-menu>li.active>a {
+    color: #ffffff !important;
+    background: rgba(0, 135, 73, 0.28);
+}
+
+/* ---------- Content Wrapper & Legacy Box Polish ---------- */
+body.ppep-modern .content-wrapper,
+body.ppep-modern .right-side,
+body.ppep-modern .main-footer {
+    margin-left: 240px;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+body.ppep-modern .content-wrapper {
+    background-color: #f4f7fa !important;
+}
+
+body.ppep-modern .content-header>h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+body.ppep-modern .content-wrapper .box {
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #008749;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+body.ppep-modern .content-wrapper .box.box-primary {
+    border-top-color: #008749;
+}
+
+body.ppep-modern .content-wrapper .box.box-info {
+    border-top-color: #2563eb;
+}
+
+body.ppep-modern .content-wrapper .box.box-warning {
+    border-top-color: #d97706;
+}
+
+body.ppep-modern .content-wrapper .box.box-danger {
+    border-top-color: #e11d48;
+}
+
+body.ppep-modern .content-wrapper .box-header.with-border {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* ---------- Footer ---------- */
+body.ppep-modern .main-footer {
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    font-size: 12.5px;
+    padding: 14px 24px;
+}
+
+body.ppep-modern .main-footer b,
+body.ppep-modern .main-footer strong {
+    color: #334155;
+}
+
+body.ppep-modern .main-footer a {
+    color: #008749;
+}
+
+/* ---------- Collapsed Sidebar (Desktop Mini Mode) ---------- */
+@media (min-width: 768px) {
+    body.ppep-modern.sidebar-mini.sidebar-collapse .main-header .logo {
+        width: 56px;
+        padding: 0;
+    }
+
+    body.ppep-modern.sidebar-mini.sidebar-collapse .main-header .navbar,
+    body.ppep-modern.sidebar-mini.sidebar-collapse .content-wrapper,
+    body.ppep-modern.sidebar-mini.sidebar-collapse .main-footer {
+        margin-left: 56px !important;
+    }
+
+    body.ppep-modern.sidebar-mini.sidebar-collapse .main-sidebar {
+        width: 56px !important;
+    }
+
+    body.ppep-modern.sidebar-mini.sidebar-collapse .sidebar-menu>li {
+        margin: 2px 5px;
+    }
+
+    body.ppep-modern.sidebar-mini.sidebar-collapse .sidebar-menu>li>a {
+        padding: 10px 0 !important;
+        text-align: center;
+    }
+
+    body.ppep-modern.sidebar-mini.sidebar-collapse .sidebar-menu>li>a>.fa {
+        margin-right: 0;
+    }
+}
+
+/* ---------- Responsive Mobile Layout ---------- */
+@media (max-width: 991px) {
+    body.ppep-modern .main-header .slk-header .header-mini {
+        display: none;
+    }
+
+    body.ppep-modern .ppep-user-meta {
+        max-width: 140px;
+    }
+}
+
+@media (max-width: 767px) {
+    body.ppep-modern .main-header .logo {
+        width: 100%;
+        text-align: center;
+        height: 52px;
+        line-height: 52px;
+    }
+
+    body.ppep-modern .main-header .logo .logo-lg {
+        justify-content: center;
+        height: 52px;
+    }
+
+    body.ppep-modern .main-header .navbar {
+        margin-left: 0 !important;
+        padding: 0 12px 0 8px;
+        justify-content: space-between;
+    }
+
+    body.ppep-modern .content-wrapper,
+    body.ppep-modern .main-footer {
+        margin-left: 0 !important;
+    }
+
+    body.ppep-modern .main-sidebar {
+        padding-top: 112px;
+    }
+
+    body.ppep-modern .main-header .slk-header {
+        display: none;
+    }
+
+    body.ppep-modern .ppep-nav-right {
+        margin-left: auto;
+    }
+
+    body.ppep-modern .ppep-user-trigger {
+        padding: 3px;
+        gap: 0;
+        border-radius: 50%;
+    }
+
+    body.ppep-modern .ppep-user-meta,
+    body.ppep-modern .ppep-user-caret {
+        display: none !important;
+    }
+}

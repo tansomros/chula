@@ -25,9 +25,10 @@ Partial Public Class StudentSeniorProject
     Protected WithEvents lblLastUpdated As Global.System.Web.UI.WebControls.Label
     Protected WithEvents pnAlert As Global.System.Web.UI.HtmlControls.HtmlGenericControl
     Protected WithEvents lblAlertMsg As Global.System.Web.UI.WebControls.Label
+    Protected WithEvents ddlAcademicYear As Global.System.Web.UI.WebControls.DropDownList
     Protected WithEvents rblProjectType As Global.System.Web.UI.WebControls.RadioButtonList
     Protected WithEvents ddlSeniorProjectAdvisor As Global.System.Web.UI.WebControls.DropDownList
-    Protected WithEvents ddlCoAdvisor As Global.System.Web.UI.WebControls.DropDownList
+    Protected WithEvents lstCoAdvisors As Global.System.Web.UI.WebControls.ListBox
     Protected WithEvents txtGroupMembers As Global.System.Web.UI.WebControls.TextBox
     Protected WithEvents rfvTitleTh As Global.System.Web.UI.WebControls.RequiredFieldValidator
     Protected WithEvents txtTitleTh As Global.System.Web.UI.WebControls.TextBox

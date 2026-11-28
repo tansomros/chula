@@ -122,6 +122,15 @@ Partial Public Class Student_Bio
     Protected WithEvents lblAdvisorName As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
+    '''lblAdmissionRound control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblAdmissionRound As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
     '''lblGPAX control.
     '''</summary>
     '''<remarks>

@@ -1,6 +1,6 @@
 <%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StudentSeniorProject.aspx.vb" Inherits=".StudentSeniorProject" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=10" />
+    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=14" />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="ach-page">
@@ -89,7 +89,14 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    <label>ปีการศึกษา (พ.ศ.) <span class="ach-star-red">*</span></label>
+                                    <asp:DropDownList ID="ddlAcademicYear" runat="server" CssClass="form-control select2">
+                                    </asp:DropDownList>
+                                </div>
+                            </div>
+                            <div class="col-md-8 col-sm-6">
                                 <div class="form-group">
                                     <label>รูปแบบโครงการ</label>
                                     <div class="reg-radio-inline">
@@ -113,9 +120,10 @@
                             </div>
                             <div class="col-md-6 col-sm-12">
                                 <div class="form-group">
-                                    <label>อาจารย์ที่ปรึกษาร่วม (Co-Advisor) <span class="spj-opt-tag">(ถ้ามี)</span></label>
-                                    <asp:DropDownList ID="ddlCoAdvisor" runat="server" CssClass="form-control select2">
-                                    </asp:DropDownList>
+                                    <label>อาจารย์ที่ปรึกษาร่วม (Co-Advisors) <span class="spj-opt-tag">(เลือกได้มากกว่า 1 ท่าน / ถ้ามี)</span></label>
+                                    <asp:ListBox ID="lstCoAdvisors" runat="server" SelectionMode="Multiple" CssClass="form-control select2"
+                                        data-placeholder="คลิกเพื่อเลือกอาจารย์ที่ปรึกษาร่วม (เลือกได้มากกว่า 1 ท่าน)"></asp:ListBox>
+                                    <span class="reg-field-hint">สามารถพิมพ์ชื่ออาจารย์เพื่อค้นหา และเพิ่มได้มากกว่า 1 ท่าน</span>
                                 </div>
                             </div>
                         </div>
@@ -228,6 +236,7 @@
                             <thead>
                                 <tr>
                                     <th class="text-center" style="width:52px;">#</th>
+                                    <th class="text-center" style="width:95px;">ปีการศึกษา</th>
                                     <th style="width:170px;">นิสิต</th>
                                     <th>ชื่อโครงการปริญญานิพนธ์ (ไทย / อังกฤษ)</th>
                                     <th style="width:210px;">อาจารย์ที่ปรึกษาหลัก</th>
@@ -239,6 +248,9 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td class="text-center"><span class="ach-row-num"><%# Container.ItemIndex + 1 %></span></td>
+                                            <td class="text-center" data-order='<%# DataBinder.Eval(Container.DataItem, "AcademicYearBe") %>'>
+                                                <span class="ach-year-pill"><%# DataBinder.Eval(Container.DataItem, "AcademicYearBe") %></span>
+                                            </td>
                                             <td>
                                                 <strong><%# HttpUtility.HtmlEncode(String.Concat(DataBinder.Eval(Container.DataItem, "StudentCode"))) %></strong>
                                                 <span class="ach-subtext"><%# HttpUtility.HtmlEncode(String.Concat(DataBinder.Eval(Container.DataItem, "StudentName"))) %></span>
@@ -248,7 +260,8 @@
                                                 <span class="ach-subtext"><%# HttpUtility.HtmlEncode(String.Concat(DataBinder.Eval(Container.DataItem, "TitleEn"))) %></span>
                                             </td>
                                             <td>
-                                                <%# HttpUtility.HtmlEncode(String.Concat(DataBinder.Eval(Container.DataItem, "AdvisorName"))) %>
+                                                <div><%# HttpUtility.HtmlEncode(String.Concat(DataBinder.Eval(Container.DataItem, "AdvisorName"))) %></div>
+                                                <%# FormatCoAdvisorSubtext(DataBinder.Eval(Container.DataItem, "CoAdvisorNames")) %>
                                             </td>
                                             <td class="text-center">
                                                 <a href='StudentSeniorProject.aspx?ActionType=senior&stdcode=<%# HttpUtility.UrlEncode(String.Concat(DataBinder.Eval(Container.DataItem, "StudentCode"))) %>'
@@ -298,7 +311,7 @@
                     autoWidth: false,
                     pageLength: 10,
                     lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'ทั้งหมด']],
-                    order: [],
+                    order: [[1, 'desc']],
                     columnDefs: [
                         { orderable: false, searchable: false, targets: [0, -1] }
                     ],

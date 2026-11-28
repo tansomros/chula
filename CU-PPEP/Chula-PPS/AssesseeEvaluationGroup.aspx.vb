@@ -99,10 +99,15 @@ Public Class AssesseeEvaluationGroup
         dt = ctlStd.Student_GetByCode(Request("std"))
         If dt.Rows.Count > 0 Then
             lblCode.Text = String.Concat(dt.Rows(0)("Student_Code"))
-            lblStudentName.Text = String.Concat(dt.Rows(0)("StudentName"))
-            'lblLevelClass.Text = String.Concat(dt.Rows(0)("LevelClass"))
             lblMajorName.Text = String.Concat(dt.Rows(0)("MajorName"))
             lblNickName.Text = String.Concat(dt.Rows(0)("NickName"))
+
+            If Request.Cookies("LANG").Value.ToLower() = "en" Then
+                lblStudentName.Text = String.Concat(dt.Rows(0)("StudentNameEng"))
+            Else
+                lblStudentName.Text = String.Concat(dt.Rows(0)("StudentName"))
+            End If
+
 
             If DBNull2Str(String.Concat(dt.Rows(0)("PicturePath"))) <> "" Then
                 Dim objfile As FileInfo = New FileInfo(Server.MapPath("~/" & stdPic & "/" & dt.Rows(0)("PicturePath")))

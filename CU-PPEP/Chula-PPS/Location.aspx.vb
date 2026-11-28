@@ -235,6 +235,7 @@ Public Class Location
                 txtAddress.Text = String.Concat(dtE.Rows(0)(objList.tblField(objList.fldPos.f06_Address).fldName))
                 If DBNull2Zero(dtE.Rows(0)(objList.tblField(objList.fldPos.f07_ProvinceID).fldName)) = 99 Then
                     ddlProvince.Visible = False
+                    txtstat.Visible = true
                 Else
                     ddlProvince.Visible = True
                     ddlProvince.SelectedValue = DBNull2Zero(dtE.Rows(0)(objList.tblField(objList.fldPos.f07_ProvinceID).fldName))
