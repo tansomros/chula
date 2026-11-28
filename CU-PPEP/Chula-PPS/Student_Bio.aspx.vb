@@ -1,4 +1,4 @@
-﻿Imports System.Data
+Imports System.Data
 Imports System.Data.SqlClient
 Imports System.IO
 Imports Subgurim.Controles
@@ -93,7 +93,6 @@ Public Class Student_Bio
 
 
                 lblAdvisorName.Text = String.Concat(.Item("AdvisorName"))
-                lblSeniorProject.Text = String.Concat(.Item("SeniorProjectName"))
 
 
                 lblFather_FirstName.Text = DBNull2Str(.Item(objStd.tblField(objStd.fldPos.f16_Father_FirstName).fldName))
@@ -206,7 +205,6 @@ Public Class Student_Bio
         lblMinorName.Text = ""
         'lblSubMinorName.Text = ""
         lblAdvisorName.Text = ""
-        lblSeniorProject.Text = ""
         lblGPAX.Text = ""
         lblEmail.Text = ""
         lblBirthDate.Text = ""

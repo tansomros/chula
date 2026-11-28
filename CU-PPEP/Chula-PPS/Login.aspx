@@ -1,4 +1,4 @@
-<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="Login.aspx.vb" Inherits=".Login" %>
+﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="Login.aspx.vb" Inherits=".Login" %>
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -8,7 +8,7 @@
 <link rel="stylesheet" type="text/css" href="css/loginstyles.css">
 <link rel="stylesheet" type="text/css" href="css/cu_button.css">
 <link rel="stylesheet" type="text/css" href="css/uidialog.css">
-<title>�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ ������Ѫ��ʵ�� ����ŧ�ó�����Է�����</title>
+<title>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</title>
  
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
 <script src="js/WaterMark.min.js" type="text/javascript"></script>
@@ -121,11 +121,11 @@ function MM_swapImage() { //v3.0
     <tr>
       <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
         <tr>
-          <td class="dialog_box title" id="headbox">�š�÷ӧҹ</td>
+          <td class="dialog_box title" id="headbox">ผลการทำงาน</td>
         </tr>
         <tr>
           <td align="center" class="dialog_content">
-              <asp:Label ID="lblAlert" runat="server">Username  ���� Password ���١��ͧ</asp:Label>
+              <asp:Label ID="lblAlert" runat="server">Username  หรือ Password ไม่ถูกต้อง</asp:Label>
   </td>
         </tr>
         <tr>
@@ -166,7 +166,7 @@ function MM_swapImage() { //v3.0
 <div id="footerLogin">
   <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
   <tr>
-    <td align="center">������Ѫ��ʵ�� ����ŧ�ó�����Է����� 254 ������� ࢵ�����ѹ ��ا෾��ҹ�� 10330 ��. 02-215-0871-7 �����. 02-255-8227</td>
+    <td align="center">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย 254 ถนนพญาไท เขตปทุมวัน กรุงเทพมหานคร 10330 โทร. 02-215-0871-7 โทรสาร. 02-255-8227</td>
   </tr>
 </table>
 </div>

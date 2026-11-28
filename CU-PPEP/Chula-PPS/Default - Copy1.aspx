@@ -1,4 +1,4 @@
-<%@ Page Title="Home Page" Language="vb"  AutoEventWireup="false"  CodeBehind="Default.aspx.vb" Inherits="._Default" %>
+﻿<%@ Page Title="Home Page" Language="vb"  AutoEventWireup="false"  CodeBehind="Default.aspx.vb" Inherits="._Default" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -6,7 +6,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=windows-874" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ ������Ѫ��ʵ�� ����ŧ�ó�����Է�����</title>
+<title>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</title>
   
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">  
 
@@ -37,12 +37,12 @@
   <header class="main-header">    
     <a href="#" class="logo">
     <span class="logo-mini"><b>PPEP</b></span>
-    <span class="logo-lg"><b>�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ</b></span>
+    <span class="logo-lg"><b>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ</b></span>
     </a>
     <nav class="navbar navbar-static-top">     
         <div class="slk-header" >
-            <span  class="header-mini">�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ </span>
-           <span  class="header-full">������Ѫ��ʵ�� ����ŧ�ó�����Է�����</span>
+            <span  class="header-mini">ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ </span>
+           <span  class="header-full">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</span>
         </div>
     </nav>
   </header>
@@ -76,7 +76,7 @@
               <i class="fa fa-lock"></i>
 
               <h3 class="box-title">
-                Login : �������к�
+                Login : เข้าสู่ระบบ
               </h3>
             </div>
             <div class="box-body">
@@ -112,7 +112,7 @@
                                               </tr>
                                               
                                               <tr>
-                                                  <td align="center"><a href="ForgotPassword.aspx" class="linkdowload">������ʼ�ҹ</a></td>
+                                                  <td align="center"><a href="ForgotPassword.aspx" class="linkdowload">ลืมรหัสผ่าน</a></td>
                                             </tr>
                                             
                                                       </table> 
@@ -192,7 +192,7 @@
             <div class="box-header">
               <i class="fa fa-users"></i>
 
-              <h3 class="box-title"> Admin'Message : ��С�Ȩҡ�������к�</h3>
+              <h3 class="box-title"> Admin'Message : ประกาศจากผู้ดูแลระบบ</h3>
              
                  <div class="box-tools pull-right">
                 <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
@@ -203,10 +203,10 @@
                  
             </div>
             <div class="box-body text-center">
-            <h3 class="text-red">��й�� �������к����ѧ��Ѻ��ا�к�����<br />
-         ���ͻ�ͧ�ѹ�������٭��� ����ҹ��ա����§��úѹ�֡Ẻ������ء�ç��� <br />���ҹ�ѧ����ö�٢�����������§ҹ��к��黡��</h3><br />
-      ��ҹ����ö����Һѹ�֡���������ա���� ���� 10 �ҷ� ���� ��ѧ�ҡ��ͤ�����С�ȹ������ <br />
-         ������㹤�������дǡ
+            <h3 class="text-red">ขณะนี้ ผู้ดูแลระบบกำลังปรับปรุงระบบอยู่<br />
+         เพื่อป้องกันข้อมูลสูญหาย ให้ท่านหลีกเลี่ยงการบันทึกแบบฟอร์มทุกโครงการ <br />แต่ท่านยังสามารถดูข้อมูลหรือรายงานในระบบได้ปกติ</h3><br />
+      ท่านสามารถเข้ามาบันทึกข้อมูลได้อีกครั้ง ภายใน 10 นาที หรือ หลังจากข้อความประกาศนี้หายไป <br />
+         ขออภัยในความไม่สะดวก
 
             </div>
             <div class="box-footer clearfix">
@@ -218,7 +218,7 @@
             <div class="box-header">
               <i class="fa fa-heart"></i>
 
-              <h3 class="box-title">ʹѺʹع��</h3>
+              <h3 class="box-title">สนับสนุนโดย</h3>
              
                  <div class="box-tools pull-right">
                 <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
@@ -292,7 +292,7 @@
             <div class="box-header">
               <i class="fa fa-newspaper-o"></i>
 
-              <h3 class="box-title">���ǻ�С��</h3>
+              <h3 class="box-title">ข่าวประกาศ</h3>
                  <div class="box-tools pull-right">
                 <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
                 </button>
@@ -340,7 +340,7 @@
             </div>
             <!-- /.chat -->
                <div class="box-footer clearfix no-border">
-                <asp:HyperLink ID="HyperLink2" class="buttonSave pull-right" runat="server" NavigateUrl="NewsAll.aspx"><i class="fa fa-plus"></i> ��ҹ���Ƿ�����</asp:HyperLink>    
+                <asp:HyperLink ID="HyperLink2" class="buttonSave pull-right" runat="server" NavigateUrl="NewsAll.aspx"><i class="fa fa-plus"></i> อ่านข่าวทั้งหมด</asp:HyperLink>    
             </div>
           </div>
         
@@ -374,12 +374,12 @@
             <div class="box-header">
               <i class="fa fa-expeditedssl"></i>
 
-              <h3 class="box-title">�š�÷ӧҹ</h3>
+              <h3 class="box-title">ผลการทำงาน</h3>
                  <div class="box-tools pull-right">               
               </div>
             </div>
             <div class="box-body chat" id="alert-box">
-                  <asp:Label ID="lblAlert" runat="server" CssClass="text-maroon">Username  ���� Password ���١��ͧ</asp:Label>                                                 
+                  <asp:Label ID="lblAlert" runat="server" CssClass="text-maroon">Username  หรือ Password ไม่ถูกต้อง</asp:Label>                                                 
               </div>
             <!-- /.chat -->
                <div class="box-footer clearfix no-border" align="center"> 
@@ -409,9 +409,9 @@
     </div>
        
 
-      <b>˹��½֡��Ժѵԧҹ�ԪҪվ ������Ѫ��ʵ�� ����ŧ�ó�����Է�����</b>
-        <br />254 ������� ࢵ�����ѹ ��ا෾��ҹ�� 10330
-          ���Ѿ��  02-218-8450-1 ����� 02-218-8450
+      <b>หน่วยฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</b>
+        <br />254 ถนนพญาไท เขตปทุมวัน กรุงเทพมหานคร 10330
+          โทรศัพท์  02-218-8450-1 โทรสาร 02-218-8450
     
   </footer>
   

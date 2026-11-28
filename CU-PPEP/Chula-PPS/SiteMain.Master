@@ -1,4 +1,4 @@
-<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="SiteMain.Master.vb" Inherits=".SiteMain" %>
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="SiteMain.Master.vb" Inherits=".SiteMain" %>
 
 <%@ Register assembly="DevExpress.Web.v23.2, Version=23.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" namespace="DevExpress.Web" tagprefix="dx" %>
 <%@ Register Src="~/ucMenu.ascx" TagPrefix="uc1" TagName="ucMenu" %>
@@ -13,7 +13,7 @@
   <link rel="stylesheet" type="text/css" href="css/uidialog.css">
  <link rel="stylesheet" type="text/css" href="css/pagestyles.css"> 
 
-<title>�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ ������Ѫ��ʵ�� ����ŧ�ó�����Է�����</title>
+<title>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</title>
 
  <link rel="stylesheet" type="text/css" href="css/smoothness/jquery-ui-1.7.2.custom.css">  
 <script type="text/javascript" src="js/jquery-1.3.2.min.js"></script>  
@@ -87,7 +87,7 @@
               <td><div id="menutop-lang">
                   <table width="100%" border="0" cellspacing="0" cellpadding="0" align="right">
                     <tr>
-                      <td align="center" valign="middle"><a href="Default.aspx">������Ѫ��ʵ�� ����ŧ�ó�����Է�����</a></td>
+                      <td align="center" valign="middle"><a href="Default.aspx">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</a></td>
                     </tr>
                   </table>
               </div>
@@ -158,9 +158,9 @@
                         <td><table  border="0" align="center" cellpadding="0" cellspacing="2">
                           <tr>
                             <td align="right" valign="middle"><img src="images/icon-account.png" width="10" height="10" align="absmiddle" /></td>
-                            <td> <asp:LinkButton ID="lnkAccount" runat="server" CssClass="user_mmnu"> ��������ǹ���</asp:LinkButton></td>
+                            <td> <asp:LinkButton ID="lnkAccount" runat="server" CssClass="user_mmnu"> ข้อมูลส่วนตัว</asp:LinkButton></td>
                             <td align="right" valign="middle"><img src="images/edit.png" width="10" height="10" align="absmiddle" /></td>
-                            <td> <asp:LinkButton ID="lnkChangePass" runat="server" CssClass="user_mmnu">����¹���ʼ�ҹ</asp:LinkButton></td>
+                            <td> <asp:LinkButton ID="lnkChangePass" runat="server" CssClass="user_mmnu">เปลี่ยนรหัสผ่าน</asp:LinkButton></td>
                           </tr>
                         </table></td>
                       </tr>
@@ -168,7 +168,7 @@
                         <td><table border="0" align="center" cellpadding="0" cellspacing="2">
                           <tr>
                              <td align="right" valign="middle"><img src="images/logout.png" width="10" height="10" align="absmiddle" /></td>
-            <td valign="middle"><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="Default.aspx?logout=YES" CssClass="user_mmnu">�͡�ҡ�к�</asp:HyperLink></td>
+            <td valign="middle"><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="Default.aspx?logout=YES" CssClass="user_mmnu">ออกจากระบบ</asp:HyperLink></td>
                           </tr>
                         </table></td>
                       </tr>

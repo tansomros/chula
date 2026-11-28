@@ -54,18 +54,14 @@
 
 ## 5. กฎ Encoding และวิธีตรวจสอบ Build (สำคัญมาก!)
 
-หน้าเดิมใน `Chula-PPS` จำนวนหนึ่งเข้ารหัสเป็น `Windows-874` (`TIS-620`) จึงไม่สามารถเปิด global `fileEncoding="utf-8"` ใน `Web.config` ได้ (หากไฟล์ UTF-8 ไม่มี BOM ตัวอักษรไทย เช่น `ด` จะเพี้ยนและทำให้ VB compiler error `BC30455`)
-
-**ทุกหน้า `.aspx` ที่ปรับปรุงใหม่ต้องทำ 2 อย่างเสมอ:**
-1. เพิ่ม `<location path="PageName.aspx">` ใน `Chula-PPS/Web.config`:
+ทั้งโปรเจกต์ `Chula-PPS` ถูกปรับเป็น **UTF-8 ทั้งระบบ** เรียบร้อยแล้ว (แปลงไฟล์ Windows-874 เก่าทั้ง 12 ไฟล์เป็น UTF-8 แล้ว):
+1. `Chula-PPS/Web.config` ตั้งค่า Global:
    ```xml
-   <location path="PageName.aspx">
-       <system.web>
-           <globalization culture="th-TH" uiCulture="th-TH" fileEncoding="utf-8" requestEncoding="utf-8" responseEncoding="utf-8" />
-       </system.web>
-   </location>
+   <globalization culture="th-TH" uiCulture="th-TH" fileEncoding="utf-8" requestEncoding="utf-8" responseEncoding="utf-8" />
    ```
-2. บันทึกไฟล์ `.aspx`, `.aspx.vb` และ `.css` ที่แก้ไขด้วย **UTF-8 BOM (`EF BB BF`)**
+   (หมายเหตุ: `Web.config` อยู่ใน `.gitignore` ดังนั้นเมื่อ Deploy บนเซิร์ฟเวอร์จริงให้ตรวจสอบบรรทัดนี้ให้ตรงกันด้วย)
+2. `Chula-PPS/Chula-PPEP.vbproj` ตั้งค่า `<CodePage>65001</CodePage>` เพื่อให้ `vbc.exe` คอมไพล์ `.vb` เป็น UTF-8 เสมอแม้ไม่มี BOM
+3. `CU-PPEP/.editorconfig` ตั้งค่า `charset = utf-8-bom` เพื่อลด diff ที่บรรทัดแรกของไฟล์เก่าที่มี BOM อยู่เดิม
 
 **คำสั่งตรวจสอบหลังแก้ไข (PowerShell 5.1):**
 ```powershell
@@ -89,3 +85,5 @@ $cbm.CompileFile('/PageName.aspx')
 | `Student_Bio.aspx` | `.bio-*` | โปรไฟล์ 2 คอลัมน์ + การ์ดรูปถ่าย/ฉุกเฉิน + ตารางประวัติการศึกษา |
 | `Student_Reg.aspx` | `.reg-*` | ฟอร์ม 6 แท็บ + ตรวจ Validator ข้ามแท็บ + ปุ่มก่อนหน้า/ถัดไป + Select2/UpdatePanel fix |
 | `PracticeHistory.aspx` | `.prh-*` | Hero + Profile Strip + KPI + DataTables.net (`#tbPracticeHistory`) + ปุ่มกรองปีการศึกษา |
+| `StudentSeniorProject.aspx` | `.spj-*` | บันทึกโครงการปริญญานิพนธ์ (ชื่อไทย/อังกฤษ + อ.ที่ปรึกษาหลัก/ร่วม + รายบุคคล/รายกลุ่ม) sync `Students.SeniorProjectID` |
+| `ResultPage.aspx` | `.res-*` | การ์ดแจ้งผลลัพธ์ตรงกลาง เปลี่ยนสี/ไอคอนอัตโนมัติตามสถานะ (สำเร็จ/เตือน/จำกัดสิทธิ์) |

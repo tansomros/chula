@@ -125,7 +125,7 @@ Public Class Student_Reg
 
 
                 ddlAdvisor.SelectedValue = String.Concat(.Item("AdvisorID"))
-                ddlSeniorProject.SelectedValue = String.Concat(.Item("SeniorProjectID"))
+                hdSeniorProjectID.Value = String.Concat(.Item("SeniorProjectID"))
 
 
                 txtFather_FirstName.Text = DBNull2Str(.Item(objStd.tblField(objStd.fldPos.f16_Father_FirstName).fldName))
@@ -312,7 +312,6 @@ Public Class Student_Reg
         'lblMinorName.Text = ""
         'lblSubMinorName.Text = ""
         ddlAdvisor.SelectedIndex = 0
-        ddlSeniorProject.SelectedIndex = 0
         txtGPAX.Text = ""
         txtLevelClass.Text = ""
         txtEmail.Text = ""
@@ -455,7 +454,7 @@ Public Class Student_Reg
             LevelClass = StrNull2Zero(txtLevelClass.Text)
         End If
 
-        ctlStd.Student_Update(lblStdCode.Text, ddlPrefix.SelectedValue, txtFirstNameTH.Text, txtLastNameTH.Text, txtNickName.Text, optGender.SelectedValue, txtEmail.Text, BDate, ddlBloodGroup.SelectedValue, txtTelephone.Text, txtMobile.Text, txtCongenitalDisease.Text, txtMedicineUsually.Text, txtMedicalHistory.Text, txtHobby.Text, txtTalent.Text, txtExpectations.Text, txtFather_FirstName.Text, txtFather_LastName.Text, txtFather_Career.Text, txtFather_Tel.Text, txtMother_FirstName.Text, txtMother_LastName.Text, txtMother_Career.Text, txtMother_Tel.Text, StrNull2Zero(txtSibling.Text), StrNull2Zero(txtChildNo.Text), txtAddressCard.Text, txtDistrict.Text, txtCity.Text, StrNull2Zero(ddlProvince.SelectedValue), ddlProvince.SelectedItem.Text, txtZipCode.Text, txtPrimarySchool.Text, txtPrimaryProvince.Text, StrNull2Zero(txtPrimaryYear.Text), txtSecondarySchool.Text, txtSecondaryProvince.Text, StrNull2Zero(txtSecondaryYear.Text), txtHighSchool.Text, txtHighProvince.Text, StrNull2Zero(txtHighYear.Text), txtContactName.Text, txtContactTel.Text, txtContactAddress.Text, txtContactRelation.Text, Session("picname"), Request.Cookies("UserID").Value, StrNull2Double(txtGPAX.Text), txtAddressLive.Text, txtTelLive.Text, txtFirstNameEN.Text, txtLastNameEN.Text, txtRegion.Text, txtMedicalRecommend.Text, txtHospital.Text, txtDoctor.Text, txtCharacter.Text, txtFavoriteSubject.Text, txtExperience.Text, ddlPayor.SelectedValue, txtPayorDesc.Text, txtLinkCV.Text, StrNull2Zero(ddlMajor.SelectedValue), StrNull2Zero(ddlMinor.SelectedValue), StrNull2Zero(ddlAdvisor.SelectedValue), StrNull2Zero(ddlSeniorProject.SelectedValue), StrNull2Zero(ddlStudentStatus.SelectedValue), LevelClass)
+        ctlStd.Student_Update(lblStdCode.Text, ddlPrefix.SelectedValue, txtFirstNameTH.Text, txtLastNameTH.Text, txtNickName.Text, optGender.SelectedValue, txtEmail.Text, BDate, ddlBloodGroup.SelectedValue, txtTelephone.Text, txtMobile.Text, txtCongenitalDisease.Text, txtMedicineUsually.Text, txtMedicalHistory.Text, txtHobby.Text, txtTalent.Text, txtExpectations.Text, txtFather_FirstName.Text, txtFather_LastName.Text, txtFather_Career.Text, txtFather_Tel.Text, txtMother_FirstName.Text, txtMother_LastName.Text, txtMother_Career.Text, txtMother_Tel.Text, StrNull2Zero(txtSibling.Text), StrNull2Zero(txtChildNo.Text), txtAddressCard.Text, txtDistrict.Text, txtCity.Text, StrNull2Zero(ddlProvince.SelectedValue), ddlProvince.SelectedItem.Text, txtZipCode.Text, txtPrimarySchool.Text, txtPrimaryProvince.Text, StrNull2Zero(txtPrimaryYear.Text), txtSecondarySchool.Text, txtSecondaryProvince.Text, StrNull2Zero(txtSecondaryYear.Text), txtHighSchool.Text, txtHighProvince.Text, StrNull2Zero(txtHighYear.Text), txtContactName.Text, txtContactTel.Text, txtContactAddress.Text, txtContactRelation.Text, Session("picname"), Request.Cookies("UserID").Value, StrNull2Double(txtGPAX.Text), txtAddressLive.Text, txtTelLive.Text, txtFirstNameEN.Text, txtLastNameEN.Text, txtRegion.Text, txtMedicalRecommend.Text, txtHospital.Text, txtDoctor.Text, txtCharacter.Text, txtFavoriteSubject.Text, txtExperience.Text, ddlPayor.SelectedValue, txtPayorDesc.Text, txtLinkCV.Text, StrNull2Zero(ddlMajor.SelectedValue), StrNull2Zero(ddlMinor.SelectedValue), StrNull2Zero(ddlAdvisor.SelectedValue), StrNull2Zero(hdSeniorProjectID.Value), StrNull2Zero(ddlStudentStatus.SelectedValue), LevelClass)
 
         Dim objuser As New UserController
         If txtEmail.Text <> "" Then
@@ -527,13 +526,6 @@ Public Class Student_Reg
         dtPs = ctlP.Person_GetByType("T")
         If dtPs.Rows.Count > 0 Then
             With ddlAdvisor
-                .DataSource = dtPs
-                .DataTextField = "PersonName"
-                .DataValueField = "PersonID"
-                .DataBind()
-                .SelectedIndex = 0
-            End With
-            With ddlSeniorProject
                 .DataSource = dtPs
                 .DataTextField = "PersonName"
                 .DataValueField = "PersonID"

@@ -1,4 +1,4 @@
-<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site000.Master.vb" Inherits=".Site000" %>
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site000.Master.vb" Inherits=".Site000" %>
 <%@ Register src="ucMenu.ascx" tagname="ucMenu" tagprefix="uc1" %>
 <%@ Register Src="~/ucFooter.ascx" TagPrefix="uc1" TagName="ucFooter" %>
 
@@ -10,7 +10,7 @@
   <link rel="stylesheet" type="text/css" href="css/uidialog.css">
  <link rel="stylesheet" type="text/css" href="css/pagestyles.css"> 
 
-<title>�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ ������Ѫ��ʵ�� ����ŧ�ó�����Է�����</title>
+<title>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</title>
 
  <link rel="stylesheet" type="text/css" href="css/smoothness/jquery-ui-1.7.2.custom.css">  
 <script type="text/javascript" src="js/jquery-1.3.2.min.js"></script>  
@@ -116,7 +116,7 @@
               <td><div id="menutop-lang">
                   <table width="100%" border="0" cellspacing="0" cellpadding="0">
                     <tr>
-                      <td align="center" valign="middle"><a href="Home.aspx">������Ѫ��ʵ�� ����ŧ�ó�����Է�����</a></td>
+                      <td align="center" valign="middle"><a href="Home.aspx">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</a></td>
                     </tr>
                   </table>
               </div></td>
@@ -169,15 +169,15 @@
                         <td><table  border="0" align="center" cellpadding="0" cellspacing="0">
                           <tr>
                            
-                            <td><i class="fa fa-info-circle text-yellow"></i> <asp:LinkButton ID="lnkAccount" runat="server" CssClass="user_mmnu"> ��������ǹ���</asp:LinkButton></td>
+                            <td><i class="fa fa-info-circle text-yellow"></i> <asp:LinkButton ID="lnkAccount" runat="server" CssClass="user_mmnu"> ข้อมูลส่วนตัว</asp:LinkButton></td>
                        
-                            <td><i class="fa fa-key text-yellow"></i> <asp:LinkButton ID="lnkChangePass" runat="server" CssClass="user_mmnu">����¹���ʼ�ҹ</asp:LinkButton></td>
+                            <td><i class="fa fa-key text-yellow"></i> <asp:LinkButton ID="lnkChangePass" runat="server" CssClass="user_mmnu">เปลี่ยนรหัสผ่าน</asp:LinkButton></td>
                           </tr>
                         </table></td>
                       </tr>
                       <tr>
                        <td align="center" Class="user_mmnu">
-                           <i class="fa fa-lock text-yellow"></i><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="Default.aspx?logout=YES" CssClass="user_mmnu">�͡�ҡ�к�</asp:HyperLink></td>                       
+                           <i class="fa fa-lock text-yellow"></i><asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="Default.aspx?logout=YES" CssClass="user_mmnu">ออกจากระบบ</asp:HyperLink></td>                       
                       </tr>
                     </table></td>
                   </tr>

@@ -1,14 +1,15 @@
-<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Student_Reg.aspx.vb" Inherits=".Student_Reg" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Student_Reg.aspx.vb" Inherits=".Student_Reg" %>
 
 <%@ Register Assembly="FUA" Namespace="Subgurim.Controles" TagPrefix="cc1" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc2" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link rel="stylesheet" type="text/css" href="css/uidialog.css" />
-    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=8" />
+    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=11" />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="ach-page">
         <asp:HiddenField ID="hdStudentID" runat="server" />
+        <asp:HiddenField ID="hdSeniorProjectID" runat="server" Value="0" />
         <input type="hidden" id="hdActiveRegTab" name="hdActiveRegTab" value="#tabGeneral" />
 
         <!-- Hero Header Banner -->
@@ -35,6 +36,42 @@
             </div>
         </div>
 
+        <!-- Main 2-Column Layout: Left Photo Card + Right Tabbed Form -->
+        <div class="row reg-main-row">
+            <!-- Left Small Card: รูปประจำตัว -->
+            <div class="col-lg-3 col-md-4">
+                <div class="ach-card reg-photo-card">
+                    <div class="ach-card-header">
+                        <h3 class="ach-card-title">
+                            <i class="fa fa-camera"></i> รูปประจำตัว
+                        </h3>
+                    </div>
+                    <div class="ach-card-body">
+                        <div class="text-center" style="margin-bottom:14px;">
+                            <div class="bio-photo-frame">
+                                <asp:Image ID="picStudent" runat="server" ImageUrl="images/unpic.jpg" Width="150px" />
+                            </div>
+                        </div>
+
+                        <div class="form-group reg-photo-uploader">
+                            <label>อัปโหลดรูปภาพใหม่</label>
+                            <div class="reg-uploader-box">
+                                <cc1:FileUploaderAJAX ID="FileUploaderAJAX1" runat="server" />
+                            </div>
+                        </div>
+
+                        <div class="reg-photo-guide">
+                            <strong><i class="fa fa-info-circle" style="color:#008749;"></i> คำแนะนำรูปประจำตัว</strong>
+                            1. ไฟล์ <b>JPG</b> เท่านั้น ขนาดไม่เกิน <b>500 KB</b> (แนะนำ ~150×180 px)<br />
+                            2. ชื่อไฟล์ต้องเป็นภาษาอังกฤษ<br />
+                            3. ภาพติดบัตรทางการ สุภาพ สวมชุดนิสิตหรือชุดปฏิบัติวิชาชีพเท่านั้น
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Tabbed Form Card + Action Bar -->
+            <div class="col-lg-9 col-md-8">
         <!-- Tabbed Form Card -->
         <div class="reg-tabs-card">
             <ul id="regTabs" class="nav nav-tabs reg-tabs-nav" role="tablist">
@@ -70,7 +107,7 @@
                 </li>
                 <li role="presentation">
                     <a href="#tabEmergencyPhoto" aria-controls="tabEmergencyPhoto" role="tab" data-toggle="tab">
-                        <i class="fa fa-ambulance"></i> 6. ผู้ติดต่อฉุกเฉิน &amp; รูปประจำตัว
+                        <i class="fa fa-ambulance"></i> 6. ผู้ติดต่อกรณีฉุกเฉิน
                         <span class="reg-tab-error-dot" title="มีข้อมูลจำเป็นที่ยังไม่ได้กรอก"></span>
                     </a>
                 </li>
@@ -119,25 +156,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3 col-sm-6">
-                                <div class="form-group">
-                                    <label>รอบสมัครเข้าเรียน</label>
-                                    <asp:DropDownList ID="ddlAdmissionRound" runat="server" CssClass="form-control select2">
-                                        <asp:ListItem Text="-- กรุณาเลือก --" Value="" />
-                                        <asp:ListItem Text="รอบ Portfolio" Value="" disabled="true" style="font-weight:bold" />
-                                        <asp:ListItem Text="  - Port โอลิมปิกวิชาการ" Value="1" />
-                                        <asp:ListItem Text="  - Port ภาษาอังกฤษ" Value="2" />
-                                        <asp:ListItem Text="รอบ Quota" Value="" disabled="true" style="font-weight:bold" />
-                                        <asp:ListItem Text="  - Quota สาธิตจุฬาฯ" Value="3" />
-                                        <asp:ListItem Text="  - Quota กีฬาชาติ" Value="4" />
-                                        <asp:ListItem Text="  - Quota จุฬาชนบท" Value="5" />
-                                        <asp:ListItem Text="  - Quota มหาดไทย" Value="6" />
-                                        <asp:ListItem Text="  - Quota กำเนิดวิทย์" Value="7" />
-                                        <asp:ListItem Text="รอบ กสพท." Value="8" style="font-weight:bold" />
-                                        <asp:ListItem Text="อื่นๆ" Value="99" style="font-weight:bold" />
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
+                           
                         </div>
 
                         <div class="row">
@@ -187,14 +206,14 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-3 col-sm-6">
+                            <div class="col-md-4 col-sm-6">
                                 <div class="form-group">
                                     <label>สาขาวิชา</label>
                                     <asp:DropDownList ID="ddlMajor" runat="server" AutoPostBack="True" CssClass="form-control select2">
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-3 col-sm-6">
+                            <div class="col-md-4 col-sm-6">
                                 <div class="form-group">
                                     <label>สาขา (แขนง)</label>
                                     <asp:UpdatePanel ID="UpdatePanel1" runat="server">
@@ -208,45 +227,58 @@
                                     </asp:UpdatePanel>
                                 </div>
                             </div>
-                            <div class="col-md-3 col-sm-6">
+                            <div class="col-md-4 col-sm-12">
                                 <div class="form-group">
                                     <label>อาจารย์ที่ปรึกษา (Academic Advisor)</label>
                                     <asp:DropDownList ID="ddlAdvisor" runat="server" CssClass="form-control select2">
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-3 col-sm-6">
-                                <div class="form-group">
-                                    <label>อาจารย์ที่ปรึกษาหลักโครงการปริญญานิพนธ์</label>
-                                    <asp:DropDownList ID="ddlSeniorProject" runat="server" CssClass="form-control select2">
-                                    </asp:DropDownList>
-                                </div>
-                            </div>
                         </div>
 
                         <div class="row">
-                            <div class="col-md-3 col-sm-6">
-                                <div class="form-group">
-                                    <label>GPAX <span class="ach-star-red">*</span></label>
-                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator14" runat="server"
-                                        ControlToValidate="txtGPAX" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
-                                    </asp:RequiredFieldValidator>
-                                    <asp:TextBox ID="txtGPAX" runat="server" CssClass="form-control text-center" MaxLength="4" placeholder="เช่น 3.50"></asp:TextBox>
-                                </div>
-                            </div>
-                            <div class="col-md-5 col-sm-6">
+   <div class="col-md-4 col-sm-6">
+     <div class="form-group">
+         <label>รอบสมัครเข้าศึกษา</label>
+         <asp:DropDownList ID="ddlAdmissionRound" runat="server" CssClass="form-control select2">
+             <asp:ListItem Text="-- กรุณาเลือก --" Value="" />
+             <asp:ListItem Text="รอบ Portfolio" Value="" disabled="true" style="font-weight:bold" />
+             <asp:ListItem Text="  - Port โอลิมปิกวิชาการ" Value="1" />
+             <asp:ListItem Text="  - Port ภาษาอังกฤษ" Value="2" />
+             <asp:ListItem Text="รอบ Quota" Value="" disabled="true" style="font-weight:bold" />
+             <asp:ListItem Text="  - Quota สาธิตจุฬาฯ" Value="3" />
+             <asp:ListItem Text="  - Quota กีฬาชาติ" Value="4" />
+             <asp:ListItem Text="  - Quota จุฬาชนบท" Value="5" />
+             <asp:ListItem Text="  - Quota มหาดไทย" Value="6" />
+             <asp:ListItem Text="  - Quota กำเนิดวิทย์" Value="7" />
+             <asp:ListItem Text="รอบ กสพท." Value="8" style="font-weight:bold" />
+             <asp:ListItem Text="อื่นๆ" Value="99" style="font-weight:bold" />
+         </asp:DropDownList>
+     </div>
+ </div>                         
+                          
+                            <div class="col-md-2 col-sm-6">
                                 <div class="form-group">
                                     <label>สถานะนิสิต</label>
                                     <asp:DropDownList CssClass="form-control select2" ID="ddlStudentStatus" runat="server">
                                     </asp:DropDownList>
                                 </div>
                             </div>
-                            <div class="col-md-4 col-sm-6">
+                            <div class="col-md-2 col-sm-6">
                                 <div class="form-group">
                                     <label>กำลังศึกษาชั้นปีที่</label>
                                     <asp:TextBox ID="txtLevelClass" runat="server" CssClass="form-control text-center"></asp:TextBox>
                                 </div>
                             </div>
+                              <div class="col-md-4 col-sm-6">
+      <div class="form-group">
+          <label>GPAX <span class="ach-star-red">*</span></label>
+          <asp:RequiredFieldValidator ID="RequiredFieldValidator14" runat="server"
+              ControlToValidate="txtGPAX" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
+          </asp:RequiredFieldValidator>
+          <asp:TextBox ID="txtGPAX" runat="server" CssClass="form-control text-center" MaxLength="4" placeholder="เช่น 3.50"></asp:TextBox>
+      </div>
+  </div>
                         </div>
                     </div>
                 </div>
@@ -786,87 +818,54 @@
                     </div>
                 </div>
 
-                <!-- ==================== TAB 6: ผู้ติดต่อฉุกเฉิน & รูปประจำตัว ==================== -->
+                <!-- ==================== TAB 6: ผู้ติดต่อกรณีฉุกเฉิน ==================== -->
                 <div role="tabpanel" class="tab-pane" id="tabEmergencyPhoto">
-                    <div class="row">
-                        <div class="col-md-7">
-                            <div class="ach-section" style="border-bottom:0; margin-bottom:0; padding-bottom:0;">
-                                <div class="ach-section-head">
-                                    <span class="ach-section-num" style="background:#fff1f2; color:#be123c; border-color:#fecdd3;">
-                                        <i class="fa fa-ambulance"></i>
-                                    </span>
-                                    <h4 class="ach-section-title">ผู้ติดต่อกรณีฉุกเฉิน</h4>
-                                </div>
+                    <div class="ach-section" style="border-bottom:0; margin-bottom:0; padding-bottom:0;">
+                        <div class="ach-section-head">
+                            <span class="ach-section-num" style="background:#fff1f2; color:#be123c; border-color:#fecdd3;">
+                                <i class="fa fa-ambulance"></i>
+                            </span>
+                            <h4 class="ach-section-title">ผู้ติดต่อกรณีฉุกเฉิน</h4>
+                        </div>
 
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>ชื่อ-นามสกุล <span class="ach-star-red">*</span></label>
-                                            <asp:RequiredFieldValidator ID="RequiredFieldValidator10" runat="server"
-                                                ControlToValidate="txtContactName" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
-                                            </asp:RequiredFieldValidator>
-                                            <asp:TextBox ID="txtContactName" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>เกี่ยวข้องเป็น <span class="ach-star-red">*</span></label>
-                                            <asp:RequiredFieldValidator ID="RequiredFieldValidator13" runat="server"
-                                                ControlToValidate="txtContactRelation" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
-                                            </asp:RequiredFieldValidator>
-                                            <asp:TextBox ID="txtContactRelation" runat="server" CssClass="form-control" MaxLength="20"></asp:TextBox>
-                                        </div>
-                                    </div>
+                        <div class="row">
+                            <div class="col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    <label>ชื่อ-นามสกุล <span class="ach-star-red">*</span></label>
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator10" runat="server"
+                                        ControlToValidate="txtContactName" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
+                                    </asp:RequiredFieldValidator>
+                                    <asp:TextBox ID="txtContactName" runat="server" CssClass="form-control" MaxLength="50"></asp:TextBox>
                                 </div>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>เบอร์โทรศัพท์ <span class="ach-star-red">*</span></label>
-                                            <asp:RequiredFieldValidator ID="RequiredFieldValidator11" runat="server"
-                                                ControlToValidate="txtContactTel" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
-                                            </asp:RequiredFieldValidator>
-                                            <asp:TextBox ID="txtContactTel" runat="server" CssClass="form-control" MaxLength="25"></asp:TextBox>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label>ที่อยู่ <span class="ach-star-red">*</span></label>
-                                            <asp:RequiredFieldValidator ID="RequiredFieldValidator12" runat="server"
-                                                ControlToValidate="txtContactAddress" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
-                                            </asp:RequiredFieldValidator>
-                                            <asp:TextBox ID="txtContactAddress" runat="server" CssClass="form-control" MaxLength="100"></asp:TextBox>
-                                        </div>
-                                    </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    <label>เกี่ยวข้องเป็น <span class="ach-star-red">*</span></label>
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator13" runat="server"
+                                        ControlToValidate="txtContactRelation" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
+                                    </asp:RequiredFieldValidator>
+                                    <asp:TextBox ID="txtContactRelation" runat="server" CssClass="form-control" MaxLength="20"></asp:TextBox>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label>เบอร์โทรศัพท์ <span class="ach-star-red">*</span></label>
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator11" runat="server"
+                                        ControlToValidate="txtContactTel" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
+                                    </asp:RequiredFieldValidator>
+                                    <asp:TextBox ID="txtContactTel" runat="server" CssClass="form-control" MaxLength="25"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-md-5">
-                            <div class="ach-section" style="border-bottom:0; margin-bottom:0; padding-bottom:0;">
-                                <div class="ach-section-head">
-                                    <span class="ach-section-num">
-                                        <i class="fa fa-picture-o"></i>
-                                    </span>
-                                    <h4 class="ach-section-title">รูปประจำตัว</h4>
-                                </div>
-
-                                <div class="text-center" style="margin-bottom:14px;">
-                                    <div class="bio-photo-frame">
-                                        <asp:Image ID="picStudent" runat="server" ImageUrl="images/unpic.jpg" Width="150px" />
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label>อัปโหลดรูปภาพใหม่</label>
-                                    <cc1:FileUploaderAJAX ID="FileUploaderAJAX1" runat="server" />
-                                </div>
-
-                                <div class="reg-photo-guide">
-                                    <strong><i class="fa fa-info-circle" style="color:#008749;"></i> คำแนะนำรูปประจำตัว</strong>
-                                    1. ชนิดไฟล์รูปภาพเป็น <b>JPG</b> เท่านั้น ขนาดไม่เกิน <b>500 KB</b> (แนะนำกว้าง ~150 px สูง ~180 px)<br />
-                                    2. ชื่อไฟล์ต้องเป็นภาษาอังกฤษ<br />
-                                    3. เป็นภาพติดบัตรทางการ สุภาพ สวมชุดนิสิต หรือชุดปฏิบัติวิชาชีพเท่านั้น (งดใส่หมวก แว่นตาแฟชั่น หรือโพสต์ท่าทาง)
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>ที่อยู่ <span class="ach-star-red">*</span></label>
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator12" runat="server"
+                                        ControlToValidate="txtContactAddress" CssClass="reg-val-msg" ErrorMessage="โปรดกรอก" Display="Dynamic">
+                                    </asp:RequiredFieldValidator>
+                                    <asp:TextBox ID="txtContactAddress" runat="server" CssClass="form-control" MaxLength="100"></asp:TextBox>
                                 </div>
                             </div>
                         </div>
@@ -889,6 +888,8 @@
                 <asp:Button ID="cmdClear" runat="server" CausesValidation="False" CssClass="ach-btn ach-btn-secondary" Text="ล้างค่า" />
                 <asp:Button ID="cmdPrint" runat="server" CausesValidation="False" CssClass="ach-btn ach-btn-warning-soft" Text="พิมพ์" />
                 <asp:Button ID="cmdSave" runat="server" CssClass="ach-btn ach-btn-primary" Text="บันทึกข้อมูล" OnClientClick="return regValidateAndFocusTab();" />
+            </div>
+        </div>
             </div>
         </div>
     </div>

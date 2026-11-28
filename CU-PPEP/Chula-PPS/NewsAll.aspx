@@ -1,4 +1,4 @@
-<%@ Page Title="Home Page" Language="vb"  AutoEventWireup="false"  CodeBehind="NewsAll.aspx.vb" Inherits=".NewsAll" %>
+﻿<%@ Page Title="Home Page" Language="vb"  AutoEventWireup="false"  CodeBehind="NewsAll.aspx.vb" Inherits=".NewsAll" %>
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
 
@@ -8,7 +8,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=windows-874" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ ������Ѫ��ʵ�� ����ŧ�ó�����Է�����</title>
+<title>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon"/>
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">  
@@ -39,12 +39,12 @@
   <header class="main-header">    
     <a href="#" class="logo">
     <span class="logo-mini"><b>PPEP</b></span>
-    <span class="logo-lg"><b>�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ</b></span>
+    <span class="logo-lg"><b>ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ</b></span>
     </a>
     <nav class="navbar navbar-static-top">     
         <div class="slk-header" >
-            <span  class="header-mini">�к��ҹ�����š�ý֡��Ժѵԧҹ�ԪҪվ </span>
-           <span  class="header-full">������Ѫ��ʵ�� ����ŧ�ó�����Է�����</span>
+            <span  class="header-mini">ระบบฐานข้อมูลการฝึกปฏิบัติงานวิชาชีพ </span>
+           <span  class="header-full">คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</span>
         </div>
     </nav>
   </header>
@@ -123,9 +123,9 @@
     </div>
        
 
-      <b>˹��½֡��Ժѵԧҹ�ԪҪվ ������Ѫ��ʵ�� ����ŧ�ó�����Է�����</b>
-        <br />254 ������� ࢵ�����ѹ ��ا෾��ҹ�� 10330
-          ���Ѿ��  02-218-8450-1 ����� 02-218-8450
+      <b>หน่วยฝึกปฏิบัติงานวิชาชีพ คณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</b>
+        <br />254 ถนนพญาไท เขตปทุมวัน กรุงเทพมหานคร 10330
+          โทรศัพท์  02-218-8450-1 โทรสาร 02-218-8450
     
   </footer>
   

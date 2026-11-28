@@ -21,8 +21,14 @@
                     <li class="active"><a class="active" href="PracticeHistory.aspx?ActionType=mnuPracticeHistory"><i class="fa fa-history"></i> <span>ประวัติการฝึกปฏิบัติงานวิชาชีพ</span></a></li>
                 <% Else%>
                     <li><a href="PracticeHistory.aspx?ActionType=mnuPracticeHistory"><i class="fa fa-history"></i> <span>ประวัติการฝึกปฏิบัติงานวิชาชีพ</span></a></li>  
-                <% End If%>           
+                <% End If%>
     
+                <% If Request("ActionType") = "senior" Then%>
+                    <li class="active"><a class="active" href="StudentSeniorProject.aspx?ActionType=senior"><i class="fa fa-graduation-cap"></i> <span>ข้อมูลปริญญานิพนธ์</span></a></li>
+                <% Else%>
+                    <li><a href="StudentSeniorProject.aspx?ActionType=senior"><i class="fa fa-graduation-cap"></i> <span>ข้อมูลปริญญานิพนธ์</span></a></li>
+                <% End If%>
+
                 <% If Request("ActionType") = "port" Then%>
                   <li class="active"><a class="active" href="StudentAchievement.aspx?ActionType=port"><i class="fa fa-trophy"></i> <span>ผลงานนิสิต</span></a></li>
                 <% Else%>
@@ -83,9 +89,9 @@
             </li>
 
                   <% If Request("ItemType") = "asmst" Then%>
-                      <li class="active"><a href="StudentAsmStatus.aspx?ItemType=asmst"><i class="glyphicon glyphicon-heart"></i>สถานะการประเมิน <small class="label bg-red">new</small></a>  </li>
+                      <li class="active"><a href="StudentAsmStatus.aspx?ItemType=asmst"><i class="glyphicon glyphicon-heart"></i>สถานะการประเมิน </a>  </li>
                   <% Else %>
-                      <li><a href="StudentAsmStatus.aspx?ItemType=asmst"><i class="glyphicon glyphicon-heart"></i>สถานะการประเมิน <small class="label bg-red">new</small></a>  </li>
+                      <li><a href="StudentAsmStatus.aspx?ItemType=asmst"><i class="glyphicon glyphicon-heart"></i>สถานะการประเมิน </a>  </li>
                   <% End If %>  
 
       <!-- menu PC2 for student here --->
@@ -264,6 +270,13 @@
       <% Else%>
           <li><a href="StudentPrintCert.aspx?ActionType=std&ItemType=cert&m=cert"><i class="fa fa-certificate"></i>พิมพ์ใบรับรอง</a></li>
       <% End If%> 
+
+      <% If Request("ItemType") = "senior" Then%>
+          <li class="active"><a class="active" href="StudentSeniorProject.aspx?ActionType=std&ItemType=senior"><i class="fa fa-graduation-cap"></i> <span>ข้อมูลปริญญานิพนธ์</span></a></li>
+      <% Else%>
+          <li><a href="StudentSeniorProject.aspx?ActionType=std&ItemType=senior"><i class="fa fa-graduation-cap"></i> <span>ข้อมูลปริญญานิพนธ์</span></a></li>
+      <% End If%>
+
 
           </ul>     
             </li>

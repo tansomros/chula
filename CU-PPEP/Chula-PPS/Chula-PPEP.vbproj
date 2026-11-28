@@ -15,6 +15,7 @@
     </RootNamespace>
     <AssemblyName>BigLion.Chula.PPS</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <CodePage>65001</CodePage>
     <MyType>Custom</MyType>
     <UseIISExpress>true</UseIISExpress>
     <FileUpgradeFlags>
@@ -288,6 +289,7 @@
     <Content Include="Student_Bio.aspx" />
     <Content Include="Person_Reg.aspx" />
     <Content Include="PracticeHistory.aspx" />
+    <Content Include="StudentSeniorProject.aspx" />
     <Content Include="StudentAchievement.aspx" />
     <Content Include="StudentAchievementModify.aspx" />
     <Content Include="css\student-achievement.css" />
@@ -1237,6 +1239,7 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controllers\StudentAchievementController.vb" />
+    <Compile Include="Controllers\StudentSeniorProjectController.vb" />
     <Compile Include="PracticeHistory.aspx.designer.vb">
       <DependentUpon>PracticeHistory.aspx</DependentUpon>
     </Compile>
@@ -1256,6 +1259,13 @@
     </Compile>
     <Compile Include="StudentAchievementModify.aspx.vb">
       <DependentUpon>StudentAchievementModify.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StudentSeniorProject.aspx.designer.vb">
+      <DependentUpon>StudentSeniorProject.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StudentSeniorProject.aspx.vb">
+      <DependentUpon>StudentSeniorProject.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Reports\printStudentBio.aspx.designer.vb">

@@ -1,0 +1,4 @@
+root = true
+
+[*.{aspx,ascx,master,vb,css}]
+charset = utf-8-bom
