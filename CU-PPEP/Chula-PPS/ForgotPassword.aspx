@@ -1,4 +1,4 @@
-<%@ Page Title="ลืมรหัสผ่าน" Language="vb" AutoEventWireup="false" CodeBehind="ForgotPassword.aspx.vb" Inherits=".ForgotPassword" %>
+﻿<%@ Page Title="ลืมรหัสผ่าน" Language="vb" AutoEventWireup="false" CodeBehind="ForgotPassword.aspx.vb" Inherits=".ForgotPassword" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="th">

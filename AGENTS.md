@@ -19,10 +19,12 @@
 - **Non-bold student code & name**: Student IDs (`รหัสนิสิต`) and Student Names (`ชื่อ-นามสกุล`) in tables MUST use normal weight (`font-weight: 400`), never bold.
 - **Bilingual TH/EN support**: Preceptor, training-site, and policy pages support international sites. Detect language via `HttpCookie("LANG")` (`"en"` vs Thai) where dynamic switching applies, and pair Thai labels/tabs with subtle English subtitles.
 - **Active tab contrast**: On active green tabs (`#008749` background), English subtitles (`.loc-tab-en`) MUST use high-contrast light text (`rgba(255, 255, 255, 0.88)`), never green text.
-- **Clean DataTables**: Use concise search labels (`ค้นหา` / `Filter`) with comfortable spacing, and disable sorting on action columns.
+- **Clean DataTables**: Default `pageLength` MUST be `10` on all DataTables (never `25`), use concise search labels (`ค้นหา` / `Filter`) with comfortable spacing, and disable sorting on action columns.
 - **No mobile overlap**: Never set fixed `height: 50px` on `.main-header` so mobile stacked headers never overlap Hero Banners.
 
 ### ASP.NET WebForms VB.NET Safety Rules
+- **UTF-8 with BOM on all `.aspx` files**: Always ensure every edited/created `.aspx` file in `CU-PPEP/Chula-PPS` has a UTF-8 BOM (`EF BB BF`) after writing (e.g., via `[System.IO.File]::WriteAllText($p, $content, (New-Object System.Text.UTF8Encoding($true)))`). Without BOM, ASP.NET WebForms on Windows Thai locale misreads files as `windows-874` and corrupts Thai text.
+- **Single-quoted attributes with inline VB**: When an HTML attribute (like `href`) contains `<%= ... row("Col") ... %>` with double quotes, wrap the HTML attribute in single quotes (`href='...<%= ... row("Col") %>...'`) so IDE HTML formatters never split the VB string literal across lines.
 - **Single-statement `<% ... %>`**: Keep every inline `<% ... %>` block to a single VB statement. Never place multiple `Dim`/statements in one block or embed quoted VB `If(...)` inside HTML attributes like `class="..."` (IDE auto-formatting breaks line wrapping). Use separate `<% If ... Then %> ... <% Else %> ... <% End If %>` tags.
 - **Never wrap `runat="server"` inside `<% If %>`**: Keep `<asp:GridView>` and other server controls unconditionally in the control tree; hide empty wrappers via CSS (`.prc-grid-wrap:not(:has(table)) { display: none; }`).
 - **100% Designer & Code-Behind Parity**: Preserve all `Protected WithEvents` control IDs and exact control types (`Button`, `LinkButton`, `ImageButton`), `GridView` column indexes (`Cells(i)`), `DataKeyNames`, `FindControl(...)` targets, `UpdatePanel` triggers, and legacy controls inside `<!-- ... -->` if declared in `.aspx.designer.vb`.

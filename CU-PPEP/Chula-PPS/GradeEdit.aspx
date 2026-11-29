@@ -7,9 +7,18 @@
 </asp:Content>
     
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    <section class="content-header">
-      <h1>แก้ไขคะแนนประเมิน/เกรด นิสิต</h1>   
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-sort-alpha-asc"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">แก้ไขคะแนนประเมิน/เกรด นิสิต</h1>
+                <p class="ach-hero-subtitle">กำหนดเกณฑ์การตัดเกรดและตรวจสอบผลการประเมินนิสิต</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 <div class="row">  

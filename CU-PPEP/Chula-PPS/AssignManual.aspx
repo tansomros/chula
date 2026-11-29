@@ -7,9 +7,18 @@
     
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
   
-      <section class="content-header">
-      <h1>กำหนดแหล่งฝึกให้นิสิต (Manual)</h1>   
-    </section>
+      <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-random"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">กำหนดแหล่งฝึกให้นิสิต (Manual)</h1>
+                <p class="ach-hero-subtitle">จัดการคัดเลือกและจัดสรรแหล่งฝึกปฏิบัติงานวิชาชีพสำหรับนิสิต</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 

@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
    Modern UI Theme — Preceptor, Evaluation, Report & Account Pages (CU-PPEP)
    Builds cleanly on top of css/student-achievement.css?v=15 & css/ppep-layout.css
    Color Palette:
@@ -181,7 +181,7 @@
 }
 
 .prc-btn-blue-soft {
-    background: #eff6ff !important;
+    background: #eff6ff !important; 
     color: #1d4ed8 !important;
     border-color: #bfdbfe !important;
 }
@@ -320,7 +320,7 @@
 }
 
 .prc-grid td {
-    padding: 11px 14px !important;
+    padding: 6px 6px !important;
     border: none !important;
     border-bottom: 1px solid #f1f5f9 !important;
     vertical-align: middle !important;
@@ -466,7 +466,7 @@
 }
 
 .prc-grid td.prc-col-print a:hover img {
-    filter: brightness(0) invert(1);
+   /* filter: brightness(0) invert(1);*/
 }
 
 .prc-grid td.prc-col-code {

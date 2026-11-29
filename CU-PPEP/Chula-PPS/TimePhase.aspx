@@ -8,9 +8,18 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
 
-<section class="content-header">
-      <h1>กำหนดผลัดฝึกประจำรายวิชา</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-clock-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">กำหนดผลัดฝึกประจำรายวิชา</h1>
+                <p class="ach-hero-subtitle">กำหนดช่วงเวลา ผลัดฝึก และปฏิทินการทำงานของระบบ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">   
     <div class="box box-primary">

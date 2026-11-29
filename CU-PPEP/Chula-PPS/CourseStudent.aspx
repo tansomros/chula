@@ -7,9 +7,18 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
   
 
-<section class="content-header">
-      <h1>กำหนดรายชื่อนิสิตในรายวิชา</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-book"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">กำหนดรายชื่อนิสิตในรายวิชา</h1>
+                <p class="ach-hero-subtitle">บริหารจัดการข้อมูลรายวิชาและการฝึกปฏิบัติงานวิชาชีพ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 

@@ -5,9 +5,18 @@
     
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-<section class="content-header">
-      <h1>ประเภทแหล่งฝึก</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-hospital-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">ประเภทแหล่งฝึก</h1>
+                <p class="ach-hero-subtitle">บริหารจัดการข้อมูลแหล่งฝึก ประเภท โซน และส่วนงานฝึกปฏิบัติ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
      

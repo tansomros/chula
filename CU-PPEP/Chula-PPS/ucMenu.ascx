@@ -1,4 +1,4 @@
-<%@ Control Language="vb" AutoEventWireup="false" CodeBehind="ucMenu.ascx.vb" Inherits=".ucMenu" %>
+﻿<%@ Control Language="vb" AutoEventWireup="false" CodeBehind="ucMenu.ascx.vb" Inherits=".ucMenu" %>
     <link rel="stylesheet" type="text/css" href="css/custyles.css"> 
 <ul class="sidebar-menu" data-widget="tree">
        <li class="header">MAIN NAVIGATION</li>
@@ -282,7 +282,18 @@
       <% Else%>
           <li><a href="StudentSeniorProject.aspx?ActionType=std&ItemType=senior"><i class="fa fa-graduation-cap"></i> <span>ข้อมูลปริญญานิพนธ์</span></a></li>
       <% End If%>
+     
+       <% If Request("ItemType") = "port" Then%>
+     <li class="active"><a class="active" href="StudentAchievement.aspx?ActionType=std&ItemType=port"><i class="fa fa-trophy"></i> <span>ผลงานนิสิต</span></a></li>
+   <% Else%>
+     <li><a href="StudentAchievement.aspx?ActionType=std&ItemType=port"><i class="fa fa-trophy"></i> <span>ผลงานนิสิต</span></a></li>  
+   <% End If%>    
 
+   <% If Request("ItemType") = "employ" Then%>
+     <li class="active"><a class="active" href="StudentEmployment.aspx?ActionType=std&ItemType=employ"><i class="fa fa-briefcase"></i> <span>การได้งานทำ</span></a></li>
+   <% Else%>
+     <li><a href="StudentEmployment.aspx?ActionType=std&ItemType=employ"><i class="fa fa-briefcase"></i> <span>การได้งานทำ</span></a></li>
+   <% End If%>
 
           </ul>     
             </li>

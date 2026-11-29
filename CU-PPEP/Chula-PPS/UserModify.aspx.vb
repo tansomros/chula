@@ -31,7 +31,7 @@
             End If
         End If
 
-        Dim scriptString As String = "javascript:return confirm(""ต้องการลบ ข้อมูลนี้ ?"");"
+        Dim scriptString As String = "return ppepConfirmDelete(this, 'ต้องการลบ ข้อมูลนี้ ?');"
         cmdDelete.Attributes.Add("onClick", scriptString)
         txtEmail.Attributes.Add("OnKeyPress", "return NotAllowThai();")
         txtUsername.Attributes.Add("OnKeyPress", "return AllowOnlyEnglishAndInteger();")

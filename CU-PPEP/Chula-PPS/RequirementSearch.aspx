@@ -6,9 +6,18 @@
     
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
   
-    <section class="content-header">
-      <h1>ความต้องการรับนิสิตฝึกปฏิบัติงานฯ</h1>   
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-calendar-check-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">ความต้องการรับนิสิตฝึกปฏิบัติงานฯ</h1>
+                <p class="ach-hero-subtitle">จัดการข้อมูลความต้องการรับนิสิตฝึกปฏิบัติงานของแหล่งฝึก</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 

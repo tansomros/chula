@@ -213,7 +213,7 @@ Public Class StudentLocation_Manage
 
         If e.Row.RowType = ListItemType.AlternatingItem Or e.Row.RowType = ListItemType.Item Then
             e.Row.Cells(0).Text = e.Row.RowIndex + 1
-            Dim scriptString As String = "javascript:return confirm(""ต้องการลบ ข้อมูลนี้ ?"");"
+            Dim scriptString As String = "return ppepConfirmDelete(this, 'ต้องการลบ ข้อมูลนี้ ?');"
             Dim imgD As Image = e.Row.Cells(6).FindControl("imgDel")
             imgD.Attributes.Add("onClick", scriptString)
 

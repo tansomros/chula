@@ -1,56 +1,68 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ReportREQByLocation.aspx.vb" Inherits=".ReportREQByLocation" %>
+﻿<%@ Page Title="รายงานการรับนิสิตแต่ละแหล่งฝึก (Quota Report)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ReportREQByLocation.aspx.vb" Inherits=".ReportREQByLocation" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    
+    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=15" />
+    <link rel="stylesheet" type="text/css" href="css/ppep-preceptor.css?v=3" />
 </asp:Content>
-    
+
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-  
-    
-<section class="content-header">
-      <h1>รายงานการรับนิสิตแต่ละแหล่งฝึก</h1>   
-    </section>
+    <div class="ach-page">
 
-<section class="content">  
-
-         <div class="box box-success">
-
-            <div class="box-header">
-              <i class="fa fa-filter"></i>
-
-              <h3 class="box-title">เลือกเงื่อนไขรายงาน</h3>
-             
-                 <div class="box-tools pull-right">
-                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                </button>
-                <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
-              </div>                                 
+        <!-- ==================== HERO HEADER ==================== -->
+        <div class="ach-hero">
+            <div class="ach-hero-left">
+                <div class="ach-hero-icon prc-hero-icon-blue">
+                    <i class="fa fa-bar-chart"></i>
+                </div>
+                <div>
+                    <h1 class="ach-hero-title">
+                        รายงานการรับนิสิตแต่ละแหล่งฝึก
+                    </h1>
+                    <p class="ach-hero-subtitle">
+                        สรุปข้อมูลความต้องการรับนิสิตของแต่ละแหล่งฝึก แยกตามปีการศึกษาและประเภทแหล่งฝึก
+                    </p>
+                </div>
             </div>
-            <div class="box-body"> 
-                
-<table border="0" align="center" cellPadding="1" cellSpacing="1">
-<tr>
-                                                    <td align="left" >
-                                                        ปีการศึกษา :                                                        </td>
-                                                    <td align="left" >
-                                                        <asp:DropDownList ID="ddlYear" runat="server" 
-                                                            CssClass="form-control select2">                                                        </asp:DropDownList>                                                    </td>
-</tr>
-<tr>
-  <td align="left" >ประเภทแหล่งฝึก :</td>
-  <td align="left" >
-                                                      <asp:DropDownList ID="ddlType" runat="server" CssClass="form-control select2">                                                      </asp:DropDownList>                                                    </td>
-</tr>
-<tr>
-  <td colspan="2" align="center" >
-      <asp:Button ID="cmdView" runat="server" CssClass="btn btn-warning" Text="ดูรายงาน" />
-    </td>
-  </tr>
-  </table>  
-</div>
-            <div class="box-footer clearfix">
-             <asp:Label ID="lblResult" runat="server" CssClass="validateAlert" Width="95%"></asp:Label>
+        </div>
+
+        <!-- ==================== REPORT CONDITION CARD ==================== -->
+        <div class="prc-report-wrap">
+            <div class="ach-card prc-filter-card">
+                <div class="ach-card-header">
+                    <h3 class="ach-card-title">
+                        <i class="fa fa-filter"></i>
+                        เลือกเงื่อนไขรายงาน <span class="prc-label-en">(Report Parameters)</span>
+                    </h3>
+                </div>
+                <div class="ach-card-body">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-5">
+                            <div class="form-group">
+                                <label class="prc-label" for="<%= ddlYear.ClientID %>">
+                                    ปีการศึกษา <span class="prc-label-en">(Year)</span>
+                                </label>
+                                <asp:DropDownList ID="ddlYear" runat="server" CssClass="form-control select2"></asp:DropDownList>
+                            </div>
+                        </div>
+                        <div class="col-md-8 col-sm-7">
+                            <div class="form-group">
+                                <label class="prc-label" for="<%= ddlType.ClientID %>">
+                                    ประเภทแหล่งฝึก <span class="prc-label-en">(Site Category)</span>
+                                </label>
+                                <asp:DropDownList ID="ddlType" runat="server" CssClass="form-control select2"></asp:DropDownList>
+                            </div>
+                        </div>
+                    </div>
+
+                    <asp:Label ID="lblResult" runat="server" CssClass="prc-inline-alert prc-alert-warning"></asp:Label>
+                </div>
+                <div class="ach-card-footer">
+                    <div class="prc-submit-bar">
+                        <asp:Button ID="cmdView" runat="server" CssClass="ach-btn ach-btn-primary" Text="ดูรายงาน" />
+                    </div>
+                </div>
             </div>
-          </div>
-      
-     </section>
+        </div>
+
+    </div>
 </asp:Content>

@@ -1,4 +1,4 @@
-<%@ Page Title="รายงานเอกสาร PDF (Report Viewer)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ReportViewerStudentBio.aspx.vb" Inherits=".ReportViewerStudentBio" %>
+﻿<%@ Page Title="รายงานเอกสาร PDF (Report Viewer)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ReportViewerStudentBio.aspx.vb" Inherits=".ReportViewerStudentBio" %>
 <%@ Register assembly="Microsoft.ReportViewer.WebForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" namespace="Microsoft.Reporting.WebForms" tagprefix="rsweb" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">

@@ -1,4 +1,4 @@
-<%@ Page Title="เปลี่ยนรหัสผ่าน (Change Password)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ChangePassword.aspx.vb" Inherits=".ChangePassword" %>
+﻿<%@ Page Title="เปลี่ยนรหัสผ่าน (Change Password)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ChangePassword.aspx.vb" Inherits=".ChangePassword" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=15" />

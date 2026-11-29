@@ -2,7 +2,7 @@
 <%@ Register assembly="DevExpress.Web.v23.2, Version=23.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" namespace="DevExpress.Web" tagprefix="dx" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=15" />
-    <link rel="stylesheet" type="text/css" href="css/ppep-location.css?v=4" />
+    <link rel="stylesheet" type="text/css" href="css/ppep-location.css?v=5" />
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -17,7 +17,7 @@
                 </div>
                 <div>
                     <h1 class="ach-hero-title">
-                        จัดการข้อมูลแหล่งฝึก
+                        จัดการข้อมูลแหล่งฝึก (Internship Site)
                         <span class="ach-mode-badge">
                             <i class="fa fa-tag"></i>
                             <asp:Label ID="lblMode" runat="server" Text="Mode : Add New"></asp:Label>
@@ -28,12 +28,17 @@
                         </span>
                     </h1>
                     <p class="ach-hero-subtitle">
-                        เลือกแท็บด้านล่างเพื่อกรอกหรือปรับปรุงข้อมูลแหล่งฝึกในแต่ละหมวดหมู่ให้ครบถ้วน แล้วกดปุ่มบันทึกข้อมูล
+                        เลือกแท็บด้านล่างเพื่อกรอกหรือปรับปรุงข้อมูลแหล่งฝึกในแต่ละหมวดหมู่ให้ครบถ้วน แล้วกดปุ่มบันทึกข้อมูล &middot; Select tabs below to update site information
                     </p>
                 </div>
             </div>
 
             <div class="ach-hero-actions">
+                <% If lblID.Text <> "" Then %>
+                    <a href="LocationDetail.aspx?lid=<%= Server.UrlEncode(lblID.Text) %>" target="_blank" class="ach-btn ach-btn-secondary">
+                        <i class="fa fa-eye"></i> ดูรายละเอียด / Preview
+                    </a>
+                <% End If %>
                 <% If Request.Cookies("ROLE_ADM") IsNot Nothing AndAlso Request.Cookies("ROLE_ADM").Value = True Then %>
                     <a href="LocationList.aspx?ActionType=loc&ItemType=l" class="ach-btn ach-btn-secondary">
                         <i class="fa fa-arrow-left"></i> กลับหน้ารายชื่อแหล่งฝึก
@@ -922,10 +927,10 @@
         <div class="reg-action-bar">
             <div class="reg-action-group">
                 <button type="button" id="btnLocPrevTab" class="ach-btn ach-btn-secondary">
-                    <i class="fa fa-chevron-left"></i> แท็บก่อนหน้า
+                    <i class="fa fa-chevron-left"></i> ก่อนหน้า / Prev
                 </button>
                 <button type="button" id="btnLocNextTab" class="ach-btn ach-btn-secondary">
-                    แท็บถัดไป <i class="fa fa-chevron-right"></i>
+                    ถัดไป / Next <i class="fa fa-chevron-right"></i>
                 </button>
             </div>
             <div class="reg-action-group">

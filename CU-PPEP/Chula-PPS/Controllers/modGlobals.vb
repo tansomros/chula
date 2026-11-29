@@ -165,10 +165,35 @@ Public Module modGlobal
 
 
     Public Sub DisplayMessage(ByVal page As Control, ByVal msg As String)
+        If page Is Nothing Then Exit Sub
 
-        Dim myScript As String = String.Format("alert('" & msg & " ');", msg)
-        ScriptManager.RegisterStartupScript(page, page.GetType(), "MyScript", myScript, True)
+        Dim rawMsg As String = If(msg, String.Empty).Trim()
+        Dim lowerMsg As String = rawMsg.ToLowerInvariant()
 
+        Dim modalFn As String = "openModalWarningInfo"
+        Dim modalTitle As String = "แจ้งเตือน"
+
+        If lowerMsg.Contains("error") OrElse lowerMsg.Contains("exception") OrElse _
+           rawMsg.Contains("ไม่สามารถ") OrElse rawMsg.Contains("ผิดพลาด") Then
+            modalFn = "openModalWarningAlert"
+            modalTitle = "Warning!!"
+        ElseIf rawMsg.Contains("กรุณ") OrElse rawMsg.Contains("ไม่ได้ระบุ") OrElse _
+               rawMsg.Contains("ไม่ถูกต้อง") OrElse rawMsg.Contains("ไม่พบ") OrElse _
+               rawMsg.Contains("ท่านได้เลือก") OrElse rawMsg.Contains("ยังไม่ได้เลือก") OrElse _
+               rawMsg.Contains("ท่านสามารถให้คะแนน") OrElse rawMsg.Contains("ระบุ") OrElse _
+               rawMsg.Contains("เลือก") Then
+            modalFn = "openModalWarningInfo"
+            modalTitle = "ผลการตรวจสอบ"
+        ElseIf rawMsg.Contains("เรียบร้อย") OrElse rawMsg.Contains("สำเร็จ") OrElse _
+               rawMsg.Contains("บันทึก") OrElse lowerMsg.Contains("success") Then
+            modalFn = "openModalSuccess"
+            modalTitle = "Success"
+        End If
+
+        Dim safeMsg As String = rawMsg.Replace("\", "\\").Replace("'", "\'").Replace("""", "\""").Replace(vbCrLf, " ").Replace(vbCr, " ").Replace(vbLf, " ")
+        Dim myScript As String = "if(typeof " & modalFn & "==='function'){" & modalFn & "(this,'" & modalTitle & "','" & safeMsg & "');}else if(typeof openModals==='function'){openModals(this,'" & modalTitle & "','" & safeMsg & "');}"
+
+        ScriptManager.RegisterStartupScript(page, page.GetType(), "MessageAlert", myScript, True)
     End Sub
     Public Sub DisplayPopUpWindows(ByVal page As Control, ByVal msg As String)
 

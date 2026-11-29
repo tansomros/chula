@@ -23,15 +23,6 @@ Partial Public Class StudentPrintBio
     Protected WithEvents lblReportTitle As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''ddlYear control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents ddlYear As Global.System.Web.UI.WebControls.DropDownList
-
-    '''<summary>
     '''ddlMajor control.
     '''</summary>
     '''<remarks>

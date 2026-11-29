@@ -1,4 +1,4 @@
-<%@ Page Title="ประเมินจุดเด่น/จุดด้อย นิสิต (Strengths & Weaknesses)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="AssesseeComment.aspx.vb" Inherits=".AssesseeComment" %>
+﻿<%@ Page Title="ประเมินจุดเด่น/จุดด้อย นิสิต (Strengths & Weaknesses)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="AssesseeComment.aspx.vb" Inherits=".AssesseeComment" %>
 <%@ Import Namespace="System.Data" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
@@ -139,7 +139,7 @@
                                     <% End If %>
                                 </td>
                                 <td class="text-center">
-                                    <a href="AssessmentStudentComment.aspx?std=<%= Server.UrlEncode(String.Concat(row("Student_Code"))) %>&sj=<%= Server.UrlEncode(String.Concat(row("SubjectCode"))) %>&tp=<%= Server.UrlEncode(String.Concat(row("TimePhaseID"))) %>&ph=<%= Server.UrlEncode(String.Concat(row("PhaseID"))) %>"
+                                    <a href='AssessmentStudentComment.aspx?std=<%= Server.UrlEncode(String.Concat(row("Student_Code"))) %>&sj=<%= Server.UrlEncode(String.Concat(row("SubjectCode"))) %>&tp=<%= Server.UrlEncode(String.Concat(row("TimePhaseID"))) %>&ph=<%= Server.UrlEncode(String.Concat(row("PhaseID"))) %>'
                                         class="prc-act-eval" title="Evaluate / ประเมินจุดเด่น-จุดด้อย" target="_blank">
                                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i> Evaluate
                                     </a>
@@ -206,7 +206,7 @@
                     ordering: true,
                     info: true,
                     autoWidth: false,
-                    pageLength: 25,
+                    pageLength: 10,
                     lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, isEn ? 'All' : 'ทั้งหมด']],
                     order: [[0, 'asc']],
                     columnDefs: [

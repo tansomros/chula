@@ -245,7 +245,7 @@
                     </div>
                     <div class="ach-form-actions-right">
                         <asp:Button ID="cmdDel" runat="server" CssClass="ach-btn ach-btn-danger-outline" Text="ลบรายการ" Visible="False"
-                            OnClientClick="return confirm('ต้องการลบข้อมูลผลงานนิสิตรายการนี้ใช่หรือไม่?');" />
+                            OnClientClick="return ppepConfirmDelete(this, 'ต้องการลบข้อมูลผลงานนิสิตรายการนี้ใช่หรือไม่?');" />
                         <asp:HyperLink ID="hlnkEdit" runat="server" CssClass="ach-btn ach-btn-warning-soft" Visible="False">
                             <i class="fa fa-pencil"></i> แก้ไขข้อมูล
                         </asp:HyperLink>

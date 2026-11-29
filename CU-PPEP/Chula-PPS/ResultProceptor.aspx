@@ -1,4 +1,4 @@
-<%@ Page Title="รายชื่อนิสิตที่เข้ามาฝึกปฏิบัติวิชาชีพ (Internship Student List)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ResultProceptor.aspx.vb" Inherits=".ResultProceptor" %>
+﻿<%@ Page Title="รายชื่อนิสิตที่เข้ามาฝึกปฏิบัติวิชาชีพ (Internship Student List)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="ResultProceptor.aspx.vb" Inherits=".ResultProceptor" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=15" />

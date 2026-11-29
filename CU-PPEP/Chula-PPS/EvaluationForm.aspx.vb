@@ -110,7 +110,7 @@
     Private Sub grdEvaluation_RowDataBound(sender As Object, e As GridViewRowEventArgs) Handles grdEvaluation.RowDataBound
         If e.Row.RowType = ListItemType.AlternatingItem Or e.Row.RowType = ListItemType.Item Then
 
-            Dim scriptString As String = "javascript:return confirm(""ต้องการลบหัวข้อนี้ใช่หรือไม่?"");"
+            Dim scriptString As String = "return ppepConfirmDelete(this, 'ต้องการลบหัวข้อนี้ใช่หรือไม่?');"
             Dim imgD As Image = e.Row.Cells(2).FindControl("imgDel")
             imgD.Attributes.Add("onClick", scriptString)
 

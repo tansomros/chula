@@ -294,6 +294,7 @@
     <Content Include="StudentAchievementModify.aspx" />
     <Content Include="css\ppep-default.css" />
     <Content Include="css\ppep-home.css" />
+    <Content Include="css\ppep-legacy-modern.css" />
     <Content Include="css\ppep-location.css" />
     <Content Include="css\ppep-preceptor.css" />
     <Content Include="css\student-achievement.css" />

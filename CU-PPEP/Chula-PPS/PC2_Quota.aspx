@@ -5,9 +5,18 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
  
 
-<section class="content-header">
-      <h1>โควต้าส่งนิสิตฝึกปฏิบัติงานฯ</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-pencil-square-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">โควต้าส่งนิสิตฝึกปฏิบัติงานฯ</h1>
+                <p class="ach-hero-subtitle">บริหารจัดการการลงทะเบียนและคัดเลือกวิชาสอบ PC2</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 

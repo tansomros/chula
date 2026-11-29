@@ -6,9 +6,18 @@
     <link rel="stylesheet" type="text/css" href="css/custyles.css">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    <section class="content-header">
-        <h1>แก้ไขข้อมูลส่วนตัว (User Information)</h1>
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-user-md"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">แก้ไขข้อมูลส่วนตัว (User Information)</h1>
+                <p class="ach-hero-subtitle">จัดการข้อมูลบุคลากร อาจารย์ และอาจารย์แหล่งฝึก</p>
+            </div>
+        </div>
+    </div>
     <section class="content">
 
         <div class="box box-pink">

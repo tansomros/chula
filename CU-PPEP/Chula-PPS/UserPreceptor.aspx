@@ -37,9 +37,18 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
    
 
-<section class="content-header">
-      <h1>กำหนดอาจารย์ (จุฬา) ให้ทำหน้าที่ อาจารย์แหล่งฝึก</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-users"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">กำหนดอาจารย์ (จุฬา) ให้ทำหน้าที่ อาจารย์แหล่งฝึก</h1>
+                <p class="ach-hero-subtitle">บริหารจัดการบัญชีผู้ใช้งานและสิทธิ์การเข้าถึงระบบ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
     <div class="box box-primary">

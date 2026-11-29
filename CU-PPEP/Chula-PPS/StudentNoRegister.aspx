@@ -7,9 +7,18 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
   
 
-<section class="content-header">
-      <h1> รายชื่อนิสิตที่ยังไม่ได้เลือกแหล่งฝึก</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">รายชื่อนิสิตที่ยังไม่ได้เลือกแหล่งฝึก</h1>
+                <p class="ach-hero-subtitle">บริหารจัดการข้อมูลนิสิต การลงทะเบียน และการเลือกแหล่งฝึก</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 

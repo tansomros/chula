@@ -6,9 +6,18 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     
-<section class="content-header">
-      <h1>ข่าวประกาศ</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-newspaper-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">ข่าวประกาศ</h1>
+                <p class="ach-hero-subtitle">บริหารจัดการข่าวประกาศและประชาสัมพันธ์ในระบบ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 

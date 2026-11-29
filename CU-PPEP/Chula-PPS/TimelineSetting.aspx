@@ -3,11 +3,18 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    <section class="content-header">
-        <h1>Timeline Setting
-     <small>กำหนดเวลาการทำงานระบบ</small> </h1>
-
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-clock-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">Timeline Setting</h1>
+                <p class="ach-hero-subtitle">กำหนดเวลาการทำงานระบบ</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Main content -->
     <section class="content">

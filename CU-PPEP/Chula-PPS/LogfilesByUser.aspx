@@ -5,9 +5,18 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     
 
-<section class="content-header">
-      <h1>ตรวจสอบประวัติการใช้งานของ User</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-history"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">ตรวจสอบประวัติการใช้งานของ User</h1>
+                <p class="ach-hero-subtitle">ตรวจสอบประวัติการใช้งานและกิจกรรมของผู้ใช้ในระบบ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
     <div class="box box-primary">

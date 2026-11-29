@@ -1,132 +1,139 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StudentLocation.aspx.vb" Inherits=".StudentLocation" %>
-
+﻿<%@ Page Title="เลือกแหล่งฝึกงาน (Select Internship Site)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StudentLocation.aspx.vb" Inherits=".StudentLocation" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=15" />
+    <link rel="stylesheet" type="text/css" href="css/ppep-preceptor.css?v=3" />
 </asp:Content>
-    
+
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-  
-<section class="content-header">
-      <h1>เลือกแหล่งฝึก</h1>   
-    </section>
+    <div class="ach-page">
 
-<section class="content">  
-
-     <div class="box box-primary">
-            <div class="box-header">
-              <i class="fa fa-filter"></i>
-
-              <h3 class="box-title">เงื่อนไข</h3>
-             
-                 <div class="box-tools pull-right">
-                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                </button>
-                <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
-              </div>                                 
+        <!-- ==================== HERO HEADER ==================== -->
+        <div class="ach-hero">
+            <div class="ach-hero-left">
+                <div class="ach-hero-icon">
+                    <i class="fa fa-check-square-o"></i>
+                </div>
+                <div>
+                    <h1 class="ach-hero-title">
+                        เลือกแหล่งฝึกงาน
+                    </h1>
+                    <p class="ach-hero-subtitle">
+                        เลือกปีการศึกษาและรายวิชา เพื่อดูรายชื่อและรายละเอียดแหล่งฝึกที่เปิดรับนิสิต
+                    </p>
+                </div>
             </div>
-            <div class="box-body"> 
-                <table border="0" align="left" cellPadding="1" cellSpacing="1">
-<tr>
-                                                    <td align="left" class="texttopic">
-                                                        ปีการศึกษา :                                                        </td>
-                                                    <td align="left" class="texttopic">
-                                                        <asp:DropDownList ID="ddlYear" runat="server" AutoPostBack="True" 
-                                                            CssClass="form-control select2">                                                        </asp:DropDownList>                                                    </td>
-                                               
-</tr>
-<tr>
-  <td align="left" class="texttopic">รายวิชา :</td>
-  <td align="left" class="texttopic">
-    <asp:DropDownList ID="ddlCourse" runat="server" AutoPostBack="True" 
-                                                          CssClass="form-control select2">                                                      </asp:DropDownList>                                                    </td>
- 
-</tr>
-  </table> 
-</div>
-            <div class="box-footer">
-           
+        </div>
+
+        <!-- ==================== FILTER CARD ==================== -->
+        <div class="ach-card prc-filter-card">
+            <div class="ach-card-header">
+                <h3 class="ach-card-title">
+                    <i class="fa fa-filter"></i>
+                    เงื่อนไขการค้นหา <span class="prc-label-en">(Filter)</span>
+                </h3>
             </div>
-          </div>
-  
-
-    <div class="box box-primary">
-            <div class="box-header">
-              <i class="fa fa-list"></i>
-
-              <h3 class="box-title">รายชื่อแหล่งฝึกในรายวิชานี้ทั้งหมด&nbsp; 
-                <asp:Label ID="lblCount" runat="server"></asp:Label>
-           &nbsp;แหล่ง</h3>
-             
-                 <div class="box-tools pull-right">
-                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                </button>
-                <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
-              </div>                                 
+            <div class="ach-card-body">
+                <div class="row">
+                    <div class="col-md-3 col-sm-5">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="prc-label" for="<%= ddlYear.ClientID %>">
+                                ปีการศึกษา <span class="prc-label-en">(Year)</span>
+                            </label>
+                            <asp:DropDownList ID="ddlYear" runat="server" AutoPostBack="True" CssClass="form-control select2">
+                            </asp:DropDownList>
+                        </div>
+                    </div>
+                    <div class="col-md-9 col-sm-7">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="prc-label" for="<%= ddlCourse.ClientID %>">
+                                รายวิชา <span class="prc-label-en">(Course)</span>
+                            </label>
+                            <asp:DropDownList ID="ddlCourse" runat="server" AutoPostBack="True" CssClass="form-control select2">
+                            </asp:DropDownList>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="box-body"> 
-                   <table border="0" cellspacing="2" cellpadding="0">
-            <tr>
-              <td>ค้นหา</td>
-              <td width="150">
-                  <asp:TextBox ID="txtSearchStd" runat="server" Width="150px"></asp:TextBox>
-                  </td>
-              <td>
-                  <asp:Button ID="cmdFindStd" runat="server" CssClass="btn btn-warning" Width="70" Text="ค้นหา"> </asp:Button>
+        </div>
 
-              </td>
-            </tr>
-           
-          </table>
-                              <asp:GridView ID="grdStudent" 
-                             runat="server" CellPadding="0" 
-                                                        GridLines="None" 
-                      AutoGenerateColumns="False" Width="100%" AllowPaging="True" DataKeyNames="LocationID">
-            <RowStyle BackColor="#F7F7F7" />
-            <columns>
-            <asp:BoundField HeaderText="ชื่อแหล่งฝึก" DataField="LocationName">
-
-                <ItemStyle HorizontalAlign="Left" VerticalAlign="Middle" />
-
-                </asp:BoundField>
-            <asp:BoundField DataField="ProvinceName" HeaderText="จังหวัด">                      
-              <itemstyle HorizontalAlign="Left" VerticalAlign="Middle" />                      </asp:BoundField>
-                <asp:BoundField DataField="LocationGroupName" HeaderText="ประเภท" >
-                <HeaderStyle HorizontalAlign="Left" />
-                <ItemStyle HorizontalAlign="Left" />
-                </asp:BoundField>
-            <asp:TemplateField HeaderText="รายละเอียด">
-                <ItemTemplate>
-                    <asp:HyperLink ID="hlnkView" runat="server" Target="_blank">ดูรายละเอียด</asp:HyperLink>
-                </ItemTemplate>
-              <itemstyle HorizontalAlign="Center" VerticalAlign="Middle" />          
-            </asp:TemplateField>
-                <asp:TemplateField HeaderText="เลือก" Visible="False">
-                    <ItemTemplate>
-                        <asp:LinkButton ID="lnkSelect" runat="server"  CommandArgument='<%# DataBinder.Eval(Container.DataItem, "LocationID")  %>' CssClass="buttonModal">เลือก</asp:LinkButton>
-                    </ItemTemplate>
-                </asp:TemplateField>
-            </columns>
-            <footerstyle BackColor="#507CD1" Font-Bold="True" ForeColor="White" />          
-            <pagerstyle HorizontalAlign="Center" 
-                      CssClass="dc_pagination dc_paginationC dc_paginationC11" />          
-            <SelectedRowStyle BackColor="#D1DDF1" Font-Bold="True" ForeColor="#333333" />
-            <headerstyle CssClass="th" Font-Bold="True" 
-                      VerticalAlign="Middle" />          
-            <EditRowStyle BackColor="#2461BF" />
-            <AlternatingRowStyle BackColor="White" />
-          </asp:GridView>
-              <asp:Label ID="lblNo" runat="server" CssClass="validateAlert"  
-                  
-                  Text="ยังไม่พบแหล่งฝึกที่กำหนดให้ในวิชานี้ "></asp:Label>               
-</div>
-            <div class="box-footer">
-           
+        <!-- ==================== AVAILABLE LOCATIONS CARD ==================== -->
+        <div class="ach-card">
+            <div class="ach-card-header">
+                <h3 class="ach-card-title">
+                    <i class="fa fa-hospital-o"></i>
+                    รายชื่อแหล่งฝึกที่เปิดรับในรายวิชานี้
+                </h3>
+                <span class="ach-count-pill">
+                    <i class="fa fa-list-ul"></i>
+                    ทั้งหมด <strong><asp:Label ID="lblCount" runat="server"></asp:Label></strong> แห่ง
+                </span>
             </div>
-          </div>
-                       
-    </section> 
-             
-            
-  
-    
+            <div class="ach-card-body">
+
+                <div class="prc-toolbar-row">
+                    <div class="prc-toolbar-group">
+                        <div class="prc-toolbar-field" style="flex: 1 1 280px; max-width: 380px;">
+                            <div class="form-group">
+                                <label class="prc-label" for="<%= txtSearchStd.ClientID %>">
+                                    ค้นหาแหล่งฝึก <span class="prc-label-en">(Keyword)</span>
+                                </label>
+                                <asp:TextBox ID="txtSearchStd" runat="server" CssClass="form-control"
+                                    placeholder="พิมพ์ชื่อแหล่งฝึก หรือจังหวัด..."></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="prc-toolbar-btns">
+                            <asp:Button ID="cmdFindStd" runat="server" CssClass="ach-btn ach-btn-primary" Text="ค้นหา" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prc-grid-wrap">
+                    <asp:GridView ID="grdStudent" runat="server" CellPadding="0" GridLines="None"
+                        AutoGenerateColumns="False" Width="100%" AllowPaging="True" DataKeyNames="LocationID"
+                        CssClass="table prc-grid">
+                        <RowStyle CssClass="prc-grid-row" />
+                        <AlternatingRowStyle CssClass="prc-grid-alt" />
+                        <HeaderStyle CssClass="prc-grid-header" Font-Bold="False" VerticalAlign="Middle" />
+                        <Columns>
+                            <asp:BoundField HeaderText="ชื่อแหล่งฝึก" DataField="LocationName">
+                                <HeaderStyle HorizontalAlign="Left" />
+                                <ItemStyle HorizontalAlign="Left" VerticalAlign="Middle" CssClass="prc-col-name" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="ProvinceName" HeaderText="จังหวัด">
+                                <HeaderStyle HorizontalAlign="Left" Width="150px" />
+                                <ItemStyle HorizontalAlign="Left" VerticalAlign="Middle" Width="150px" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="LocationGroupName" HeaderText="ประเภท">
+                                <HeaderStyle HorizontalAlign="Left" Width="180px" />
+                                <ItemStyle HorizontalAlign="Left" VerticalAlign="Middle" Width="180px" />
+                            </asp:BoundField>
+                            <asp:TemplateField HeaderText="รายละเอียด">
+                                <ItemTemplate>
+                                    <asp:HyperLink ID="hlnkView" runat="server" Target="_blank" CssClass="prc-act-eval">ดูรายละเอียด</asp:HyperLink>
+                                </ItemTemplate>
+                                <HeaderStyle HorizontalAlign="Center" Width="140px" />
+                                <ItemStyle HorizontalAlign="Center" VerticalAlign="Middle" Width="140px" />
+                            </asp:TemplateField>
+                            <asp:TemplateField HeaderText="เลือก" Visible="False">
+                                <ItemTemplate>
+                                    <asp:LinkButton ID="lnkSelect" runat="server"
+                                        CommandArgument='<%# DataBinder.Eval(Container.DataItem, "LocationID") %>'
+                                        CssClass="ach-btn ach-btn-primary">เลือก</asp:LinkButton>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                        </Columns>
+                        <FooterStyle BackColor="#f8fafc" Font-Bold="True" ForeColor="#334155" />
+                        <PagerStyle HorizontalAlign="Center" CssClass="dc_pagination dc_paginationC dc_paginationC11" />
+                        <SelectedRowStyle BackColor="#ebfaf2" Font-Bold="False" ForeColor="#0f172a" />
+                        <EditRowStyle BackColor="#eff6ff" />
+                    </asp:GridView>
+                </div>
+
+                <asp:Label ID="lblNo" runat="server" CssClass="prc-inline-alert prc-alert-warning"
+                    Text="ยังไม่พบแหล่งฝึกที่กำหนดให้ในวิชานี้"></asp:Label>
+            </div>
+        </div>
+
+    </div>
 </asp:Content>

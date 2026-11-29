@@ -4,9 +4,18 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-      <section class="content-header">
-      <h1>การคัดกรองความเสี่ยงต่อการสัมผัสโรค COVID-19</h1>   
-    </section>
+      <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-medkit"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">การคัดกรองความเสี่ยงต่อการสัมผัสโรค COVID-19</h1>
+                <p class="ach-hero-subtitle">บันทึกและตรวจสอบข้อมูลการคัดกรองความเสี่ยง COVID-19</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
     <div class="box box-primary">

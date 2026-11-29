@@ -1,82 +1,122 @@
-﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Courses_Reg.aspx.vb" Inherits=".Courses_Reg" %>
+﻿<%@ Page Title="รายวิชาที่ลงทะเบียนฝึก (Registered Courses)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Courses_Reg.aspx.vb" Inherits=".Courses_Reg" %>
 
-
-<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server"> 
+<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=15" />
+    <link rel="stylesheet" type="text/css" href="css/ppep-preceptor.css?v=3" />
 </asp:Content>
-    
+
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    <section class="content-header">
-      <h1>รายวิชาฝึกปฏิบัติวิชาชีพ</h1>     
-    </section>
-<section class="content">
+    <div class="ach-page">
 
-<table cellSpacing="1" cellPadding="1" border="0" align="center">
-                                                <tr>
-                                                    <td align="left" class="texttopic">
-                                                        เลือกปีการศึกษา :                                                        </td>
-                                                    <td align="left" class="texttopic">
-                                                        <asp:DropDownList ID="ddlYear" runat="server" Width="150" CssClass="form-control select2" AutoPostBack="True">                                                        </asp:DropDownList>                                                    </td>
-                                                </tr>
-  </table> 
+        <!-- ==================== HERO HEADER ==================== -->
+        <div class="ach-hero">
+            <div class="ach-hero-left">
+                <div class="ach-hero-icon">
+                    <i class="fa fa-book"></i>
+                </div>
+                <div>
+                    <h1 class="ach-hero-title">
+                        รายวิชาฝึกปฏิบัติวิชาชีพ
+                    </h1>
+                    <p class="ach-hero-subtitle">
+                        ตรวจสอบรายวิชาที่ลงทะเบียนฝึกปฏิบัติงานในแต่ละปีการศึกษา และเลือกแหล่งฝึกปฏิบัติงาน
+                    </p>
+                </div>
+            </div>
+            <div class="ach-hero-actions">
+                <div class="prc-year-pill">
+                    <i class="fa fa-calendar"></i>
+                    <span class="prc-year-pill-label">ปีการศึกษา</span>
+                    <span class="prc-year-pill-val">
+                        <asp:Label ID="lblYear" runat="server"></asp:Label>
+                    </span>
+                </div>
+            </div>
+        </div>
 
-    <div class="box box-success">
-            <div class="box-header">
-              <i class="fa fa-book"></i>
-
-              <h3 class="box-title">รายวิชาที่ฝึกใน ปีการศึกษา <asp:Label ID="lblYear" runat="server"></asp:Label>
+        <!-- ==================== FILTER CARD ==================== -->
+        <div class="ach-card prc-filter-card">
+            <div class="ach-card-header">
+                <h3 class="ach-card-title">
+                    <i class="fa fa-filter"></i>
+                    เลือกปีการศึกษา <span class="prc-label-en">(Academic Year)</span>
                 </h3>
-             
-                 <div class="box-tools pull-right">
-                <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
-                </button>
-                <button type="button" class="btn btn-box-tool" data-widget="remove"><i class="fa fa-times"></i></button>
-              </div>                                 
             </div>
-            <div class="box-body">    
-             
-   
-              <asp:GridView ID="grdCourse" 
-                             runat="server" CellPadding="0" ForeColor="#333333" 
-                                                        GridLines="None" 
-                      AutoGenerateColumns="False" Width="100%">
-            <RowStyle BackColor="#F7F7F7" HorizontalAlign="Center" VerticalAlign="Top" />
-            <columns>
-            <asp:BoundField HeaderText="No.">
-              <itemstyle HorizontalAlign="Center" VerticalAlign="Top" />                      </asp:BoundField>
-            <asp:BoundField DataField="SubjectCode" HeaderText="รหัส">
-              <headerstyle HorizontalAlign="Center" />          
-              <itemstyle HorizontalAlign="Center" VerticalAlign="Top" Width="90px" />                      </asp:BoundField>
-                <asp:TemplateField HeaderText="ชื่อรายวิชา">
-                    <ItemTemplate>
-                        <asp:Label ID="lblTH0" runat="server" CssClass="NameTH" Text='<%# DataBinder.Eval(Container.DataItem, "NameTH") %>'></asp:Label>
-                        <br />
-                        <asp:Label ID="lblEN0" runat="server" CssClass="NameEN" Text='<%# DataBinder.Eval(Container.DataItem, "NameEN") %>'></asp:Label>        
-                    </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Left" VerticalAlign="Top" />
-                </asp:TemplateField>
-                <asp:BoundField DataField="SubjectUnit" HeaderText="หน่วยกิต">
-                <ItemStyle HorizontalAlign="Center" />                </asp:BoundField>
-                <asp:BoundField HeaderText="สถานะ" DataField="Status" />
-            <asp:TemplateField HeaderText="แหล่งฝึก">
-              <itemtemplate>                                     
-                  <asp:LinkButton ID="lnkSelect" runat="server" CssClass="label label-success" CommandArgument='<%# DataBinder.Eval(Container.DataItem, "CourseID") %>' >เลือกแหล่งฝึก</asp:LinkButton>
-                </itemtemplate>
-              <itemstyle HorizontalAlign="Center" VerticalAlign="top" />          
-            </asp:TemplateField>
-            </columns>
-            <footerstyle BackColor="#507CD1" Font-Bold="True" ForeColor="White" />          
-            <pagerstyle CssClass="dc_pagination dc_paginationC dc_paginationC11"  HorizontalAlign="Center" />          
-            <SelectedRowStyle BackColor="#D1DDF1" Font-Bold="True" ForeColor="#333333" />
-            <headerstyle CssClass="th" Font-Bold="True" HorizontalAlign="Center" 
-                      VerticalAlign="Middle" />          
-            <EditRowStyle BackColor="#2461BF" />
-            <AlternatingRowStyle BackColor="White" VerticalAlign="Top" />
-          </asp:GridView>
-              <asp:Label ID="lblNo" runat="server" CssClass="validateAlert"  Text="ยังไม่พบรายวิชาที่ฝึกฯในปีนี้"></asp:Label>   
-     </div>
-            <div class="box-footer clearfix">
-           
+            <div class="ach-card-body">
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="prc-label" for="<%= ddlYear.ClientID %>">
+                                ปีการศึกษา <span class="prc-label-en">(Year)</span>
+                            </label>
+                            <asp:DropDownList ID="ddlYear" runat="server" CssClass="form-control select2" AutoPostBack="True">
+                            </asp:DropDownList>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-    </section>
+        </div>
+
+        <!-- ==================== COURSE LIST CARD ==================== -->
+        <div class="ach-card">
+            <div class="ach-card-header">
+                <h3 class="ach-card-title">
+                    <i class="fa fa-list-alt"></i>
+                    รายวิชาที่ลงทะเบียนฝึกปฏิบัติงาน <span class="prc-label-en">(Registered Courses)</span>
+                </h3>
+            </div>
+            <div class="ach-card-body">
+                <div class="prc-grid-wrap">
+                    <asp:GridView ID="grdCourse" runat="server" CellPadding="0" GridLines="None"
+                        AutoGenerateColumns="False" Width="100%" CssClass="table prc-grid">
+                        <RowStyle CssClass="prc-grid-row" HorizontalAlign="Center" VerticalAlign="Middle" />
+                        <AlternatingRowStyle CssClass="prc-grid-alt" HorizontalAlign="Center" VerticalAlign="Middle" />
+                        <HeaderStyle CssClass="prc-grid-header" Font-Bold="False" HorizontalAlign="Center" VerticalAlign="Middle" />
+                        <Columns>
+                            <asp:BoundField HeaderText="No.">
+                                <HeaderStyle HorizontalAlign="Center" Width="54px" />
+                                <ItemStyle HorizontalAlign="Center" VerticalAlign="Middle" Width="54px" />
+                            </asp:BoundField>
+                            <asp:BoundField DataField="SubjectCode" HeaderText="รหัสวิชา">
+                                <HeaderStyle HorizontalAlign="Center" Width="110px" />
+                                <ItemStyle HorizontalAlign="Center" VerticalAlign="Middle" Width="110px" CssClass="prc-col-code" />
+                            </asp:BoundField>
+                            <asp:TemplateField HeaderText="ชื่อรายวิชา">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblTH0" runat="server" CssClass="prc-topic-name" Text='<%# DataBinder.Eval(Container.DataItem, "NameTH") %>'></asp:Label>
+                                    <asp:Label ID="lblEN0" runat="server" CssClass="prc-label-en" Text='<%# DataBinder.Eval(Container.DataItem, "NameEN") %>'></asp:Label>
+                                </ItemTemplate>
+                                <HeaderStyle HorizontalAlign="Left" />
+                                <ItemStyle HorizontalAlign="Left" VerticalAlign="Middle" />
+                            </asp:TemplateField>
+                            <asp:BoundField DataField="SubjectUnit" HeaderText="หน่วยกิต">
+                                <HeaderStyle HorizontalAlign="Center" Width="90px" />
+                                <ItemStyle HorizontalAlign="Center" Width="90px" />
+                            </asp:BoundField>
+                            <asp:BoundField HeaderText="สถานะ" DataField="Status">
+                                <HeaderStyle HorizontalAlign="Center" Width="110px" />
+                                <ItemStyle HorizontalAlign="Center" Width="110px" />
+                            </asp:BoundField>
+                            <asp:TemplateField HeaderText="แหล่งฝึก">
+                                <ItemTemplate>
+                                    <asp:LinkButton ID="lnkSelect" runat="server" CssClass="prc-act-eval"
+                                        CommandArgument='<%# DataBinder.Eval(Container.DataItem, "CourseID") %>'>เลือกแหล่งฝึก</asp:LinkButton>
+                                </ItemTemplate>
+                                <HeaderStyle HorizontalAlign="Center" Width="140px" />
+                                <ItemStyle HorizontalAlign="Center" VerticalAlign="Middle" Width="140px" />
+                            </asp:TemplateField>
+                        </Columns>
+                        <FooterStyle BackColor="#f8fafc" Font-Bold="True" ForeColor="#334155" />
+                        <PagerStyle CssClass="dc_pagination dc_paginationC dc_paginationC11" HorizontalAlign="Center" />
+                        <SelectedRowStyle BackColor="#ebfaf2" Font-Bold="False" ForeColor="#0f172a" />
+                        <EditRowStyle BackColor="#eff6ff" />
+                    </asp:GridView>
+                </div>
+
+                <asp:Label ID="lblNo" runat="server" CssClass="prc-inline-alert prc-alert-info"
+                    Text="ยังไม่พบรายวิชาที่ฝึกฯ ในปีการศึกษานี้"></asp:Label>
+            </div>
+        </div>
+
+    </div>
 </asp:Content>

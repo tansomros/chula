@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="PracticeHistory.aspx.vb" Inherits=".PracticeHistory" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="PracticeHistory.aspx.vb" Inherits=".PracticeHistory" %>
 <%@ Import Namespace="System.Data" %>
 <%@ Import Namespace="System.Web" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">

@@ -5,9 +5,18 @@
   </asp:Content>
   <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-    <section class="content-header">
-      <h1>Data Configuration Controls</h1>
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-sliders"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">Data Configuration Controls</h1>
+                <p class="ach-hero-subtitle">ตั้งค่าและกำหนดค่าพื้นฐานการทำงานของระบบ</p>
+            </div>
+        </div>
+    </div>
 
     <section class="content">
 

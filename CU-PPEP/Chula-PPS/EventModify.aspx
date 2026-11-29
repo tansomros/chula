@@ -5,15 +5,18 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-       <section class="content-header">
-      <h1>Event
-        <small></small>
-      </h1>
-      <ol class="breadcrumb">
-        <li><a href="Home.aspx?actionType=h"><i class="fa fa-home"></i> Home</a></li>
-        <li class="active">Event</li>
-      </ol>
-    </section>
+       <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-calendar"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">Event</h1>
+                <p class="ach-hero-subtitle">จัดการข้อมูลปฏิทินกิจกรรมและกำหนดการฝึกปฏิบัติงาน</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Main content -->   
       <section class="content">  

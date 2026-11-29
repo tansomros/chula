@@ -3,9 +3,18 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server"></asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
   
-<section class="content-header">
-      <h1>ตั้งค่า Path เก็บไฟล์ข้อมูลออกเอกสาร/จดหมาย</h1>   
-    </section>
+<!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-file-text-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">ตั้งค่า Path เก็บไฟล์ข้อมูลออกเอกสาร/จดหมาย</h1>
+                <p class="ach-hero-subtitle">จัดการเอกสาร บันทึกข้อความ และจดหมายราชการ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content"> 
     <div class="box box-success">

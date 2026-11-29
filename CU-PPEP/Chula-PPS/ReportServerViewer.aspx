@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="vb" AutoEventWireup="false"  CodeBehind="ReportServerViewer.aspx.vb" Inherits=".ReportServerViewer" %>
+﻿<%@ Page Title="" Language="vb" AutoEventWireup="false"  CodeBehind="ReportServerViewer.aspx.vb" Inherits=".ReportServerViewer" %>
 
 <%@ Register assembly="Microsoft.ReportViewer.WebForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" namespace="Microsoft.Reporting.WebForms" tagprefix="rsweb" %>
 

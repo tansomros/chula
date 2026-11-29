@@ -332,7 +332,7 @@ Public Class AssignSpecify
     Private Sub grdStudent_RowDataBound(sender As Object, e As System.Web.UI.WebControls.GridViewRowEventArgs) Handles grdStudent.RowDataBound
         If e.Row.RowType = ListItemType.AlternatingItem Or e.Row.RowType = ListItemType.Item Then
 
-            Dim scriptString As String = "javascript:return confirm(""ต้องการลบ ข้อมูลนี้ ?"");"
+            Dim scriptString As String = "return ppepConfirmDelete(this, 'ต้องการลบ ข้อมูลนี้ ?');"
             Dim imgD As Image = e.Row.Cells(3).FindControl("imgDel")
             imgD.Attributes.Add("onClick", scriptString)
 

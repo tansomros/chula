@@ -2,9 +2,18 @@
 <%@ Register assembly="DevExpress.Web.v23.2, Version=23.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" namespace="DevExpress.Web" tagprefix="dx" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server"></asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
- <section class="content-header">
-      <h1>บันทึกข้อความ/จดหมาย (Master)</h1>   
-    </section>
+ <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-file-text-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">บันทึกข้อความ/จดหมาย (Master)</h1>
+                <p class="ach-hero-subtitle">จัดการเอกสาร บันทึกข้อความ และจดหมายราชการ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">   
 

@@ -7,12 +7,18 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
      
-     <section class="content-header">
-      <h1>คำแนะนำจากนิสิต
-          <small></small>              
-      </h1>
-     
-    </section>
+     <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-comments-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">คำแนะนำจากนิสิต</h1>
+                <p class="ach-hero-subtitle">จัดการข้อมูลคำแนะนำและรีวิวจากนิสิตรุ่นพี่</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">
     <div class="box box-primary">

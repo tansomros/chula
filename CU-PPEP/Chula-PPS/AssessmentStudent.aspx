@@ -1,4 +1,4 @@
-<%@ Page Title="ให้คะแนนประเมิน (Score Evaluation)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="AssessmentStudent.aspx.vb" Inherits=".AssessmentStudent" %>
+﻿<%@ Page Title="ให้คะแนนประเมิน (Score Evaluation)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="AssessmentStudent.aspx.vb" Inherits=".AssessmentStudent" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=15" />

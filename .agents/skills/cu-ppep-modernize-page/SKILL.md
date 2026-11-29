@@ -39,15 +39,18 @@ Include `css/student-achievement.css?v=15` + `css/ppep-preceptor.css?v=3` (or `c
 
 If adding a new CSS file under `css\`, register `<Content Include="css\<file>.css" />` in `Chula-PPEP.vbproj` and bump `?v=N`.
 
-## Step 3: Mandatory Verification
-Run this PowerShell check after edits (never use `$matches` as a variable name because `-notmatch` overwrites automatic `$Matches`):
+## Step 3: Mandatory UTF-8 BOM & Verification
+After editing, **always ensure UTF-8 with BOM (`EF BB BF`)** on every touched `.aspx` file (since `write_file`/`edit_file` may save UTF-8 without BOM, which breaks Thai rendering in ASP.NET WebForms) and run this PowerShell check to guarantee **0 missing designer controls** and valid `.vbproj` XML (never use `$matches` as a variable name because `-notmatch` overwrites automatic `$Matches`):
 
 ```powershell
 $base = 'd:\Projects\Chula\CU-PPEP\Chula-PPS'
 $pages = @('<PageName>')
+$utf8Bom = New-Object System.Text.UTF8Encoding($true)
 $totalMissing = 0
 foreach ($p in $pages) {
-    $aspx = Get-Content -Raw "$base\$p.aspx"
+    $aspxPath = "$base\$p.aspx"
+    $aspx = [System.IO.File]::ReadAllText($aspxPath, [System.Text.Encoding]::UTF8)
+    [System.IO.File]::WriteAllText($aspxPath, $aspx, $utf8Bom)
     $designer = Get-Content -Raw "$base\$p.aspx.designer.vb"
     $ctrlMatches = [regex]::Matches($designer, 'Protected WithEvents (\w+) As ([^\r\n]+)')
     $missing = @()
@@ -56,7 +59,7 @@ foreach ($p in $pages) {
         if ($aspx -notmatch "ID=`"$id`"") { $missing += $id }
     }
     $totalMissing += $missing.Count
-    Write-Host ("{0,-32} : {1,2}/{2,2} OK | missing={3}" -f "$p.aspx", ($ctrlMatches.Count - $missing.Count), $ctrlMatches.Count, $missing.Count)
+    Write-Host ("{0,-32} : {1,2}/{2,2} OK | BOM=True | missing={3}" -f "$p.aspx", ($ctrlMatches.Count - $missing.Count), $ctrlMatches.Count, $missing.Count)
     if ($missing.Count -gt 0) { Write-Host "  MISSING: $($missing -join ', ')" }
 }
 [xml]$proj = Get-Content -Raw "$base\Chula-PPEP.vbproj"

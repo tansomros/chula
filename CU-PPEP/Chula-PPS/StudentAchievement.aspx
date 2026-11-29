@@ -1,6 +1,6 @@
 <%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="StudentAchievement.aspx.vb" Inherits=".StudentAchievement" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
-    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=5" />
+    <link rel="stylesheet" type="text/css" href="css/student-achievement.css?v=16" />
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="ach-page">
@@ -225,7 +225,7 @@
                                                         CommandArgument='<%# DataBinder.Eval(Container.DataItem, "AchievementId") %>'
                                                         CssClass="ach-icon-btn ach-icon-btn-del"
                                                         ToolTip="ลบรายการ"
-                                                        OnClientClick="return confirm('ต้องการลบข้อมูลผลงานนิสิตรายการนี้ใช่หรือไม่?');">
+                                                        OnClientClick="return achOpenDeleteModal(this);">
                                                         <i class="fa fa-trash-o"></i>
                                                     </asp:LinkButton>
                                                 </asp:PlaceHolder>
@@ -258,6 +258,108 @@
             </div>
         </div>
     </div>
+
+    <!-- ==================== MODERN DELETE CONFIRMATION MODAL ==================== -->
+    <div id="achDeleteModal" class="ach-confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="achDeleteModalTitle" aria-hidden="true">
+        <div class="ach-confirm-dialog">
+            <button type="button" id="achDeleteClose" class="ach-confirm-close" aria-label="ปิด">
+                <i class="fa fa-times"></i>
+            </button>
+            <div class="ach-confirm-icon-wrap">
+                <i class="fa fa-trash-o"></i>
+            </div>
+            <h4 id="achDeleteModalTitle" class="ach-confirm-title">ยืนยันการลบข้อมูลผลงานนิสิต</h4>
+            <p class="ach-confirm-desc">ต้องการลบข้อมูลผลงานนิสิตรายการนี้ใช่หรือไม่?</p>
+
+            <div id="achDeletePreview" class="ach-confirm-preview" style="display: none;">
+                <div id="achDeletePreviewTitle" class="ach-confirm-preview-title"></div>
+                <span id="achDeletePreviewAward" class="ach-confirm-preview-sub" style="display: none;">
+                    <i class="fa fa-trophy"></i>
+                    <span id="achDeletePreviewAwardText"></span>
+                </span>
+            </div>
+
+            <div class="ach-confirm-warn">
+                <i class="fa fa-exclamation-circle"></i>
+                <span>ข้อมูลที่ลบแล้วจะไม่สามารถกู้คืนได้</span>
+            </div>
+
+            <div class="ach-confirm-actions">
+                <button type="button" id="achDeleteCancel" class="ach-btn ach-btn-secondary">
+                    ยกเลิก
+                </button>
+                <button type="button" id="achDeleteConfirm" class="ach-btn ach-btn-danger-solid">
+                    <i class="fa fa-trash-o"></i> ยืนยันการลบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var achPendingDeleteEl = null;
+
+        function achOpenDeleteModal(el) {
+            if (el && el.getAttribute('data-confirmed') === '1') {
+                el.removeAttribute('data-confirmed');
+                return true;
+            }
+            achPendingDeleteEl = el;
+
+            var $row = $(el).closest('tr');
+            var eventTitle = $.trim($row.find('.ach-event-title').text());
+            var awardText = $.trim($row.find('.ach-award-chip span').text());
+
+            if (eventTitle) {
+                $('#achDeletePreviewTitle').text(eventTitle);
+                if (awardText) {
+                    $('#achDeletePreviewAwardText').text(awardText);
+                    $('#achDeletePreviewAward').show();
+                } else {
+                    $('#achDeletePreviewAward').hide();
+                }
+                $('#achDeletePreview').show();
+            } else {
+                $('#achDeletePreview').hide();
+            }
+
+            var $modal = $('#achDeleteModal');
+            $modal.addClass('is-open').attr('aria-hidden', 'false');
+            $('body').css('overflow', 'hidden');
+            setTimeout(function () { $('#achDeleteCancel').focus(); }, 60);
+            return false;
+        }
+
+        function achCloseDeleteModal() {
+            $('#achDeleteModal').removeClass('is-open').attr('aria-hidden', 'true');
+            $('body').css('overflow', '');
+            achPendingDeleteEl = null;
+        }
+
+        $(function () {
+            $('#achDeleteCancel, #achDeleteClose').on('click', achCloseDeleteModal);
+
+            $('#achDeleteModal').on('click', function (e) {
+                if (e.target === this) {
+                    achCloseDeleteModal();
+                }
+            });
+
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape' && $('#achDeleteModal').hasClass('is-open')) {
+                    achCloseDeleteModal();
+                }
+            });
+
+            $('#achDeleteConfirm').on('click', function () {
+                if (!achPendingDeleteEl) return;
+                var targetEl = achPendingDeleteEl;
+                var $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> กำลังลบ...');
+                targetEl.setAttribute('data-confirmed', '1');
+                targetEl.click();
+            });
+        });
+    </script>
 
     <script type="text/javascript">
         $(function () {

@@ -1,4 +1,4 @@
-<%@ Page Title="ประเมินผลการฝึกปฏิบัติงาน (Evaluate Student Internship)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="AssesseeList.aspx.vb" Inherits=".AssesseeList" %>
+﻿<%@ Page Title="ประเมินผลการฝึกปฏิบัติงาน (Evaluate Student Internship)" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="AssesseeList.aspx.vb" Inherits=".AssesseeList" %>
 <%@ Import Namespace="System.Data" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
@@ -158,7 +158,7 @@
                                     <% End If %>
                                 </td>
                                 <td class="text-center">
-                                    <a href="AssesseeEvaluationGroup.aspx?p=a&std=<%= Server.UrlEncode(String.Concat(row("Student_Code"))) %>&sj=<%= Server.UrlEncode(String.Concat(row("SubjectCode"))) %>"
+                                    <a href='AssesseeEvaluationGroup.aspx?p=a&std=<%= Server.UrlEncode(String.Concat(row("Student_Code"))) %>&sj=<%= Server.UrlEncode(String.Concat(row("SubjectCode"))) %>'
                                         class="prc-act-eval" title="Evaluate / ประเมินนิสิต" target="_blank">
                                         <i class="fa fa-pencil-square-o" aria-hidden="true"></i> Evaluate
                                     </a>
@@ -184,7 +184,7 @@
                     ordering: true,
                     info: true,
                     autoWidth: false,
-                    pageLength: 25,
+                    pageLength: 10,
                     lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, isEn ? 'All' : 'ทั้งหมด']],
                     order: [[0, 'asc']],
                     columnDefs: [

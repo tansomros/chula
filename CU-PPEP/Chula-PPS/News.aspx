@@ -1,4 +1,4 @@
-<%@ Page Title="รายละเอียดข่าวประชาสัมพันธ์" Language="vb" AutoEventWireup="false" CodeBehind="News.aspx.vb" Inherits=".News" %>
+﻿<%@ Page Title="รายละเอียดข่าวประชาสัมพันธ์" Language="vb" AutoEventWireup="false" CodeBehind="News.aspx.vb" Inherits=".News" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="th">

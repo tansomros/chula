@@ -1,0 +1,1033 @@
+/* ============================================================================
+   Chula-PPEP Global Modern Theme for Standard Master Pages
+   Applies automatically to all legacy AdminLTE (.content-header, .app-page-title,
+   .content > .box) pages inside Site.Master without affecting .ach-page / .home-page.
+   Brand Tokens:
+     - Chula Pharmacy Green: #008749 / #006B3A
+     - Chula Pink Accent:    #DE5C8E / #C74878
+     - Slate Neutrals:       #0F172A / #334155 / #64748B / #E2E8F0 / #F8FAFC
+   ============================================================================ */
+
+/* ---------- 0. Prevent top margin collapse on .content-wrapper (no dark strip under navbar) ---------- */
+body.ppep-modern .content-wrapper {
+    display: flow-root;
+    border-top: 1px solid transparent;
+}
+
+/* ---------- 0. Global Hero Header Banner (.ach-hero) for all Master pages ---------- */
+body.ppep-modern .content-wrapper > .ach-hero {
+    position: relative;
+    margin: 20px 26px 0 26px;
+    background: linear-gradient(135deg, #ffffff 0%, #f3fbf7 55%, #e8f7f0 100%);
+    border: 1px solid #c2e7d5;
+    border-radius: 16px;
+    padding: 20px 26px;
+    box-shadow: 0 4px 18px rgba(0, 135, 73, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+}
+
+body.ppep-modern .content-wrapper > .ach-hero::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #008749 0%, #006b3a 100%);
+}
+
+body.ppep-modern .content-wrapper > .ach-hero .ach-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+body.ppep-modern .content-wrapper > .ach-hero .ach-hero-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #008749 0%, #006b3a 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(0, 135, 73, 0.28);
+}
+
+body.ppep-modern .content-wrapper > .ach-hero .ach-hero-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.28;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body.ppep-modern .content-wrapper > .ach-hero .ach-hero-subtitle {
+    margin: 4px 0 0 0;
+    font-size: 13.5px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+    body.ppep-modern .content-wrapper > .ach-hero {
+        margin: 14px 14px 0 14px;
+        padding: 16px 18px;
+    }
+
+    body.ppep-modern .content-wrapper > .ach-hero .ach-hero-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 19px;
+    }
+
+    body.ppep-modern .content-wrapper > .ach-hero .ach-hero-title {
+        font-size: 18px;
+    }
+}
+
+/* ---------- 1. Modern Hero Page Headers (.content-header, .app-page-title & .Page_Header) ---------- */
+body.ppep-modern .content-wrapper > .content-header,
+body.ppep-modern .content-wrapper > .Page_Header {
+    position: relative;
+    margin: 20px 26px 0 26px !important;
+    padding: 18px 24px 18px 28px !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f3fbf7 58%, #e8f7f0 100%) !important;
+    border: 1px solid #c2e7d5 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 18px rgba(0, 135, 73, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+body.ppep-modern .content-wrapper > .content-header::before,
+body.ppep-modern .content-wrapper > .Page_Header::before,
+body.ppep-modern .content-wrapper > .app-page-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #008749 0%, #006b3a 100%);
+}
+
+body.ppep-modern .content-wrapper > .content-header > h1 {
+    margin: 0 !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    line-height: 1.3;
+    text-align: left !important;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+body.ppep-modern .content-wrapper > .content-header > h1::before {
+    content: "\f009";
+    font-family: FontAwesome;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #008749 0%, #006b3a 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 400;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(0, 135, 73, 0.25);
+}
+
+body.ppep-modern .content-wrapper > .content-header > h1 > small,
+body.ppep-modern .content-wrapper > .content-header > small {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #006b3a !important;
+    background: #ebfaf2;
+    border: 1px solid #bbe8d3;
+    padding: 2px 10px;
+    border-radius: 999px;
+    vertical-align: middle;
+}
+
+body.ppep-modern .content-wrapper > .content-header > h1 > small:empty,
+body.ppep-modern .content-wrapper > .content-header > small:empty {
+    display: none;
+}
+
+body.ppep-modern .content-wrapper > .app-page-title {
+    position: relative;
+    margin: 20px 26px 0 26px !important;
+    padding: 18px 24px 18px 28px !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f3fbf7 58%, #e8f7f0 100%) !important;
+    border: 1px solid #c2e7d5 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 18px rgba(0, 135, 73, 0.06);
+    overflow: hidden;
+}
+
+body.ppep-modern .content-wrapper > .app-page-title .page-title-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+body.ppep-modern .content-wrapper > .app-page-title .page-title-icon {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 13px !important;
+    background: linear-gradient(135deg, #008749 0%, #006b3a 100%) !important;
+    color: #ffffff !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px !important;
+    box-shadow: 0 6px 14px rgba(0, 135, 73, 0.25) !important;
+    flex-shrink: 0;
+}
+
+body.ppep-modern .content-wrapper > .app-page-title .page-title-icon i {
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.ppep-modern .content-wrapper > .app-page-title .page-title-subheading {
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #64748b;
+    opacity: 1;
+}
+
+/* ---------- 2. Content Canvas & Modern Cards (.box) ---------- */
+body.ppep-modern .content-wrapper > section.content {
+    padding: 18px 26px 32px 26px !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .box {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-top: 3px solid #008749 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045) !important;
+    margin-bottom: 18px !important;
+    overflow: hidden;
+}
+
+body.ppep-modern .content-wrapper > section.content .box.box-warning {
+    border-top-color: #f59e0b !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .box.box-danger {
+    border-top-color: #de5c8e !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .box.box-info {
+    border-top-color: #2563eb !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-header {
+    padding: 14px 20px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-header > .fa,
+body.ppep-modern .content-wrapper > section.content .box-header > .glyphicon,
+body.ppep-modern .content-wrapper > section.content .box-header > .ion {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #ebfaf2;
+    color: #008749;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-right: 2px;
+    flex-shrink: 0;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-header .box-title {
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    line-height: 1.3;
+    flex: 1 1 auto;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-header .box-tools {
+    position: static !important;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-header .btn-box-tool {
+    color: #94a3b8;
+    border-radius: 8px;
+    padding: 4px 7px;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-header .btn-box-tool:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-header .btn-box-tool[data-widget="remove"] {
+    display: none;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-body {
+    padding: 18px 20px !important;
+    overflow-x: auto;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-footer {
+    padding: 12px 20px !important;
+    background: #f8fafc !important;
+    border-top: 1px solid #f1f5f9 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .box-footer:empty {
+    display: none !important;
+}
+
+/* ---------- 3. Modern Form Controls, Inputs, Labels & Select2 ---------- */
+body.ppep-modern .content-wrapper > section.content label,
+body.ppep-modern .content-wrapper > section.content .texttopic {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+body.ppep-modern .content-wrapper > section.content input[type="text"],
+body.ppep-modern .content-wrapper > section.content input[type="password"],
+body.ppep-modern .content-wrapper > section.content input[type="email"],
+body.ppep-modern .content-wrapper > section.content input[type="number"],
+body.ppep-modern .content-wrapper > section.content select,
+body.ppep-modern .content-wrapper > section.content .form-control {
+    height: 38px;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 12px;
+    font-size: 13.5px;
+    color: #0f172a;
+    background-color: #ffffff;
+    box-shadow: none !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.ppep-modern .content-wrapper > section.content textarea,
+body.ppep-modern .content-wrapper > section.content textarea.form-control {
+    height: auto !important;
+    min-height: 80px;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: #0f172a;
+    background-color: #ffffff;
+    box-shadow: none !important;
+}
+
+body.ppep-modern .content-wrapper > section.content input[type="text"]:focus,
+body.ppep-modern .content-wrapper > section.content input[type="password"]:focus,
+body.ppep-modern .content-wrapper > section.content input[type="email"]:focus,
+body.ppep-modern .content-wrapper > section.content input[type="number"]:focus,
+body.ppep-modern .content-wrapper > section.content select:focus,
+body.ppep-modern .content-wrapper > section.content textarea:focus,
+body.ppep-modern .content-wrapper > section.content .form-control:focus {
+    border-color: #008749 !important;
+    box-shadow: 0 0 0 3px rgba(0, 135, 73, 0.13) !important;
+    outline: none;
+}
+
+body.ppep-modern .content-wrapper > section.content input[type="checkbox"],
+body.ppep-modern .content-wrapper > section.content input[type="radio"] {
+    accent-color: #008749;
+    cursor: pointer;
+}
+
+/* Select2 Harmonization */
+body.ppep-modern .content-wrapper > section.content .select2-container--default .select2-selection--single {
+    height: 38px !important;
+    border-radius: 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 4px 10px;
+    background-color: #ffffff;
+}
+
+body.ppep-modern .content-wrapper > section.content .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 28px !important;
+    color: #0f172a !important;
+    font-size: 13.5px;
+}
+
+body.ppep-modern .content-wrapper > section.content .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 36px !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .select2-container--default.select2-container--focus .select2-selection--single,
+body.ppep-modern .content-wrapper > section.content .select2-container--default.select2-container--open .select2-selection--single {
+    border-color: #008749 !important;
+    box-shadow: 0 0 0 3px rgba(0, 135, 73, 0.13) !important;
+}
+
+/* Comfortable spacing inside legacy layout tables */
+body.ppep-modern .content-wrapper > section.content table[border="0"] > tbody > tr > td {
+    padding: 5px 7px;
+    vertical-align: middle;
+}
+
+/* ---------- 4. Modern Chula-PPEP Buttons ---------- */
+body.ppep-modern .content-wrapper > section.content .btn,
+body.ppep-modern .content-wrapper > section.content .buttonLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 7px 16px !important;
+    min-height: 36px;
+    line-height: 1.3 !important;
+    transition: all 0.16s ease !important;
+    text-decoration: none !important;
+    border: 1px solid transparent !important;
+    cursor: pointer;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-sm {
+    padding: 5px 12px !important;
+    min-height: 30px;
+    font-size: 12.5px !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-primary,
+body.ppep-modern .content-wrapper > section.content .btn-success,
+body.ppep-modern .content-wrapper > section.content .buttonLink {
+    background: linear-gradient(135deg, #008749 0%, #006b3a 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(0, 135, 73, 0.24);
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-primary:hover,
+body.ppep-modern .content-wrapper > section.content .btn-success:hover,
+body.ppep-modern .content-wrapper > section.content .buttonLink:hover {
+    background: linear-gradient(135deg, #007640 0%, #005930 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(0, 135, 73, 0.32);
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-pink {
+    background: linear-gradient(135deg, #de5c8e 0%, #c74878 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(222, 92, 142, 0.26);
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-pink:hover {
+    background: linear-gradient(135deg, #d14c7f 0%, #b53d6a 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(222, 92, 142, 0.34);
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-warning {
+    background: #fffbeb !important;
+    color: #b45309 !important;
+    border-color: #fde68a !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-warning:hover {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #92400e !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-info {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    border-color: #bfdbfe !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-info:hover {
+    background: #dbeafe !important;
+    border-color: #60a5fa !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-danger {
+    background: #fff1f2 !important;
+    color: #be123c !important;
+    border-color: #fecdd3 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-danger:hover {
+    background: #ffe4e6 !important;
+    border-color: #fb7185 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-default,
+body.ppep-modern .content-wrapper > section.content .btn-secondary {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .btn-default:hover,
+body.ppep-modern .content-wrapper > section.content .btn-secondary:hover {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+/* AssessmentGate tile buttons (.buttonMenu / .buttonRedial) */
+body.ppep-modern .content-wrapper > section.content .buttonMenu,
+body.ppep-modern .content-wrapper > section.content .buttonRedial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 210px;
+    min-height: 54px;
+    padding: 12px 18px !important;
+    margin: 6px;
+    border-radius: 13px !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f3fbf7 100%) !important;
+    border: 1px solid #bbe8d3 !important;
+    color: #006b3a !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    white-space: normal;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 135, 73, 0.08);
+    transition: all 0.16s ease;
+    cursor: pointer;
+}
+
+body.ppep-modern .content-wrapper > section.content .buttonMenu:hover,
+body.ppep-modern .content-wrapper > section.content .buttonRedial:hover {
+    background: linear-gradient(135deg, #008749 0%, #006b3a 100%) !important;
+    border-color: #008749 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 135, 73, 0.24);
+}
+
+/* ---------- 5. Modern Tables, GridViews & DataTables ---------- */
+body.ppep-modern .content-wrapper > section.content table.table,
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    font-size: 13.5px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+body.ppep-modern .content-wrapper > section.content table.table thead th,
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] tr.th th,
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] th {
+    background: #f8fafc !important;
+    background-image: none !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 12.5px !important;
+    padding: 11px 13px !important;
+    border: none !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    vertical-align: middle !important;
+}
+
+body.ppep-modern .content-wrapper > section.content table.table tbody td,
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] td {
+    padding: 6px 10px !important;
+    border: none !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    color: #334155;
+    font-weight: 400;
+    vertical-align: middle !important;
+    line-height: 1.45;
+}
+
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] tr[style*="F7F7F7"] td {
+    background-color: #fafcfd;
+}
+
+body.ppep-modern .content-wrapper > section.content table.table tbody tr:hover td,
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] tr:hover td {
+    background-color: #f0fdf6 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] tr.th:hover th {
+    background-color: #f8fafc !important;
+}
+
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Action ImageButtons inside GridViews */
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] input[type="image"] {
+    padding: 5px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.14s ease;
+    vertical-align: middle;
+}
+
+body.ppep-modern .content-wrapper > section.content table[id*="grd"] input[type="image"]:hover {
+    background: #ebfaf2;
+    border-color: #6ee7b7;
+    transform: translateY(-1px);
+}
+
+/* GridView Pagination (.dc_pagination) */
+body.ppep-modern .content-wrapper > section.content .dc_pagination table {
+    width: auto !important;
+    margin: 6px auto !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dc_pagination td {
+    padding: 2px 3px !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dc_pagination a,
+body.ppep-modern .content-wrapper > section.content .dc_pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dc_pagination a {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dc_pagination a:hover {
+    background: #ebfaf2;
+    border-color: #008749;
+    color: #006b3a !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dc_pagination span {
+    background: #008749;
+    border: 1px solid #008749;
+    color: #ffffff !important;
+}
+
+/* DataTables Wrapper Polish */
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .dataTables_length label,
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .dataTables_filter label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .dataTables_filter input {
+    height: 34px;
+    border-radius: 9px !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 4px 11px;
+    margin-left: 0 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .dataTables_length select {
+    height: 34px;
+    border-radius: 9px !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 2px 8px;
+}
+
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .pagination > .active > a,
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .pagination > .active > span {
+    background-color: #008749 !important;
+    border-color: #008749 !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+}
+
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .pagination > li > a {
+    border-radius: 8px;
+    margin: 0 2px;
+    color: #334155;
+    border-color: #e2e8f0;
+}
+
+body.ppep-modern .content-wrapper > section.content .dataTables_wrapper .pagination > li > a:hover {
+    background: #ebfaf2;
+    border-color: #bbe8d3;
+    color: #006b3a;
+}
+
+/* ---------- 6. Legacy Alerts, Notices & Helper Typography ---------- */
+body.ppep-modern .content-wrapper > section.content .validateAlert,
+body.ppep-modern .content-wrapper > section.content .text14_red {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #be123c !important;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+body.ppep-modern .content-wrapper > section.content .OptionPanels {
+    display: block;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af !important;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+body.ppep-modern .content-wrapper > section.content .GreenAlert {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857 !important;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+body.ppep-modern .content-wrapper > section.content .block_Mode {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ebfaf2;
+    border: 1px solid #bbe8d3;
+    color: #006b3a !important;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body.ppep-modern .content-wrapper > section.content .NameTH {
+    font-weight: 500;
+    color: #0f172a;
+}
+
+body.ppep-modern .content-wrapper > section.content .NameEN {
+    font-size: 12.5px;
+    color: #64748b;
+}
+
+body.ppep-modern .content-wrapper > section.content .text12_nblue,
+body.ppep-modern .content-wrapper > section.content .text9_blue {
+    font-size: 12px;
+    color: #2563eb;
+}
+
+body.ppep-modern .content-wrapper > section.content .label-success {
+    background: #ebfaf2 !important;
+    color: #006b3a !important;
+    border: 1px solid #bbe8d3;
+    padding: 5px 11px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    display: inline-block;
+    text-decoration: none !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .label-success:hover {
+    background: #008749 !important;
+    color: #ffffff !important;
+    border-color: #008749;
+}
+
+/* ---------- 7. DevExpress Controls Harmonization ---------- */
+body.ppep-modern .content-wrapper > section.content .dxgvControl_Office2010Blue,
+body.ppep-modern .content-wrapper > section.content .dxgvControl_Material,
+body.ppep-modern .content-wrapper > section.content .dxtcLite_Material {
+    font-family: 'K2D', 'Sarabun', sans-serif !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dxtcLite_Material > .dxtc-stripContainer .dxtc-activeTab {
+    border-bottom-color: #008749 !important;
+}
+
+body.ppep-modern .content-wrapper > section.content .dxtcLite_Material > .dxtc-stripContainer .dxtc-activeTab .dxtc-link {
+    color: #008749 !important;
+    font-weight: 700 !important;
+}
+
+/* ---------- 8. Responsive Adjustments ---------- */
+@media (max-width: 767px) {
+    body.ppep-modern .content-wrapper > .content-header,
+    body.ppep-modern .content-wrapper > .app-page-title {
+        margin: 14px 14px 0 14px !important;
+        padding: 15px 16px 15px 20px !important;
+    }
+
+    body.ppep-modern .content-wrapper > .content-header > h1 {
+        font-size: 18px !important;
+    }
+
+    body.ppep-modern .content-wrapper > section.content {
+        padding: 14px 14px 28px 14px !important;
+    }
+
+    body.ppep-modern .content-wrapper > section.content .box-body {
+        padding: 14px !important;
+    }
+}
+
+/* ============================================================================
+   Global Modern Delete Confirmation Modal (.ppep-confirm-*)
+   Loaded via Site.Master for all pages (.aspx & .aspx.vb)
+   ============================================================================ */
+.ppep-confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10060;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.ppep-confirm-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ppep-confirm-dialog {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26);
+    padding: 28px 26px 24px 26px;
+    text-align: center;
+    transform: translateY(12px) scale(0.96);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    font-family: 'K2D', 'Sarabun', sans-serif;
+}
+
+.ppep-confirm-backdrop.is-open .ppep-confirm-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.ppep-confirm-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ppep-confirm-close:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.ppep-confirm-icon-wrap {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px auto;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+    border: 1px solid #fecdd3;
+    color: #e11d48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.08);
+}
+
+.ppep-confirm-title {
+    margin: 0 0 6px 0;
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.ppep-confirm-desc {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.ppep-confirm-preview {
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.ppep-confirm-warn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #be123c;
+    margin-bottom: 20px;
+}
+
+.ppep-confirm-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ppep-confirm-btn {
+    flex: 1 1 0;
+    height: 42px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+    font-family: inherit;
+}
+
+.ppep-confirm-btn-cancel {
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.ppep-confirm-btn-cancel:hover,
+.ppep-confirm-btn-cancel:focus {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+    outline: none;
+}
+
+.ppep-confirm-btn-danger {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
+}
+
+.ppep-confirm-btn-danger:hover,
+.ppep-confirm-btn-danger:focus {
+    background: linear-gradient(135deg, #d11740 0%, #9f1239 100%);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.38);
+    outline: none;
+}
+
+.ppep-confirm-btn-danger:disabled {
+    opacity: 0.78;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+    .ppep-confirm-dialog {
+        padding: 24px 18px 20px 18px;
+    }
+
+    .ppep-confirm-actions {
+        flex-direction: column-reverse;
+    }
+
+    .ppep-confirm-btn {
+        width: 100%;
+    }
+}

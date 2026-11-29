@@ -2237,3 +2237,182 @@
         margin-top: 6px;
     }
 }
+
+/* ============================================================================
+   Modern Delete Confirmation Modal (.ach-confirm-*)
+   Zero-dependency, backdrop-blur, keyboard-accessible dialog for WebForms PostBack
+   ============================================================================ */
+.ach-confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.ach-confirm-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ach-confirm-dialog {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26);
+    padding: 28px 26px 24px 26px;
+    text-align: center;
+    transform: translateY(12px) scale(0.96);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.ach-confirm-backdrop.is-open .ach-confirm-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.ach-confirm-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ach-confirm-close:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.ach-confirm-icon-wrap {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px auto;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+    border: 1px solid #fecdd3;
+    color: #e11d48;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.08);
+}
+
+.ach-confirm-title {
+    margin: 0 0 6px 0;
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.ach-confirm-desc {
+    margin: 0 0 16px 0;
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.55;
+}
+
+.ach-confirm-preview {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+}
+
+.ach-confirm-preview-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.ach-confirm-preview-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #006b3a;
+    background: #ebfaf2;
+    border: 1px solid #bbe8d3;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+.ach-confirm-warn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #be123c;
+    margin-bottom: 20px;
+}
+
+.ach-confirm-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ach-confirm-actions .ach-btn {
+    flex: 1 1 0;
+    height: 42px;
+}
+
+.ach-btn-danger-solid {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
+}
+
+.ach-btn-danger-solid:hover,
+.ach-btn-danger-solid:focus {
+    background: linear-gradient(135deg, #d11740 0%, #9f1239 100%) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.38);
+}
+
+@media (max-width: 480px) {
+    .ach-confirm-dialog {
+        padding: 24px 18px 20px 18px;
+    }
+
+    .ach-confirm-actions {
+        flex-direction: column-reverse;
+    }
+
+    .ach-confirm-actions .ach-btn {
+        width: 100%;
+    }
+}

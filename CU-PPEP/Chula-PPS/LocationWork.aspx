@@ -2,12 +2,18 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">    </asp:Content>    
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">    
    
-    <section class="content-header">
-      <h1>งาน
-          <small>ของแหล่งฝึกที่สามารถให้นิสิตฝึกได้</small>              
-      </h1>
-     
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-hospital-o"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">งาน</h1>
+                <p class="ach-hero-subtitle">ของแหล่งฝึกที่สามารถให้นิสิตฝึกได้</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">            
  <div class="box box-primary">

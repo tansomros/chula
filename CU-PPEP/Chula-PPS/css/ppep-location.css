@@ -633,3 +633,312 @@
         flex: 1 1 0;
     }
 }
+
+/* ============================================================================
+   Location.aspx DevExpress Polish & LocationDetail.aspx Modern View Theme
+   ============================================================================ */
+
+/* DevExpress GridView hover & pager refinements */
+.loc-dx-wrap .dxgvDataRow_Office2010Blue:hover td.dxgv {
+    background-color: #f0fdf6 !important;
+}
+
+.loc-dx-wrap .dxgvPagerBottomPanel_Office2010Blue {
+    background: #f8fafc !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 8px 12px !important;
+}
+
+.loc-dx-wrap .dxp-current {
+    background: #008749 !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    padding: 3px 9px !important;
+}
+
+/* ---------- LocationDetail Key-Value Info Grid ---------- */
+.locd-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+
+.locd-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.locd-auto-hide:has(.locd-info-label:empty):has(.locd-info-value:empty) {
+    display: none;
+}
+
+.locd-info-item-full {
+    grid-column: 1 / -1;
+}
+
+.locd-info-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.01em;
+}
+
+.locd-info-value {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #0f172a;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.locd-info-value:empty::after {
+    content: "—";
+    color: #cbd5e1;
+}
+
+.locd-link-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.locd-link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #006b3a !important;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none !important;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.locd-link-chip:hover {
+    background: #ebfaf2;
+    border-color: #008749;
+    color: #005930 !important;
+}
+
+/* ---------- Schedule Tiles ---------- */
+.locd-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.locd-schedule-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.locd-schedule-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #ebfaf2;
+    color: #008749;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* ---------- Multiline Text Blocks (replaces legacy clipped .form-control) ---------- */
+.locd-text-block {
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+}
+
+.locd-text-block:last-child {
+    margin-bottom: 0;
+}
+
+.locd-text-block-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #006b3a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.locd-text-block-body {
+    font-size: 13.5px;
+    color: #1e293b;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* ---------- Accommodation Summary & Cards ---------- */
+.locd-room-summary {
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: #f0fdf6;
+    border: 1px solid #c2e7d5;
+    color: #065f46;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 14px;
+}
+
+.locd-room-summary:empty {
+    display: none;
+}
+
+.locd-apt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+}
+
+/* ---------- Senior Reviews / Comments Feed ---------- */
+.locd-review-grid {
+    width: 100%;
+    border-collapse: collapse;
+    border: none !important;
+}
+
+.locd-review-grid td {
+    padding: 0 0 12px 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+.locd-review-grid tr:last-child td {
+    padding-bottom: 0 !important;
+}
+
+.locd-review-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.locd-review-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #cbd5e1;
+    flex-shrink: 0;
+}
+
+.locd-review-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.locd-review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+}
+
+.locd-review-user {
+    font-size: 13px;
+    font-weight: 400;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 1px 9px;
+    border-radius: 999px;
+}
+
+.locd-review-date {
+    font-size: 11.5px;
+    color: #94a3b8;
+}
+
+.locd-review-text {
+    font-size: 13.5px;
+    color: #1e293b;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+/* ---------- Map Frame ---------- */
+.locd-map-box {
+    width: 100%;
+    height: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f1f5f9;
+}
+
+/* ---------- Student Phase Selection Bar ---------- */
+.locd-phase-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f0fdf6 0%, #ffffff 100%);
+    border: 1px solid #c2e7d5;
+}
+
+.locd-phase-select-wrap {
+    flex: 1 1 300px;
+    max-width: 460px;
+}
+
+.locd-phase-select-wrap .form-group {
+    margin-bottom: 0;
+}
+
+.locd-empty-hint {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .locd-info-grid,
+    .locd-schedule-grid,
+    .locd-apt-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .locd-phase-bar {
+        align-items: stretch;
+    }
+
+    .locd-phase-bar .ach-btn {
+        width: 100%;
+    }
+}

@@ -5,11 +5,18 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
      <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1>
-        Notification Error Page
-      </h1>     
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-exclamation-triangle"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">Notification Error Page</h1>
+                <p class="ach-hero-subtitle">แจ้งเตือนข้อผิดพลาดของระบบ</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Main content -->
     <section class="content">

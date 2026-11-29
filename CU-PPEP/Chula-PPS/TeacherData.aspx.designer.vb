@@ -12,34 +12,7 @@ Option Explicit On
 
 
 Partial Public Class TeacherData
-    
-    '''<summary>
-    '''FileUploaderAJAX1 control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents FileUploaderAJAX1 As Global.Subgurim.Controles.FileUploaderAJAX
-    
-    '''<summary>
-    '''cmdImport control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cmdImport As Global.System.Web.UI.WebControls.Button
-    
-    '''<summary>
-    '''lblResult control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblResult As Global.System.Web.UI.WebControls.Label
-    
+
     '''<summary>
     '''lblMode control.
     '''</summary>
@@ -48,7 +21,34 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblMode As Global.System.Web.UI.WebControls.Label
-    
+
+    '''<summary>
+    '''FileUploaderAJAX1 control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents FileUploaderAJAX1 As Global.Subgurim.Controles.FileUploaderAJAX
+
+    '''<summary>
+    '''cmdImport control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdImport As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''lblResult control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblResult As Global.System.Web.UI.WebControls.Label
+
     '''<summary>
     '''lblID control.
     '''</summary>
@@ -57,7 +57,7 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblID As Global.System.Web.UI.WebControls.Label
-    
+
     '''<summary>
     '''ddlPrefix control.
     '''</summary>
@@ -66,7 +66,7 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlPrefix As Global.System.Web.UI.WebControls.DropDownList
-    
+
     '''<summary>
     '''txtFirstName control.
     '''</summary>
@@ -75,7 +75,7 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtFirstName As Global.System.Web.UI.WebControls.TextBox
-    
+
     '''<summary>
     '''txtLastName control.
     '''</summary>
@@ -84,7 +84,7 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtLastName As Global.System.Web.UI.WebControls.TextBox
-    
+
     '''<summary>
     '''ddlPosition control.
     '''</summary>
@@ -93,7 +93,7 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlPosition As Global.System.Web.UI.WebControls.DropDownList
-    
+
     '''<summary>
     '''ddlDepartment control.
     '''</summary>
@@ -102,7 +102,7 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents ddlDepartment As Global.System.Web.UI.WebControls.DropDownList
-    
+
     '''<summary>
     '''chkActive control.
     '''</summary>
@@ -111,16 +111,7 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents chkActive As Global.System.Web.UI.WebControls.CheckBox
-    
-    '''<summary>
-    '''cmdSave control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cmdSave As Global.System.Web.UI.WebControls.Button
-    
+
     '''<summary>
     '''UpdateProgress1 control.
     '''</summary>
@@ -129,34 +120,16 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents UpdateProgress1 As Global.System.Web.UI.UpdateProgress
-    
+
     '''<summary>
-    '''txtSearch control.
+    '''cmdSave control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtSearch As Global.System.Web.UI.WebControls.TextBox
-    
-    '''<summary>
-    '''cmdFind control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cmdFind As Global.System.Web.UI.WebControls.Button
-    
-    '''<summary>
-    '''cmdAll control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents cmdAll As Global.System.Web.UI.WebControls.Button
-    
+    Protected WithEvents cmdSave As Global.System.Web.UI.WebControls.Button
+
     '''<summary>
     '''lblStudentCount control.
     '''</summary>
@@ -165,7 +138,34 @@ Partial Public Class TeacherData
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents lblStudentCount As Global.System.Web.UI.WebControls.Label
-    
+
+    '''<summary>
+    '''txtSearch control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtSearch As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''cmdFind control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdFind As Global.System.Web.UI.WebControls.Button
+
+    '''<summary>
+    '''cmdAll control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents cmdAll As Global.System.Web.UI.WebControls.Button
+
     '''<summary>
     '''grdData control.
     '''</summary>

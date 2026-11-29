@@ -11,9 +11,18 @@
 </asp:Content>
     
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-    <section class="content-header">
-      <h1>รายการแผนนิเทศของท่าน</h1>
-    </section>
+    <!-- ==================== HERO HEADER ==================== -->
+    <div class="ach-hero">
+        <div class="ach-hero-left">
+            <div class="ach-hero-icon">
+                <i class="fa fa-stethoscope"></i>
+            </div>
+            <div>
+                <h1 class="ach-hero-title">รายการแผนนิเทศของท่าน</h1>
+                <p class="ach-hero-subtitle">บริหารจัดการแผนการนิเทศ สถานที่ และอาจารย์นิเทศ</p>
+            </div>
+        </div>
+    </div>
 
 <section class="content">  
 

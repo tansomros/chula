@@ -36,6 +36,7 @@
 
      <!-- Select2 -->
   <link rel="stylesheet" href="components/select2/dist/css/select2.min.css?v=2">
+  <link rel="stylesheet" href="css/ppep-legacy-modern.css?v=5">
 
      <!-- iCheck -->
   <link rel="stylesheet" href="plugins/iCheck/flat/blue.css?v=2">
@@ -342,6 +343,33 @@
 
         <!--- End Modal --->
 
+        <!-- Global Modern Delete Confirmation Modal -->
+        <div id="ppepDeleteModal" class="ppep-confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="ppepDeleteTitle" aria-hidden="true">
+            <div class="ppep-confirm-dialog">
+                <button type="button" id="ppepDeleteClose" class="ppep-confirm-close" aria-label="ปิด">
+                    <i class="fa fa-times"></i>
+                </button>
+                <div class="ppep-confirm-icon-wrap">
+                    <i class="fa fa-trash-o"></i>
+                </div>
+                <h4 id="ppepDeleteTitle" class="ppep-confirm-title">ยืนยันการลบข้อมูล</h4>
+                <p id="ppepDeleteDesc" class="ppep-confirm-desc">ต้องการลบข้อมูลรายการนี้ใช่หรือไม่?</p>
+                <div id="ppepDeletePreview" class="ppep-confirm-preview" style="display: none;"></div>
+                <div class="ppep-confirm-warn">
+                    <i class="fa fa-exclamation-circle"></i>
+                    <span>ข้อมูลที่ลบแล้วจะไม่สามารถกู้คืนได้</span>
+                </div>
+                <div class="ppep-confirm-actions">
+                    <button type="button" id="ppepDeleteCancel" class="ppep-confirm-btn ppep-confirm-btn-cancel">
+                        ยกเลิก
+                    </button>
+                    <button type="button" id="ppepDeleteConfirm" class="ppep-confirm-btn ppep-confirm-btn-danger">
+                        <i class="fa fa-trash-o"></i> ยืนยันการลบ
+                    </button>
+                </div>
+            </div>
+        </div>
+
  </form>
  
 
@@ -544,35 +572,61 @@
 </script> 
     <script>
         $(function () {
-            $('#tbdata').DataTable()
-            $('#tbdata2').DataTable()
+            var ppepDtLang = {
+                search: 'ค้นหา',
+                lengthMenu: 'แสดง _MENU_ รายการ',
+                info: 'แสดง _START_ ถึง _END_ จากทั้งหมด _TOTAL_ รายการ',
+                infoEmpty: 'แสดง 0 ถึง 0 จากทั้งหมด 0 รายการ',
+                infoFiltered: '(กรองจากทั้งหมด _MAX_ รายการ)',
+                zeroRecords: 'ไม่พบข้อมูลที่ตรงกับคำค้นหา',
+                paginate: { first: '«', previous: '‹', next: '›', last: '»' }
+            };
+            var ppepDtMenu = [[10, 25, 50, 100, -1], [10, 25, 50, 100, 'ทั้งหมด']];
+
+            $('#tbdata').DataTable({ pageLength: 10, lengthMenu: ppepDtMenu, language: ppepDtLang })
+            $('#tbdata2').DataTable({ pageLength: 10, lengthMenu: ppepDtMenu, language: ppepDtLang })
             $('#grdData2').DataTable({
                 'paging': true,
                 'lengthChange': true,
                 'searching': true,
                 'ordering': true,
                 'info': true,
-                'autoWidth': false
+                'autoWidth': false,
+                'pageLength': 10,
+                'lengthMenu': ppepDtMenu,
+                'language': ppepDtLang
             })
             $('#tbuser').DataTable({
+                "pageLength": 10,
+                "lengthMenu": ppepDtMenu,
+                "language": ppepDtLang,
                 "order": [[7, "desc"]],
                 "columnDefs": [
                     { "type": "date", "targets": [7] }
                 ]
             })
             $('#tbeval').DataTable({
+                "pageLength": 10,
+                "lengthMenu": ppepDtMenu,
+                "language": ppepDtLang,
                 "order": [[7, "desc"]],
                 "columnDefs": [
                     { "orderable": false, "targets": [8] }
                 ]
             })
             $('#tbpreceptor').DataTable({
+                "pageLength": 10,
+                "lengthMenu": ppepDtMenu,
+                "language": ppepDtLang,
                 "order": [[12, "desc"]],
                 "columnDefs": [
                     { "type": "date", "targets": [12] }
                 ]
             })
             $('#tbmail').DataTable({
+                "pageLength": 10,
+                "lengthMenu": ppepDtMenu,
+                "language": ppepDtLang,
                 "order": [[0, "asc"]],
                 "columnDefs": [
                     { "type": "date", "targets": [6] }
@@ -585,7 +639,9 @@
                 'ordering': true,
                 'info': true,
                 'autoWidth': false,
-                'pageLength': 25
+                'pageLength': 10,
+                'lengthMenu': ppepDtMenu,
+                'language': ppepDtLang
             })
 
             // Modern Top-Right User Profile Dropdown Toggle (isolated from Bootstrap double-load)
@@ -615,6 +671,83 @@
                     if (e.key === 'Escape' && $userMenu.hasClass('open')) {
                         $userMenu.removeClass('open');
                         $userToggle.attr('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            // Global Modern Delete Confirmation Modal Controller
+            var ppepPendingEl = null;
+
+            function ppepCloseDeleteModal() {
+                $('#ppepDeleteModal').removeClass('is-open').attr('aria-hidden', 'true');
+                $('body').css('overflow', '');
+                $('#ppepDeleteConfirm').prop('disabled', false).html('<i class="fa fa-trash-o"></i> ยืนยันการลบ');
+                ppepPendingEl = null;
+            }
+
+            window.ppepConfirmDelete = function (el, message) {
+                if (el && el.getAttribute('data-ppep-confirmed') === '1') {
+                    el.removeAttribute('data-ppep-confirmed');
+                    return true;
+                }
+                ppepPendingEl = el;
+                var msgText = (message && $.trim(message)) ? $.trim(message) : 'ต้องการลบข้อมูลรายการนี้ใช่หรือไม่?';
+                $('#ppepDeleteDesc').text(msgText);
+
+                // Auto-extract clean row preview text when triggered inside a table row
+                var previewParts = [];
+                if (el) {
+                    var $row = $(el).closest('tr');
+                    if ($row.length) {
+                        var $cells = $row.children('td');
+                        $cells.each(function () {
+                            if (previewParts.length >= 2) return false;
+                            var $td = $(this);
+                            if ($td.find('input, button, select').length > 0) return;
+                            var txt = $.trim($td.text().replace(/\s+/g, ' '));
+                            if (!txt || txt.length <= 1 || /^\d+$/.test(txt)) return;
+                            previewParts.push(txt);
+                        });
+                    }
+                }
+                if (previewParts.length > 0) {
+                    var previewStr = previewParts.join(' · ');
+                    if (previewStr.length > 110) previewStr = previewStr.substring(0, 107) + '...';
+                    $('#ppepDeletePreview').text(previewStr).show();
+                } else {
+                    $('#ppepDeletePreview').hide();
+                }
+
+                $('#ppepDeleteConfirm').prop('disabled', false).html('<i class="fa fa-trash-o"></i> ยืนยันการลบ');
+                $('#ppepDeleteModal').addClass('is-open').attr('aria-hidden', 'false');
+                $('body').css('overflow', 'hidden');
+                setTimeout(function () { $('#ppepDeleteCancel').focus(); }, 60);
+                return false;
+            };
+
+            $('#ppepDeleteCancel, #ppepDeleteClose').on('click', ppepCloseDeleteModal);
+            $('#ppepDeleteModal').on('click', function (e) {
+                if (e.target === this) {
+                    ppepCloseDeleteModal();
+                }
+            });
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape' && $('#ppepDeleteModal').hasClass('is-open')) {
+                    ppepCloseDeleteModal();
+                }
+            });
+            $('#ppepDeleteConfirm').on('click', function () {
+                if (!ppepPendingEl) return;
+                var targetEl = ppepPendingEl;
+                $(this).prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> กำลังลบ...');
+                targetEl.setAttribute('data-ppep-confirmed', '1');
+                targetEl.click();
+            });
+
+            if (typeof Sys !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function () {
+                    if ($('#ppepDeleteModal').hasClass('is-open')) {
+                        ppepCloseDeleteModal();
                     }
                 });
             }
