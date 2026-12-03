@@ -18,9 +18,12 @@ public sealed class DevelopmentHeaderAuthMiddleware
 
     public async Task InvokeAsync(HttpContext context)
     {
-        if (context.User.Identity?.IsAuthenticated != true)
+        // Only synthesize Dev Auth claims when no Bearer JWT authenticated the request AND X-Dev-Role is explicitly sent.
+        if (context.User.Identity?.IsAuthenticated != true &&
+            context.Request.Headers.TryGetValue("X-Dev-Role", out var devRoleValues) &&
+            !string.IsNullOrWhiteSpace(devRoleValues.FirstOrDefault()))
         {
-            var role = context.Request.Headers["X-Dev-Role"].FirstOrDefault() ?? RoleConstants.Admin;
+            var role = devRoleValues.First()!.Trim();
             var userId = context.Request.Headers["X-Dev-User-Id"].FirstOrDefault() ?? $"dev-{role.ToLowerInvariant()}";
             var loginName = context.Request.Headers["X-Dev-Login"].FirstOrDefault() ?? $"{role.ToLowerInvariant()}.dev";
             var departmentExternalId = context.Request.Headers["X-Dev-Department-Id"].FirstOrDefault();
@@ -51,6 +54,8 @@ public sealed class DevelopmentHeaderAuthMiddleware
                 claims.Add(new Claim("permission", PermissionConstants.TrainingRequests.ViewBankAccount));
                 claims.Add(new Claim("permission", PermissionConstants.TrainingRequests.Export));
                 claims.Add(new Claim("permission", PermissionConstants.TrainingBudgetPolicies.Manage));
+                claims.Add(new Claim("permission", PermissionConstants.Security.UsersManage));
+                claims.Add(new Claim("permission", PermissionConstants.Security.RolesManage));
             }
             else if (string.Equals(role, RoleConstants.Staff, StringComparison.OrdinalIgnoreCase))
             {

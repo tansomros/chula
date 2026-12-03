@@ -15,8 +15,8 @@
 }
 
 :root {
-  --cu-font-sans: 'Sarabun', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --cu-font-heading: 'CHULALONGKORN', 'Sarabun', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cu-font-sans: 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cu-font-heading: 'CHULALONGKORN', 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 html,
@@ -73,6 +73,23 @@ body,
 
 .cu-muted {
   color: #63687a;
+}
+
+/* Ionicons SVG styling for Vuetify ion: icon set */
+.v-icon .ionicon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.v-icon .ionicon .ionicon-fill-none {
+  fill: none;
+}
+
+.v-icon .ionicon .ionicon-stroke-width {
+  stroke-width: var(--ionicon-stroke-width, 32px);
 }
 
 /* Compact submenu indent in sidebar navigation */

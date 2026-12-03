@@ -39,5 +39,7 @@ public sealed class AcademicPositionConfiguration : IEntityTypeConfiguration<Aca
         builder.Property(x => x.SortOrder)
             .IsRequired()
             .HasDefaultValue(0);
+
+        builder.HasIndex(x => x.CuppepRecordId);
     }
 }

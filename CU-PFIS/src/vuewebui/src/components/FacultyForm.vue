@@ -385,7 +385,7 @@ async function handleSubmit() {
         </v-col>
         <v-col cols="12" md="1" class="text-right">
           <v-btn
-            icon="mdi-delete-outline"
+            icon="ion:trash-outline"
             variant="text"
             color="error"
             size="small"
@@ -433,7 +433,7 @@ async function handleSubmit() {
           <v-text-field v-model="pub.scopusId" :label="t('faculty.scopusId')" />
         </v-col>
         <v-col cols="12" md="1" class="text-right">
-          <v-btn icon="mdi-delete-outline" variant="text" color="error" size="small" @click="removePublicationRow(idx)" />
+          <v-btn icon="ion:trash-outline" variant="text" color="error" size="small" @click="removePublicationRow(idx)" />
         </v-col>
       </v-row>
     </v-card>

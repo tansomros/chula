@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Bounded Context | Security |
-| สถานะ | ร่าง |
+| สถานะ | พัฒนาเสร็จสิ้น (JWT Login, User Accounts CRUD, Role & Permission Matrix, Department Scope & First-Login PDPA — 2026-12-02) |
 | ผู้เขียน | ทีมวิเคราะห์ระบบ (อ้างอิง `.doc/req071169.pdf` หน้า 1–4, 7–8, 10–12) |
 | วันที่เขียน | 2026-11-18 |
 | Roadmap Phase (ถ้ามี) | Phase 1 — Core Foundation, Frontend UX/UI, Faculty & Students |

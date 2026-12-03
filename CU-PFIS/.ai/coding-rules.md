@@ -50,6 +50,7 @@ These are binding conventions for **CU-PFIS** (**Chula Pharmacy Faculty Informat
 - **API calls use lower-kebab-case paths**, matching the backend's slugified routes (`/faculty-members`, `/training-requests`, `/senior-projects`).
 - One HTTP client only, generated/aligned with the backend's OpenAPI spec.
 - Shared composables (`useCrud`, `useConfirmDelete`, etc.) for cross-cutting CRUD/UX behavior.
+- **Vuetify icon sets (`src/vuewebui/src/plugins/vuetify.js`)**: 3 bundled offline icon sets are registered and can be mixed freely across components — **MDI** (default: `mdi-*`), **Ionicons** (`ion:*`, via `src/plugins/ionicons.js`), and **Font Awesome Classic Free** (`fa:fa-solid ...`, `fa:fa-regular ...`, `fa:fa-brands ...`). See [dev-workflow.md](dev-workflow.md) for usage examples and offline cheatsheet paths.
 
 ## Testing
 

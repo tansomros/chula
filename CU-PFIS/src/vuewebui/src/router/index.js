@@ -8,16 +8,34 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
 })
 
-// A18: First-login PDPA Consent gate checked against live CU-PFIS API (/api/pdpa-consents/me)
+// Real JWT Authentication + A18 First-Login PDPA Consent Route Guard
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
 
-  if (!authStore.pdpaLoaded) {
-    await authStore.resolveLiveScopeIds()
-    await authStore.fetchPdpaStatus()
+  if (!authStore.initialized) {
+    await authStore.hydrateSession()
   }
 
-  if (!authStore.hasAcceptedPdpa && to.path !== '/pdpa-consent') {
+  const normalizedPath = to.path.replace(/\/+$/, '') || '/'
+
+  if (normalizedPath === '/login') {
+    if (authStore.isAuthenticated) {
+      const target = typeof to.query.redirect === 'string' && to.query.redirect.startsWith('/')
+        ? to.query.redirect
+        : '/'
+      return target
+    }
+    return true
+  }
+
+  if (!authStore.isAuthenticated) {
+    return {
+      path: '/login',
+      query: to.fullPath && to.fullPath !== '/' ? { redirect: to.fullPath } : undefined,
+    }
+  }
+
+  if (!authStore.hasAcceptedPdpa && normalizedPath !== '/pdpa-consent') {
     return {
       path: '/pdpa-consent',
       query: { redirect: to.fullPath },

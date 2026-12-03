@@ -3,6 +3,7 @@ using Chula.Application.Common.Interfaces;
 using Chula.Infrastructure.Data;
 using Chula.Infrastructure.Data.Interceptors;
 using Chula.Infrastructure.Integration;
+using Chula.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
@@ -38,8 +39,14 @@ public static class DependencyInjection
 
         services.Configure<CuppepIntegrationOptions>(
             configuration.GetSection(CuppepIntegrationOptions.SectionName));
+        services.Configure<JwtOptions>(
+            configuration.GetSection(JwtOptions.SectionName));
+
+        services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
+        services.AddSingleton<IJwtTokenService, HmacJwtTokenService>();
 
         services.AddScoped<ICuppepDataSource, SqlCuppepDataSource>();
+        services.AddScoped<ICuppepReferenceSyncService, SqlCuppepReferenceSyncService>();
 
         return services;
     }

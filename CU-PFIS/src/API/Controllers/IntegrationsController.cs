@@ -1,6 +1,7 @@
 using Chula.Application.Common.Interfaces;
 using Chula.Application.Features.Integration.CuppepSync.Commands.ResolveDataConflict;
 using Chula.Application.Features.Integration.CuppepSync.Commands.SyncCuppepStudents;
+using Chula.Application.Features.Integration.CuppepSync.Commands.SyncReferenceDataToCuppep;
 using Chula.Application.Features.Integration.CuppepSync.Queries.GetDataConflicts;
 using Chula.Application.Features.Integration.CuppepSync.Queries.GetImportBatches;
 using Microsoft.AspNetCore.Mvc;
@@ -31,6 +32,17 @@ public sealed class IntegrationsController : BaseController
     {
         var result = await Mediator.Send(
             new SyncCuppepStudentsCommand(request?.UpdatedSince, request?.MaxRecords),
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("sync-reference-data")]
+    public async Task<ActionResult<CuppepReferenceSyncSummaryDto>> SyncReferenceData(
+        [FromBody] SyncReferenceDataRequest? request = null,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await Mediator.Send(
+            new SyncReferenceDataToCuppepCommand(request?.Scope ?? "All"),
             cancellationToken);
         return Ok(result);
     }
@@ -67,6 +79,9 @@ public sealed class IntegrationsController : BaseController
 public sealed record SyncCuppepStudentsRequest(
     DateTimeOffset? UpdatedSince = null,
     int? MaxRecords = null);
+
+public sealed record SyncReferenceDataRequest(
+    string Scope = "All");
 
 public sealed record ResolveConflictRequest(
     string Action,

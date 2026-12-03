@@ -48,6 +48,7 @@ if (app.Environment.IsDevelopment())
         options.RoutePrefix = "swagger";
     });
     app.UseCors("FrontendDev");
+    app.UseMiddleware<JwtTokenAuthenticationMiddleware>();
     app.UseMiddleware<DevelopmentHeaderAuthMiddleware>();
 
     try
@@ -66,6 +67,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseMiddleware<JwtTokenAuthenticationMiddleware>();
+}
 app.UseAuthorization();
 app.MapControllers();
 

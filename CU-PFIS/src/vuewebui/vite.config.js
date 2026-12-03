@@ -11,7 +11,12 @@ export default defineConfig({
       dts: false,
     }),
     vue(),
-    vuetify({ autoImport: true }),
+    vuetify({
+      autoImport: true,
+      styles: {
+        configFile: 'src/styles/settings.scss',
+      },
+    }),
   ],
   resolve: {
     alias: {

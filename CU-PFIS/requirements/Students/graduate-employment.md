@@ -7,7 +7,7 @@
 | ผู้เขียน | ทีมวิเคราะห์ระบบ (อ้างอิง `.doc/req071169.pdf` หน้า 6–7 และหน้า 11) |
 | วันที่เขียน | 2026-11-18 |
 | Roadmap Phase (ถ้ามี) | Phase 3 — Student Achievements, Employment Recheck, Employer Evaluation & License |
-| คำถามที่รอยืนยันจากลูกค้า (ถ้ามี) | ยืนยันแล้ว: `A02` (นิสิตกรอกรอบแรกใน CUPPEP), `A07` (จนท. Recheck เทียบข้อมูลจุฬาฯ ด้วยตาเอง แล้วกรอก/แก้ไข/ยืนยันข้อมูลหลักใน CU-PFIS โดยการส่งข้อมูลกลับ CUPPEP ขอติดไว้ก่อน) |
+| คำถามที่รอยืนยันจากลูกค้า (ถ้ามี) | ยืนยันแล้ว: `A02` (นิสิตกรอกรอบแรกใน CUPPEP), `A07` (จนท. Recheck เทียบข้อมูลจุฬาฯ ด้วยตาเอง แล้วกรอก/แก้ไข/ยืนยันข้อมูลหลักใน CU-PFIS โดยการส่งข้อมูลกลับ CUPPEP ขอติดไว้ก่อน), `D11 / Option 1B` (Read-Only Sync ผ่าน `SqlCuppepDataSource`) — **อัปเดต 2026-12-01:** ฝั่ง `CU-PPEP` พัฒนาเสร็จแล้ว (`StudentEmployment.aspx`, `dbo.StudentEmployment`) พร้อมเชื่อมซิงก์ใน `CU-PFIS` Phase 3 |
 
 ## 1. เป้าหมายและบริบท (Goal & Context)
 
@@ -62,7 +62,8 @@
 
 - ผูกกับ `Student` ด้วย `StudentCode` และแสดงในหัวข้อที่ 10 ของ `Students`
 - **กฎเหล็กด้านการซิงก์และนำเข้าข้อมูล (Non-destructive Sync):**
-  - เมื่อดึงข้อมูลครั้งที่ 1 จาก `CUPPEP` ระบบจะอัปเดต `FirstRoundSnapshotJson` และหากยังไม่มีข้อมูลชุด Final จะใช้เป็นค่าเริ่มต้นรอตรวจสอบ
+  - นิสิตบันทึกข้อมูลรอบที่ 1 ผ่านหน้า `StudentEmployment.aspx` ลงตาราง `dbo.StudentEmployment` ในฐานข้อมูล `chula_pps` (พัฒนาเสร็จแล้วใน `CU-PPEP/sql/03_create_student_employment.sql`)
+  - เมื่อดึงข้อมูลครั้งที่ 1 จาก `CUPPEP` ผ่าน `SqlCuppepDataSource` ระบบจะอัปเดต `FirstRoundSnapshotJson` และหากยังไม่มีข้อมูลชุด Final จะใช้เป็นค่าเริ่มต้นรอตรวจสอบ
   - เมื่อนำเข้าข้อมูลครั้งที่ 2 (ชุด Final จากจุฬาฯ) ระบบจะบันทึก `SecondRoundFinalSnapshotJson` และตั้งสถานะให้เจ้าหน้าที่เข้ามาเปรียบเทียบและกดรับรอง
   - หากรายการใดเจ้าหน้าที่ได้กดยืนยัน `RecheckedVerified` หรือแก้ไขด้วยมือใน `CU-PFIS` ไปแล้ว การนำเข้าไฟล์ซ้ำในภายหลัง**ห้ามเขียนทับค่าหลักโดยอัตโนมัติ** แต่ให้แจ้งเตือนความขัดแย้งใน `DataConflictQueue`
 

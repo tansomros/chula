@@ -17,7 +17,8 @@ public sealed record AdmissionRoundDto(
     string Code,
     string NameTh,
     string NameEn,
-    bool IsActive);
+    bool IsActive,
+    int SortOrder = 0);
 
 public sealed class GetAdmissionRoundsQueryHandler
     : IRequestHandler<GetAdmissionRoundsQuery, IReadOnlyList<AdmissionRoundDto>>
@@ -45,6 +46,7 @@ public sealed class GetAdmissionRoundsQueryHandler
 
         return await query
             .OrderBy(x => x.Tier)
+            .ThenBy(x => x.SortOrder)
             .ThenBy(x => x.Code)
             .Select(x => new AdmissionRoundDto(
                 x.ExternalId,
@@ -53,7 +55,8 @@ public sealed class GetAdmissionRoundsQueryHandler
                 x.Code,
                 x.NameTh,
                 x.NameEn,
-                x.IsActive))
+                x.IsActive,
+                x.SortOrder))
             .ToListAsync(cancellationToken);
     }
 }

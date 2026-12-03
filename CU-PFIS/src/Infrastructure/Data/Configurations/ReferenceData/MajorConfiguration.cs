@@ -27,5 +27,7 @@ public sealed class MajorConfiguration : IEntityTypeConfiguration<Major>
         builder.Property(x => x.NameEn)
             .IsRequired()
             .HasMaxLength(200);
+
+        builder.HasIndex(x => x.CuppepRecordId);
     }
 }

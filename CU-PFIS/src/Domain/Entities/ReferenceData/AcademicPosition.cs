@@ -41,6 +41,10 @@ public sealed class AcademicPosition : SoftDeletableEntityBase, IHasActiveFlag
 
     public bool IsActive { get; private set; } = true;
 
+    public int? CuppepRecordId { get; private set; }
+
+    public DateTimeOffset? LastSyncedToCuppepAt { get; private set; }
+
     public void Update(
         string code,
         string titleTh,
@@ -55,6 +59,12 @@ public sealed class AcademicPosition : SoftDeletableEntityBase, IHasActiveFlag
         ShortTitleTh = Guard.Against.NullOrWhiteSpace(shortTitleTh, nameof(shortTitleTh)).Trim();
         ShortTitleEn = Guard.Against.NullOrWhiteSpace(shortTitleEn, nameof(shortTitleEn)).Trim();
         SortOrder = Guard.Against.Negative(sortOrder, nameof(sortOrder));
+    }
+
+    public void MarkSyncedToCuppep(int cuppepRecordId, DateTimeOffset syncedAt)
+    {
+        CuppepRecordId = Guard.Against.NegativeOrZero(cuppepRecordId, nameof(cuppepRecordId));
+        LastSyncedToCuppepAt = syncedAt;
     }
 
     public void Activate()

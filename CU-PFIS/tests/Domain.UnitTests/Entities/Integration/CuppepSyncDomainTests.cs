@@ -14,7 +14,7 @@ public sealed class CuppepSyncDomainTests
     public void ImportBatch_Complete_SetsCompletedWhenZeroConflicts()
     {
         var now = DateTimeOffset.UtcNow;
-        var batch = new ImportBatch("CUPPEP", "Student", now, null, "admin.pfis");
+        var batch = new ImportBatch("CUPPEP", "Student", now, null, "admin");
 
         batch.Complete(10, created: 4, updated: 3, skippedUnchanged: 3, conflicts: 0, now.AddSeconds(2));
 

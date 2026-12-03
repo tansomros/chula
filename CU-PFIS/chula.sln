@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain.UnitTests", "tests\D
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.FunctionalTests", "tests\Application.FunctionalTests\Application.FunctionalTests.csproj", "{DC3E3274-7F99-4BC1-B6C8-9F2B7EFF5922}"
 EndProject
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "vuewebui", "src\vuewebui\vuewebui.esproj", "{88EF0DD9-556C-4FB4-BF13-D31162418F44}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -101,6 +103,12 @@ Global
 		{DC3E3274-7F99-4BC1-B6C8-9F2B7EFF5922}.Release|x64.Build.0 = Release|Any CPU
 		{DC3E3274-7F99-4BC1-B6C8-9F2B7EFF5922}.Release|x86.ActiveCfg = Release|Any CPU
 		{DC3E3274-7F99-4BC1-B6C8-9F2B7EFF5922}.Release|x86.Build.0 = Release|Any CPU
+		{88EF0DD9-556C-4FB4-BF13-D31162418F44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88EF0DD9-556C-4FB4-BF13-D31162418F44}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{88EF0DD9-556C-4FB4-BF13-D31162418F44}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{88EF0DD9-556C-4FB4-BF13-D31162418F44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88EF0DD9-556C-4FB4-BF13-D31162418F44}.Release|x64.ActiveCfg = Release|Any CPU
+		{88EF0DD9-556C-4FB4-BF13-D31162418F44}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -112,5 +120,6 @@ Global
 		{8700000B-7300-4D5B-9FF2-05F7296C3F62} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{3230346E-99DD-412B-8F8B-2C07624F9F5A} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{DC3E3274-7F99-4BC1-B6C8-9F2B7EFF5922} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{88EF0DD9-556C-4FB4-BF13-D31162418F44} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

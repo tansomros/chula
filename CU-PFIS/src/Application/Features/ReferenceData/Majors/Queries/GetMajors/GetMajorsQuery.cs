@@ -13,7 +13,9 @@ public sealed record MajorDto(
     string Code,
     string NameTh,
     string NameEn,
-    bool IsActive);
+    bool IsActive,
+    int? CuppepRecordId = null,
+    DateTimeOffset? LastSyncedToCuppepAt = null);
 
 public sealed class GetMajorsQueryHandler : IRequestHandler<GetMajorsQuery, IReadOnlyList<MajorDto>>
 {
@@ -36,7 +38,14 @@ public sealed class GetMajorsQueryHandler : IRequestHandler<GetMajorsQuery, IRea
 
         return await query
             .OrderBy(x => x.Code)
-            .Select(x => new MajorDto(x.ExternalId, x.Code, x.NameTh, x.NameEn, x.IsActive))
+            .Select(x => new MajorDto(
+                x.ExternalId,
+                x.Code,
+                x.NameTh,
+                x.NameEn,
+                x.IsActive,
+                x.CuppepRecordId,
+                x.LastSyncedToCuppepAt))
             .ToListAsync(cancellationToken);
     }
 }

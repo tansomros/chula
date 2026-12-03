@@ -7,7 +7,7 @@
 | ผู้เขียน | ทีมวิเคราะห์ระบบ (อ้างอิง `.doc/req071169.pdf` หน้า 4–5 และหน้า 10) |
 | วันที่เขียน | 2026-11-18 |
 | Roadmap Phase (ถ้ามี) | Phase 1 — Core Foundation, Frontend UX/UI, Faculty & Students (`A01`) |
-| คำถามที่รอยืนยันจากลูกค้า (ถ้ามี) | ยืนยันแล้ว: `A01` (ส่งมอบใน Phase 1), `A02` (นิสิตกรอกข้อมูลทั้งหมดที่ CUPPEP แล้วดึงมาแสดงใน CU-PFIS), `A03` (นิสิตใช้ CUPPEP ก่อน, สิทธิ์ จนท. แยกตามฝ่าย/ภาควิชา) — รอสรุป: `A14` (แม่แบบ PDF ของ นิสิต) และช่องทางซิงก์เทคนิคกับ CUPPEP (`O01`) |
+| คำถามที่รอยืนยันจากลูกค้า (ถ้ามี) | ยืนยันแล้ว: `A01` (ส่งมอบใน Phase 1), `A02` (นิสิตกรอกข้อมูลทั้งหมดที่ CUPPEP แล้วดึงมาแสดงใน CU-PFIS), `A03` (นิสิตใช้ CUPPEP ก่อน, สิทธิ์ จนท. แยกตามฝ่าย/ภาควิชา), `D11 / Option 1B` (Read-Only Sync ผ่าน `SqlCuppepDataSource`) — **อัปเดต 2026-12-01:** หน้ากรอกรอบรับเข้า (`Student_Reg.aspx` → `dbo.Students.AdmissionRound`) และโครงการปริญญานิพนธ์ (`StudentSeniorProject.aspx` → `dbo.StudentSeniorProjects`, `dbo.StudentSeniorProjectCoAdvisors`) ใน `Chula-PPS` พัฒนาเสร็จแล้ว — รอสรุป: `A14` (แม่แบบ PDF ของ นิสิต) |
 
 ## 1. เป้าหมายและบริบท (Goal & Context)
 

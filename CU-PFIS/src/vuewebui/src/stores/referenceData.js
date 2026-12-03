@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import { httpClient } from '@/api/httpClient'
 
 export const useReferenceDataStore = defineStore('referenceData', () => {
+  const prefixes = ref([])
+  const administrativePositions = ref([])
   const academicYears = ref([])
   const departments = ref([])
   const majors = ref([])
@@ -17,7 +19,9 @@ export const useReferenceDataStore = defineStore('referenceData', () => {
     loading.value = true
     error.value = null
     try {
-      const [years, depts, majorList, positions, rounds] = await Promise.all([
+      const [prefixList, adminPosList, years, depts, majorList, positions, rounds] = await Promise.all([
+        httpClient.getPrefixes(true),
+        httpClient.getAdministrativePositions(true),
         httpClient.getAcademicYears(true),
         httpClient.getDepartments(true),
         httpClient.getMajors(true),
@@ -25,6 +29,8 @@ export const useReferenceDataStore = defineStore('referenceData', () => {
         httpClient.getAdmissionRounds(true),
       ])
 
+      prefixes.value = prefixList
+      administrativePositions.value = adminPosList
       academicYears.value = years.map((y) => ({
         ...y,
         labelTh: `ปีการศึกษา ${y.yearBe}`,
@@ -73,6 +79,8 @@ export const useReferenceDataStore = defineStore('referenceData', () => {
   }
 
   return {
+    prefixes,
+    administrativePositions,
     academicYears,
     departments,
     majors,

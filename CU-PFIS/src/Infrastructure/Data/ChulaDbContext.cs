@@ -26,6 +26,10 @@ public sealed class ChulaDbContext : DbContext, IChulaDbContext
 
     public DbSet<AcademicPosition> AcademicPositions => Set<AcademicPosition>();
 
+    public DbSet<Prefix> Prefixes => Set<Prefix>();
+
+    public DbSet<AdministrativePosition> AdministrativePositions => Set<AdministrativePosition>();
+
     public DbSet<AdmissionRound> AdmissionRounds => Set<AdmissionRound>();
 
     public DbSet<DocumentTemplate> DocumentTemplates => Set<DocumentTemplate>();
@@ -33,6 +37,8 @@ public sealed class ChulaDbContext : DbContext, IChulaDbContext
     public DbSet<Permission> Permissions => Set<Permission>();
 
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
+
+    public DbSet<UserAccount> UserAccounts => Set<UserAccount>();
 
     public DbSet<PdpaConsent> PdpaConsents => Set<PdpaConsent>();
 

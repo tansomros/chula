@@ -19,6 +19,10 @@ public interface IChulaDbContext
 
     DbSet<AcademicPosition> AcademicPositions { get; }
 
+    DbSet<Prefix> Prefixes { get; }
+
+    DbSet<AdministrativePosition> AdministrativePositions { get; }
+
     DbSet<AdmissionRound> AdmissionRounds { get; }
 
     DbSet<DocumentTemplate> DocumentTemplates { get; }
@@ -26,6 +30,8 @@ public interface IChulaDbContext
     DbSet<Permission> Permissions { get; }
 
     DbSet<RolePermission> RolePermissions { get; }
+
+    DbSet<UserAccount> UserAccounts { get; }
 
     DbSet<PdpaConsent> PdpaConsents { get; }
 

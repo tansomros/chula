@@ -38,14 +38,16 @@ Chula/
 │       ├── Domain.UnitTests/          # Unit Tests สำหรับ Domain
 │       └── Application.FunctionalTests/ # Functional / Integration Tests (PostgreSQL cupharm-test)
 │
-├── CU-PPEP/                           # ระบบฝึกปฏิบัติงานวิชาชีพเภสัชกรรม (Legacy Web Application)
+├── CU-PPEP/                           # ระบบฝึกปฏิบัติงานวิชาชีพเภสัชกรรม (Legacy Web Application — ปรับโฉม UI & เพิ่มโมดูลกรอกข้อมูลนิสิตแล้ว)
 │   ├── README.md                      # เอกสารอธิบายสถาปัตยกรรมและโมดูลของ Chula-PPS
 │   ├── Chula-PPEP.sln                 # Solution ของเว็บเดิม (Web Forms)
+│   ├── sql/                           # สคริปต์ SQL ส่วนขยายบน chula_pps (01–05: Achievements, SeniorProjects, CoAdvisors, Employment, AdmissionRound)
 │   └── Chula-PPS/                     # [Legacy Web] ASP.NET Web Forms (VB.NET / .NET Framework 4.8)
-│       ├── Controllers/               # Data Access Layer (SqlHelper / Stored Procedures)
+│       ├── Controllers/               # Data Access Layer (32 ไฟล์ รวม StudentAchievement/SeniorProject/Employment Controllers)
 │       ├── Models/                    # DTOs และ Typed DataSets
 │       ├── Reports/                   # รายงาน RDLC / SSRS
-│       └── *.aspx / *.aspx.vb         # หน้าจอ Web Forms (130+ หน้า)
+│       ├── css/                       # สไตล์ชีตระบบเดิม + ชุดธีม Chula-PPEP Modern UI (ppep-*.css, student-achievement.css)
+│       └── *.aspx / *.aspx.vb         # หน้าจอ Web Forms (130+ หน้า รวมโมดูลกรอกข้อมูลนิสิตใหม่ครบแล้ว)
 │
 └── CU-BCP/                            # [Out of Scope / Reference Only] ระบบหลักสูตรเภสัชกรประจำบ้าน
     ├── README.md                      # ขอบเขตความสามารถของระบบ CU-BCP แบ่งตามเฟส (Phase 1–3)
@@ -94,9 +96,11 @@ flowchart LR
    - **นิสิต** ใช้งานและกรอกข้อมูลตนเอง (ข้อมูลพื้นฐาน, รอบรับเข้า, ผลงาน/รางวัล, ผลสอบใบประกอบวิชาชีพ, การได้งานทำรอบแรก) ผ่าน **`CU-PPEP`** (`Chula-PPS`) เพื่อลดความซ้ำซ้อนและไม่ให้เกิดการเขียนข้อมูลชนกัน
    - **เจ้าหน้าที่ อาจารย์ และผู้ดูแลระบบ** ใช้งาน **`CU-PFIS`** เป็นระบบหลัก (Master System) สำหรับตรวจรับรองข้อมูล บริหารงบอบรม จัดการโครงงานนิสิต และออกรายงาน/Dashboard
 2. **ความปลอดภัยต่อฐานข้อมูลเดิม (`chula_pps`):**
-   - `CU-PPEP` **ไม่มี WebAPI แยก** แต่ `CU-PFIS API` ทำหน้าที่เป็น Single API บนเซิร์ฟเวอร์เดียวกัน โดยดึงข้อมูลแบบ **Read-Only** จาก `chula_pps` ผ่าน Adapter เฉพาะทางในชั้น Infrastructure (`SqlCuppepDataSource : ICuppepDataSource` ด้วย `Microsoft.Data.SqlClient` + Dapper และ Connection String `ConnectionStrings:CuppepSqlServer`)
+   - `CU-PPEP` **ไม่มี WebAPI แยก** แต่ `CU-PFIS API` ทำหน้าที่เป็น Single API บนเซิร์ฟเวอร์เดียวกัน โดย:
+     - ดึงข้อมูลนิสิต/ฝึกงานแบบ **Read-Only** จาก `chula_pps` ผ่าน `SqlCuppepDataSource : ICuppepDataSource` (`Microsoft.Data.SqlClient` + Dapper)
+     - ซิงก์ข้อมูล **Reference Data Master** จาก `CU-PFIS` → `chula_pps` แบบ Non-Destructive Idempotent Upsert ผ่าน `SqlCuppepReferenceSyncService : ICuppepReferenceSyncService` เฉพาะ 4 ตารางหลัก (`Prefix` → `dbo.Prefixs`, `Department` → `dbo.Departments`, `Major` → `dbo.Major`, `AcademicPosition` → `dbo.Positions`) ทั้งแบบ Best-Effort หลังบันทึกและกดซิงก์ซ้ำได้ (ไม่ Hard Delete แถวเดิมใน `chula_pps`)
    - ชั้น `Domain` และ `Application` ไม่แตะ SQL Server โดยตรง และ `ChulaDbContext` (EF Core) ยังคงเชื่อมต่อเฉพาะ **PostgreSQL (`cupharm`)** เพียงฐานข้อมูลเดียว จึงไม่มีความเสี่ยงที่ Migration จะไปแก้ไขหรือลบตารางเดิมใน `chula_pps`
-   - **กฎการตั้งชื่อตารางใหม่ใน `chula_pps`:** ตารางที่สร้างเพิ่มใหม่ในฐานข้อมูล `chula_pps` ให้ตั้งชื่อแบบ `PascalCase` ตามโดเมนตรง ๆ ให้สอดคล้องกับตารางเดิม (เช่น `dbo.StudentAchievements`, `dbo.StudentProfileExt`, `dbo.StudentLicenseResults`, `dbo.StudentEmployment`) **โดยไม่ต้องใส่ prefix `PFIS_`**
+   - **กฎการตั้งชื่อตารางใหม่ใน `chula_pps`:** ตารางที่สร้างเพิ่มใหม่ในฐานข้อมูล `chula_pps` ให้ตั้งชื่อแบบ `PascalCase` ตามโดเมนตรง ๆ ให้สอดคล้องกับตารางเดิม **โดยไม่ต้องใส่ prefix `PFIS_`** — ปัจจุบันพัฒนาครบแล้ว (`CU-PPEP/sql/01–05`) ได้แก่ `dbo.StudentAchievements`, `dbo.StudentSeniorProjects`, `dbo.StudentSeniorProjectCoAdvisors`, `dbo.StudentEmployment` และคอลัมน์ `dbo.Students.AdmissionRound`
 3. **Non-Destructive Sync (`ImportBatch` → `StagingRecord` → `DataConflictQueue`):**
    - ข้อมูลที่ดึงมาจาก `CU-PPEP` หรือแหล่งภายนอกจะเก็บแหล่งที่มา (`SourceSystem`, `SourceRecordId`, `ImportedAt`) เสมอ
    - หากรายการใดถูกเจ้าหน้าที่ตรวจสอบหรือแก้ไขรับรองใน `CU-PFIS` ไปแล้ว การดึงข้อมูลรอบถัดไปจะ **ไม่เขียนทับอัตโนมัติ** แต่จะส่งเข้าคิว `DataConflictQueue` ให้เจ้าหน้าที่พิจารณาตัดสินใจ
@@ -119,7 +123,12 @@ flowchart LR
 - **เอกสารอ้างอิงเพิ่มเติม:** [`CU-PFIS/README.md`](CU-PFIS/README.md), [`CU-PFIS/.ai/architecture.md`](CU-PFIS/.ai/architecture.md), [`CU-PFIS/.ai/roadmap.md`](CU-PFIS/.ai/roadmap.md), [`CU-PFIS/.ai/domain.md`](CU-PFIS/.ai/domain.md)
 
 ### 4.2 `CU-PPEP` — ระบบฝึกปฏิบัติงานวิชาชีพเภสัชกรรม
-- **`Chula-PPS/` (Legacy Web Application):** ระบบ Web Forms (VB.NET / .NET Framework 4.8) จัดการการลงทะเบียนนิสิต แหล่งฝึก การจัดสรรแหล่งฝึก (PC2/Random/Manual) อาจารย์นิเทศก์ แหล่งฝึก การประเมินผล เกรด และใบรับรอง รวมถึงเป็นช่องทางให้นิสิตกรอกข้อมูลส่วนขยายลง `chula_pps` เพื่อให้ `CU-PFIS` ดึงไปตรวจสอบแบบ Read-Only — ดูรายละเอียดที่ [`CU-PPEP/README.md`](CU-PPEP/README.md)
+- **`Chula-PPS/` (Legacy Web Application — อัปเดตส่วนขยายและ UI แล้ว 2026-12-01):** ระบบ Web Forms (VB.NET / .NET Framework 4.8) จัดการการลงทะเบียนนิสิต แหล่งฝึก การจัดสรรแหล่งฝึก (PC2/Random/Manual) อาจารย์นิเทศก์ การประเมินผล เกรด และใบรับรอง — ปัจจุบันพัฒนาโมดูลกรอกข้อมูลเพิ่มเติมสำหรับนิสิตใน `Chula-PPS` และสคริปต์ SQL (`CU-PPEP/sql/01–05`) เสร็จสมบูรณ์แล้ว ได้แก่:
+  - **รอบสมัครเข้าศึกษา (`AdmissionRound`):** `Student_Reg.aspx`, `Student_Bio.aspx` (`dbo.Students.AdmissionRound`)
+  - **ข้อมูลโครงการปริญญานิพนธ์:** `StudentSeniorProject.aspx` (`dbo.StudentSeniorProjects`, `dbo.StudentSeniorProjectCoAdvisors`)
+  - **ผลงานและรางวัลนิสิต:** `StudentAchievement.aspx`, `StudentAchievementModify.aspx` (`dbo.StudentAchievements`)
+  - **ข้อมูลการได้งานทำรอบแรก:** `StudentEmployment.aspx` (`dbo.StudentEmployment`)
+  - พร้อมปรับปรุงหน้าตา UI ให้ทันสมัยด้วยชุด Chula-PPEP Design System — ดูรายละเอียดที่ [`CU-PPEP/README.md`](CU-PPEP/README.md)
 
 ### 4.3 `CU-BCP` — ระบบหลักสูตรเภสัชกรประจำบ้าน
 - เว็บไซต์ประชาสัมพันธ์ (CMS), ฐานข้อมูลเภสัชกรประจำบ้าน/อาจารย์/แหล่งฝึก/คำร้อง และการจัดการเอกสารของหลักสูตร — ดูรายละเอียดขอบเขตเดิมที่ [`CU-BCP/README.md`](CU-BCP/README.md)

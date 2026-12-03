@@ -39,7 +39,14 @@ Living document for **CU-PFIS** (**ระบบสารสนเทศคณะ
   - Main navigation menus and core modules MUST be named simply **"อาจารย์"** (`Faculty`) and **"นิสิต"** (`Students`) — reflecting that each module manages comprehensive faculty/student information across multiple sections, not solely a CV.
   - Permission namespaces follow `faculty.*` and `students.*` (e.g., `faculty.view-all`, `faculty.edit-own`, `students.view`, `students.edit`).
 - **P01 — Non-destructive External Sync:** External imports from CUPPEP or Google Sheets must preserve provenance (`SourceSystem`, `SourceRecordId`, `ImportedAt`) and route conflicts with staff-edited records in `CU-PFIS` to `DataConflictQueue` rather than overwriting silently.
-- **O01 — CUPPEP Extension Screens & Live DB Wiring (In Progress):** Legacy `chula_pps` schema mapped (`Students`, `Major`, `View_Student_Bio`, `Persons`, `RPT_Student_PracticeHistory`), `SqlCuppepDataSource : ICuppepDataSource` wired directly into `CU-PFIS` via read-only connection string (`ConnectionStrings:CuppepSqlServer`), and `dbo.StudentAchievements` + WebForms pages (`StudentAchievement.aspx`, `StudentAchievementModify.aspx`) created in `Chula-PPS`. **Naming rule:** new tables in `chula_pps` use clean `PascalCase` domain names without any `PFIS_` prefix (e.g., `StudentAchievements`, `StudentProfileExt`, `StudentLicenseResults`, `StudentEmployment`). Remaining: add remaining student self-entry WebForms screens in `Chula-PPS` (license/employment) and extend `ICuppepDataSource` in Phase 3 for achievements/license/employment pulls.
+- **O01 — CUPPEP Student Self-Entry Modules Complete; Phase 3/4 `CU-PFIS` Sync Wiring Next (Updated 2026-12-01):** Legacy `chula_pps` schema mapped (`Students`, `Major`, `View_Student_Bio`, `Persons`, `RPT_Student_PracticeHistory`) and `SqlCuppepDataSource : ICuppepDataSource` wired into `CU-PFIS` via read-only connection string (`ConnectionStrings:CuppepSqlServer`). **CU-PPEP side completed:** all additional student self-entry WebForms screens, controllers, UI modernization, and SQL scripts (`CU-PPEP/sql/01–05`) are built in `Chula-PPS`:
+  - `dbo.Students.AdmissionRound` (`04_alter_students_add_admission_round.sql`) — `Student_Reg.aspx`, `Student_Bio.aspx`
+  - `dbo.StudentSeniorProjects` + `dbo.StudentSeniorProjectCoAdvisors` (`02`, `05`) — `StudentSeniorProject.aspx` (`StudentSeniorProjectController.vb`)
+  - `dbo.StudentAchievements` (`01_create_student_achievements.sql`) — `StudentAchievement.aspx`, `StudentAchievementModify.aspx` (`StudentAchievementController.vb`)
+  - `dbo.StudentEmployment` (`03_create_student_employment.sql`) — `StudentEmployment.aspx` (`StudentEmploymentController.vb`)
+  - **Naming rule:** new tables in `chula_pps` use clean `PascalCase` domain names without any `PFIS_` prefix.
+  - **Remaining on `CU-PPEP` side (deferred):** add self-entry license exam checklist screen (`CC1/CC2/IP1/IP2/PC1/PC2`, `dbo.StudentLicenseResults`) in `Chula-PPS` later.
+  - **Remaining on `CU-PFIS` side (next focus):** extend `SqlCuppepDataSource : ICuppepDataSource` in Phase 3/4 to pull `AdmissionRound`, achievements, 1st-round employment, and senior project data from these tables into `CU-PFIS` (and wire license exam sync once added in `Chula-PPS`).
 - **O02 — Dashboard KPIs & Report Templates (Open — `A14`):** To be finalized in the next stakeholder meeting (collect sample Word/PDF/Excel templates).
 - **O03 — Scopus Data Source Channel (Open — `A16`):** Confirm whether Chula institutional Scopus API credentials (API Key / InstToken) are available, or use ORCID / Scopus BibTeX-CSV import as interim/fallback.
 - **Architectural Baseline (adopted from team template):**
@@ -65,14 +72,15 @@ This system underlies faculty profiles, academic training budgets, graduate empl
 
 ## Phase 0 — Requirement Analysis & Project Setup
 
-**Status: nearly complete (2026-11-21 — `Q01–Q18` answered via `A01–A18`; awaiting `A14` templates/KPIs & `O01`/`O03` technical details).**
+**Status: nearly complete (2026-12-01 — `Q01–Q18` answered via `A01–A18` and `CU-PPEP` student self-entry modules completed; awaiting `A14` templates/KPIs & `O03` Scopus credentials).**
 
 - [x] Initial requirement analysis from `req071169.pdf` (12 pages) by PM, BA, and Tech Lead (consolidated into `.ai/roadmap.md`, `.ai/known-issues.md`, and `.ai/domain.md`).
 - [x] Adapt `.ai/` documentation (`architecture.md`, `domain.md`, `coding-rules.md`, `ai-agent-guide.md`, `prompt-templates.md`, `dev-workflow.md`, `roadmap.md`, `known-issues.md`) for **CU-PFIS (Chula Pharmacy Faculty Information System)**.
 - [x] Adapt `requirements/` structure (`README.md`, `_template.md`, bounded-context folders, and complete initial requirement specs across all 9 bounded contexts) and root `README.md`.
 - [x] Finalize official project name: **CU-PFIS** (**ระบบสารสนเทศคณะเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย** / **Chula Pharmacy Faculty Information System**).
 - [x] **Stakeholder Q&A (`Q01–Q18` → `A01–A18`):** recorded confirmed answers across `.ai/` and `requirements/` (2026-11-21).
-- [ ] **Next Stakeholder Meeting:** finalize Dashboard KPIs & Word/PDF/Excel report templates (`A14`), finalize CUPPEP extension screens/fields (`O01`), and confirm Scopus API credentials vs. import (`O03`).
+- [x] **CU-PPEP Student Self-Entry Extensions & UI Modernization (`O01` — 2026-12-01):** completed additional data-entry screens & SQL scripts (`CU-PPEP/sql/01–05`) in `Chula-PPS` (`AdmissionRound`, `StudentSeniorProjects` + `CoAdvisors`, `StudentAchievements`, `StudentEmployment`).
+- [ ] **Next Stakeholder Meeting:** finalize Dashboard KPIs & Word/PDF/Excel report templates (`A14`) and confirm Scopus API credentials vs. import (`O03`).
 
 ---
 
@@ -92,7 +100,9 @@ This system underlies faculty profiles, academic training budgets, graduate empl
 - [x] **PostgreSQL Verification (`cupharm` & `cupharm-test`):** Local PostgreSQL verified — `InitialPhase1Foundation` migration applied cleanly on `cupharm`, `TestingSetup` auto-resolves local credentials from `appsettings.Development.json`, and all **43/43 automated tests** (36 Domain Unit Tests + 7 PostgreSQL Functional Tests) pass!
 - [x] **Frontend → Live `CU-PFIS` API Wiring (`src/vuewebui`):** Replaced preview mock Pinia stores with live async HTTP calls via `src/api/httpClient.js` against `https://localhost:7001/api/*` (PDPA Consent gate, all 5 Reference Data endpoints, Faculty CRUD + Scopus CSV import, Students CRUD + 2-tier Admission Round, and live `X-Dev-*` role/department/own-CV switching). Verified `vite build` (0 errors) and live API smoke tests across Admin / Dept-Scoped Staff (`PP`) / Faculty (`PHARM-1001`) on PostgreSQL `cupharm`.
 - [x] **CU-PPEP Live Integration & Non-Destructive Sync (`D11 — Option 1B`, `P01`):** Implemented direct read-only **`SqlCuppepDataSource : ICuppepDataSource`** (`Microsoft.Data.SqlClient` + Dapper via `ConnectionStrings:CuppepSqlServer`), pulling students, **Academic Advisors** (`dbo.Persons` with automatic `FacultyMember` FK matching + fallback display name via migration `AddStudentAdvisorFallbackName`), and **Internship Rotations** (`dbo.View_StudentRegister` + `dbo.View_StudentRegister_InLocation` with TH/EN rotation names) into `ImportBatch` & `DataConflictQueueItem`, plus Vue 3 `/students/sync` dashboard. Verified **50/50 automated tests** (42 Domain Unit + 8 PostgreSQL Functional Tests) and live idempotent sync from `chula_pps` → PostgreSQL `cupharm`.
-- [ ] **Phase 1 Deferred Polish (Non-blocking for Phase 2):** Admin UI for ReferenceData CRUD, formal PDF export templates (pending stakeholder templates per `A14`), and bilingual profile update reminder email job.
+- [x] **Reference Data Master CRUD & CU-PPEP Master Push-Sync (`2026-12-01`):** Added `Prefix` (`คำนำหน้าชื่อ`) & `AdministrativePosition` (`ตำแหน่งทางบริหาร`) entities + EF migration `AddMasterReferenceDataAndCuppepSync` + full CQRS CRUD & REST APIs for all 7 master tables (`Prefixes`, `Departments`, `Majors`, `AcademicPositions`, `AdministrativePositions`, `AcademicYears`, `AdmissionRounds`) + `ICuppepReferenceSyncService` (`SqlCuppepReferenceSyncService`) performing best-effort auto-sync on save and manual bulk sync (`POST /api/integrations/cuppep/sync-reference-data`) to `chula_pps` (`dbo.Prefixs`, `dbo.Departments`, `dbo.Major`, `dbo.Positions`) + Vue 3 Admin UI (`/reference-data/list`, `/reference-data/[type]/create`, `/reference-data/[type]/edit/[id]`).
+- [x] **Authentication (JWT Login) & RBAC Admin Module (`Security` — `2026-12-02`):** Added `UserAccount` entity + EF migration `AddSecurityUserAccounts` + PBKDF2-SHA256 `IPasswordHasher` & RFC 7519 HS256 `IJwtTokenService` + `JwtTokenAuthenticationMiddleware` + seeded 32 permissions, role mappings (`Admin`/`Staff`/`Faculty`), and 3 accounts (`admin.pfis`, `staff.pharmcare`, `somchai.p`) + `/api/auth/{login,me,change-password}`, `/api/users`, `/api/roles` + Vue 3 standalone `/login` page, real JWT auth store & route guards, `/security/users/{list,create,edit/[id]}` and `/security/roles/list` permission matrix. Verified **81/81 automated backend tests** (62 Unit + 19 PostgreSQL Functional) and `vite build` (0 errors).
+- [ ] **Phase 1 Deferred Polish (Non-blocking for Phase 2):** Formal PDF export templates (pending stakeholder templates per `A14`), and bilingual profile update reminder email job.
 
 ---
 
@@ -148,7 +158,7 @@ This system underlies faculty profiles, academic training budgets, graduate empl
 | Code | Topic | Confirmed Answer (`A01–A18`) | Status |
 |---|---|---|---|
 | **Q01 / A01** | Release Phasing | Phase 1 must deliver **Frontend UX/UI structure** + usable **Faculty** and **Students** modules first; followed by **Training**, then remaining modules. | Confirmed |
-| **Q02 / A02** | CUPPEP Data Ownership | Students enter all their own data (CV, achievements, etc.) in **CUPPEP** (create new input screens in CUPPEP); CU-PFIS pulls to display/verify, avoiding data collisions. | Confirmed (tech channel `O01` open) |
+| **Q02 / A02** | CUPPEP Data Ownership | Students enter all their own data (CV, achievements, etc.) in **CUPPEP** (create new input screens in CUPPEP); CU-PFIS pulls to display/verify, avoiding data collisions. | Confirmed (`CU-PPEP` screens completed 2026-12-01; Phase 3/4 `CU-PFIS` sync wiring pending) |
 | **Q03 / A03** | Roles & Access | **Staff** permissions must be separated by **Department/Division**. **Students/Alumni** do not log into CU-PFIS yet (use CUPPEP only for now). | Confirmed (see `A10` alignment note) |
 | **Q04 / A04** | Training Input Channel | Confirmed **Option B** (faculty fill directly in CU-PFIS), **plus Excel import** for historical data migration. | Confirmed |
 | **Q05 / A05** | Training Budget Timing | Budget is **deducted after Dean signs/approves**, because before approval the training/reservation can still be cancelled. | Confirmed |
@@ -174,4 +184,4 @@ This system underlies faculty profiles, academic training budgets, graduate empl
 2. **Google Form / Google Sheet:** โครงสร้างคอลัมน์จริงของแบบประเมินผู้ใช้บัณฑิตและข้อมูลการอบรมเดิม (ใช้ข้อมูลที่ปกปิดข้อมูลส่วนบุคคลแล้ว)
 3. **Sample Datasets:** ตัวอย่างข้อมูลนิสิต ผลงานนิสิต ข้อมูลการได้งานทำรอบคณะ และไฟล์ชุด Final จากจุฬาฯ
 4. **Sample Senior Project PDFs:** ไฟล์ PDF โครงงานนิสิตจริงจากหลายปีการศึกษา และตัวอย่างเล่มรวม Abstract เพื่อตรวจสอบโครงสร้างหน้าที่ 3
-5. **CUPPEP Technical Context:** โครงสร้างฐานข้อมูลและตารางส่วนขยายของระบบ CUPPEP (`chula_pps`) รวมถึงรหัสบุคคลที่ใช้จับคู่ (`StudentCode`, `PersonnelCode`)
+5. ~~**CUPPEP Technical Context:** โครงสร้างฐานข้อมูลและตารางส่วนขยายของระบบ CUPPEP (`chula_pps`) รวมถึงรหัสบุคคลที่ใช้จับคู่ (`StudentCode`, `PersonnelCode`)~~ *(Mapped & implemented in `CU-PPEP/sql/01–05`, 2026-12-01)*

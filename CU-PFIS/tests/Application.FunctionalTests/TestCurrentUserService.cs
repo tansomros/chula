@@ -41,10 +41,28 @@ public sealed class TestCurrentUserService : ICurrentUserService
             PermissionConstants.TrainingRequests.Approve,
             PermissionConstants.TrainingRequests.ViewBankAccount,
             PermissionConstants.TrainingRequests.Export,
-            PermissionConstants.TrainingBudgetPolicies.Manage
+            PermissionConstants.TrainingBudgetPolicies.Manage,
+            PermissionConstants.Security.UsersManage,
+            PermissionConstants.Security.RolesManage
         };
         DepartmentExternalId = null;
         FacultyMemberExternalId = null;
+    }
+
+    public void RunAs(
+        string userId,
+        string loginName,
+        string roleName,
+        IReadOnlyCollection<string> permissions,
+        Guid? departmentExternalId = null,
+        Guid? facultyMemberExternalId = null)
+    {
+        UserId = userId;
+        LoginName = loginName;
+        Roles = new[] { roleName };
+        Permissions = permissions;
+        DepartmentExternalId = departmentExternalId;
+        FacultyMemberExternalId = facultyMemberExternalId;
     }
 
     public void RunAsDepartmentStaff(

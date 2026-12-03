@@ -678,6 +678,10 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_on");
 
+                    b.Property<int?>("CuppepRecordId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cuppep_record_id");
+
                     b.Property<string>("DeletedBy")
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)")
@@ -711,6 +715,10 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)")
                         .HasColumnName("last_modified_by");
+
+                    b.Property<DateTimeOffset?>("LastSyncedToCuppepAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_to_cuppep_at");
 
                     b.Property<string>("ShortTitleEn")
                         .IsRequired()
@@ -754,6 +762,9 @@ namespace Chula.Infrastructure.Data.Migrations
                     b.HasIndex("Code")
                         .IsUnique()
                         .HasDatabaseName("ix_academic_positions_code");
+
+                    b.HasIndex("CuppepRecordId")
+                        .HasDatabaseName("ix_academic_positions_cuppep_record_id");
 
                     b.HasIndex("ExternalId")
                         .IsUnique()
@@ -857,6 +868,102 @@ namespace Chula.Infrastructure.Data.Migrations
                         {
                             t.HasCheckConstraint("ck_academic_years_date_order", "end_date >= start_date");
                         });
+                });
+
+            modelBuilder.Entity("Chula.Domain.Entities.ReferenceData.AdministrativePosition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_on");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_on");
+
+                    b.Property<Guid>("ExternalId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("external_id");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_deleted");
+
+                    b.Property<DateTimeOffset?>("LastModified")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_modified");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("last_modified_by");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name_en");
+
+                    b.Property<string>("NameTh")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("name_th");
+
+                    b.Property<int>("SortOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_administrative_positions");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_administrative_positions_code");
+
+                    b.HasIndex("ExternalId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_administrative_positions_external_id");
+
+                    b.ToTable("administrative_positions", (string)null);
                 });
 
             modelBuilder.Entity("Chula.Domain.Entities.ReferenceData.AdmissionRound", b =>
@@ -990,6 +1097,10 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_on");
 
+                    b.Property<int?>("CuppepRecordId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cuppep_record_id");
+
                     b.Property<string>("DeletedBy")
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)")
@@ -1024,6 +1135,10 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasColumnType("character varying(150)")
                         .HasColumnName("last_modified_by");
 
+                    b.Property<DateTimeOffset?>("LastSyncedToCuppepAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_to_cuppep_at");
+
                     b.Property<string>("NameEn")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -1048,6 +1163,9 @@ namespace Chula.Infrastructure.Data.Migrations
                     b.HasIndex("Code")
                         .IsUnique()
                         .HasDatabaseName("ix_departments_code");
+
+                    b.HasIndex("CuppepRecordId")
+                        .HasDatabaseName("ix_departments_cuppep_record_id");
 
                     b.HasIndex("ExternalId")
                         .IsUnique()
@@ -1208,6 +1326,10 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_on");
 
+                    b.Property<int?>("CuppepRecordId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cuppep_record_id");
+
                     b.Property<string>("DeletedBy")
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)")
@@ -1242,6 +1364,10 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasColumnType("character varying(150)")
                         .HasColumnName("last_modified_by");
 
+                    b.Property<DateTimeOffset?>("LastSyncedToCuppepAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_to_cuppep_at");
+
                     b.Property<string>("NameEn")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -1267,11 +1393,139 @@ namespace Chula.Infrastructure.Data.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_majors_code");
 
+                    b.HasIndex("CuppepRecordId")
+                        .HasDatabaseName("ix_majors_cuppep_record_id");
+
                     b.HasIndex("ExternalId")
                         .IsUnique()
                         .HasDatabaseName("ix_majors_external_id");
 
                     b.ToTable("majors", (string)null);
+                });
+
+            modelBuilder.Entity("Chula.Domain.Entities.ReferenceData.Prefix", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_on");
+
+                    b.Property<int?>("CuppepRecordId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cuppep_record_id");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_on");
+
+                    b.Property<Guid>("ExternalId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("external_id");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_deleted");
+
+                    b.Property<bool>("IsPreceptor")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_preceptor");
+
+                    b.Property<bool>("IsStudent")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_student");
+
+                    b.Property<bool>("IsTeacher")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_teacher");
+
+                    b.Property<DateTimeOffset?>("LastModified")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_modified");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("last_modified_by");
+
+                    b.Property<DateTimeOffset?>("LastSyncedToCuppepAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_synced_to_cuppep_at");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name_en");
+
+                    b.Property<string>("NameTh")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("name_th");
+
+                    b.Property<int>("SortOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("sort_order");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_prefixes");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_prefixes_code");
+
+                    b.HasIndex("CuppepRecordId")
+                        .HasDatabaseName("ix_prefixes_cuppep_record_id");
+
+                    b.HasIndex("ExternalId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_prefixes_external_id");
+
+                    b.ToTable("prefixes", (string)null);
                 });
 
             modelBuilder.Entity("Chula.Domain.Entities.Security.PdpaConsent", b =>
@@ -1520,6 +1774,142 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasDatabaseName("ix_role_permissions_role_name_permission_id");
 
                     b.ToTable("role_permissions", (string)null);
+                });
+
+            modelBuilder.Entity("Chula.Domain.Entities.Security.UserAccount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_on");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTimeOffset?>("DeletedOn")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_on");
+
+                    b.Property<int?>("DepartmentId")
+                        .HasColumnType("integer")
+                        .HasColumnName("department_id");
+
+                    b.Property<string>("DisplayNameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("display_name_en");
+
+                    b.Property<string>("DisplayNameTh")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("display_name_th");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("email");
+
+                    b.Property<Guid>("ExternalId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("external_id");
+
+                    b.Property<int?>("FacultyMemberId")
+                        .HasColumnType("integer")
+                        .HasColumnName("faculty_member_id");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_deleted");
+
+                    b.Property<DateTimeOffset?>("LastLoginAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_login_at");
+
+                    b.Property<DateTimeOffset?>("LastModified")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_modified");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("last_modified_by");
+
+                    b.Property<string>("LoginName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("login_name");
+
+                    b.Property<bool>("MustChangePassword")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("must_change_password");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("password_hash");
+
+                    b.Property<string>("RoleName")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("role_name");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_user_accounts");
+
+                    b.HasIndex("DepartmentId")
+                        .HasDatabaseName("ix_user_accounts_department_id");
+
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasDatabaseName("ix_user_accounts_email");
+
+                    b.HasIndex("ExternalId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_user_accounts_external_id");
+
+                    b.HasIndex("FacultyMemberId")
+                        .HasDatabaseName("ix_user_accounts_faculty_member_id");
+
+                    b.HasIndex("LoginName")
+                        .IsUnique()
+                        .HasDatabaseName("ix_user_accounts_login_name");
+
+                    b.ToTable("user_accounts", (string)null);
                 });
 
             modelBuilder.Entity("Chula.Domain.Entities.Students.Student", b =>
@@ -2423,6 +2813,25 @@ namespace Chula.Infrastructure.Data.Migrations
                         .HasConstraintName("fk_role_permissions_permissions_permission_id");
 
                     b.Navigation("Permission");
+                });
+
+            modelBuilder.Entity("Chula.Domain.Entities.Security.UserAccount", b =>
+                {
+                    b.HasOne("Chula.Domain.Entities.ReferenceData.Department", "Department")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_user_accounts_departments_department_id");
+
+                    b.HasOne("Chula.Domain.Entities.Faculty.FacultyMember", "FacultyMember")
+                        .WithMany()
+                        .HasForeignKey("FacultyMemberId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_user_accounts_faculty_members_faculty_member_id");
+
+                    b.Navigation("Department");
+
+                    b.Navigation("FacultyMember");
                 });
 
             modelBuilder.Entity("Chula.Domain.Entities.Students.Student", b =>

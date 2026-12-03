@@ -17,7 +17,9 @@ public sealed record AcademicPositionDto(
     string ShortTitleTh,
     string ShortTitleEn,
     int SortOrder,
-    bool IsActive);
+    bool IsActive,
+    int? CuppepRecordId = null,
+    DateTimeOffset? LastSyncedToCuppepAt = null);
 
 public sealed class GetAcademicPositionsQueryHandler
     : IRequestHandler<GetAcademicPositionsQuery, IReadOnlyList<AcademicPositionDto>>
@@ -50,7 +52,9 @@ public sealed class GetAcademicPositionsQueryHandler
                 x.ShortTitleTh,
                 x.ShortTitleEn,
                 x.SortOrder,
-                x.IsActive))
+                x.IsActive,
+                x.CuppepRecordId,
+                x.LastSyncedToCuppepAt))
             .ToListAsync(cancellationToken);
     }
 }

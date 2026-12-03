@@ -1,5 +1,8 @@
+using Chula.Application.Common.Interfaces;
+using Chula.Application.Common.Security;
 using Chula.Domain.Entities.Faculty;
 using Chula.Domain.Entities.ReferenceData;
+using Chula.Domain.Entities.Security;
 using Chula.Domain.Entities.Students;
 using Chula.Domain.Entities.Training;
 using Chula.Domain.Enums.ReferenceData;
@@ -12,13 +15,16 @@ namespace Chula.Infrastructure.Data;
 public sealed class ChulaDbContextInitialiser
 {
     private readonly ChulaDbContext _context;
+    private readonly IPasswordHasher _passwordHasher;
     private readonly ILogger<ChulaDbContextInitialiser> _logger;
 
     public ChulaDbContextInitialiser(
         ChulaDbContext context,
+        IPasswordHasher passwordHasher,
         ILogger<ChulaDbContextInitialiser> logger)
     {
         _context = context;
+        _passwordHasher = passwordHasher;
         _logger = logger;
     }
 
@@ -40,6 +46,7 @@ public sealed class ChulaDbContextInitialiser
         await SeedReferenceDataAsync(cancellationToken);
         await SeedSampleFacultyAndStudentsAsync(cancellationToken);
         await SeedTrainingPoliciesAndSamplesAsync(cancellationToken);
+        await SeedSecurityPermissionsAndUsersAsync(cancellationToken);
     }
 
     private async Task SeedReferenceDataAsync(CancellationToken cancellationToken)
@@ -81,6 +88,30 @@ public sealed class ChulaDbContextInitialiser
                 new AcademicPosition("ASSOC", "รองศาสตราจารย์", "Associate Professor", "รศ.", "Assoc. Prof.", 2),
                 new AcademicPosition("ASST", "ผู้ช่วยศาสตราจารย์", "Assistant Professor", "ผศ.", "Asst. Prof.", 3),
                 new AcademicPosition("LECT", "อาจารย์", "Lecturer", "อ.", "Lect.", 4));
+        }
+
+        if (!await _context.Prefixes.AnyAsync(cancellationToken))
+        {
+            _context.Prefixes.AddRange(
+                new Prefix("MR", "นาย", "Mr.", isStudent: true, isTeacher: true, isPreceptor: true, sortOrder: 1),
+                new Prefix("MRS", "นาง", "Mrs.", isStudent: true, isTeacher: true, isPreceptor: true, sortOrder: 2),
+                new Prefix("MISS", "นางสาว", "Miss", isStudent: true, isTeacher: true, isPreceptor: true, sortOrder: 3),
+                new Prefix("DR", "ดร.", "Dr.", isStudent: false, isTeacher: true, isPreceptor: true, sortOrder: 4),
+                new Prefix("PHARM_M", "ภก.", "Pharm. (M)", isStudent: false, isTeacher: true, isPreceptor: true, sortOrder: 5),
+                new Prefix("PHARM_F", "ภญ.", "Pharm. (F)", isStudent: false, isTeacher: true, isPreceptor: true, sortOrder: 6),
+                new Prefix("DR_PHARM_M", "ดร.ภก.", "Dr. Pharm. (M)", isStudent: false, isTeacher: true, isPreceptor: true, sortOrder: 7),
+                new Prefix("DR_PHARM_F", "ดร.ภญ.", "Dr. Pharm. (F)", isStudent: false, isTeacher: true, isPreceptor: true, sortOrder: 8));
+        }
+
+        if (!await _context.AdministrativePositions.AnyAsync(cancellationToken))
+        {
+            _context.AdministrativePositions.AddRange(
+                new AdministrativePosition("DEAN", "คณบดี", "Dean", 1),
+                new AdministrativePosition("ASSOC_DEAN_ACAD", "รองคณบดีฝ่ายวิชาการ", "Associate Dean for Academic Affairs", 2),
+                new AdministrativePosition("ASSOC_DEAN_RES", "รองคณบดีฝ่ายวิจัยและนวัตกรรม", "Associate Dean for Research and Innovation", 3),
+                new AdministrativePosition("ASSOC_DEAN_ADMIN", "รองคณบดีฝ่ายบริหาร", "Associate Dean for Administration", 4),
+                new AdministrativePosition("ASST_DEAN", "ผู้ช่วยคณบดี", "Assistant Dean", 5),
+                new AdministrativePosition("HEAD_DEPT", "หัวหน้าภาควิชา", "Head of Department", 6));
         }
 
         await _context.SaveChangesAsync(cancellationToken);
@@ -334,7 +365,7 @@ public sealed class ChulaDbContextInitialiser
                     sessionTopicTh: "การบูรณาการ AI ในการเรียนการสอนเภสัชศาสตร์",
                     sessionTopicEn: "Integrating AI into Pharmacy Education",
                     organizerAndVenueEn: "Faculty of Pharmaceutical Sciences, Chulalongkorn University");
-                facSem1.RecordDirectlyAsApproved("admin.pfis", 0m, now.AddDays(-20));
+                facSem1.RecordDirectlyAsApproved("admin", 0m, now.AddDays(-20));
                 _context.TrainingRequests.Add(facSem1);
 
                 if (napawan is not null)
@@ -352,12 +383,159 @@ public sealed class ChulaDbContextInitialiser
                         sessionTopicTh: "การบูรณาการ AI ในการเรียนการสอนเภสัชศาสตร์",
                         sessionTopicEn: "Integrating AI into Pharmacy Education",
                         organizerAndVenueEn: "Faculty of Pharmaceutical Sciences, Chulalongkorn University");
-                    facSem2.RecordDirectlyAsApproved("admin.pfis", 0m, now.AddDays(-20));
+                    facSem2.RecordDirectlyAsApproved("admin", 0m, now.AddDays(-20));
                     _context.TrainingRequests.Add(facSem2);
                 }
 
                 await _context.SaveChangesAsync(cancellationToken);
             }
+        }
+    }
+
+    private async Task SeedSecurityPermissionsAndUsersAsync(CancellationToken cancellationToken)
+    {
+        var catalog = new (string Code, string Module, string NameTh, string NameEn)[]
+        {
+            (PermissionConstants.ReferenceData.View, "ReferenceData", "ดูข้อมูลหลักอ้างอิง", "View Reference Data"),
+            (PermissionConstants.ReferenceData.Manage, "ReferenceData", "จัดการข้อมูลหลักและซิงก์ CU-PPEP", "Manage Reference Data & Sync CU-PPEP"),
+
+            (PermissionConstants.Faculty.ViewOwn, "Faculty", "ดูข้อมูลอาจารย์ของตนเอง", "View Own Faculty Profile"),
+            (PermissionConstants.Faculty.EditOwn, "Faculty", "แก้ไขข้อมูลอาจารย์ของตนเอง", "Edit Own Faculty Profile"),
+            (PermissionConstants.Faculty.ExportOwn, "Faculty", "ส่งออก CV อาจารย์ของตนเอง", "Export Own Faculty CV"),
+            (PermissionConstants.Faculty.ViewAll, "Faculty", "ดูข้อมูลอาจารย์ทั้งหมด/ตามภาควิชา", "View All/Department Faculty"),
+            (PermissionConstants.Faculty.EditAll, "Faculty", "เพิ่ม/แก้ไขข้อมูลอาจารย์ทั้งหมด", "Create/Edit Faculty Profiles"),
+            (PermissionConstants.Faculty.ExportAll, "Faculty", "ส่งออกข้อมูลอาจารย์ทั้งหมด", "Export All Faculty CVs"),
+            (PermissionConstants.Faculty.NotifyUpdate, "Faculty", "ส่งแจ้งเตือนอาจารย์ให้อัปเดตข้อมูล", "Send Faculty Update Reminders"),
+
+            (PermissionConstants.Students.View, "Students", "ดูข้อมูลนิสิตและศิษย์เก่า", "View Students & Graduates"),
+            (PermissionConstants.Students.Edit, "Students", "แก้ไขและตรวจรับรองข้อมูลนิสิต", "Edit & Verify Student Records"),
+            (PermissionConstants.Students.Export, "Students", "ส่งออกข้อมูลนิสิต", "Export Student Records"),
+            (PermissionConstants.EmployerEvaluations.View, "Students", "ดูข้อมูลประเมินผู้ใช้บัณฑิต", "View Employer Evaluations"),
+
+            (PermissionConstants.TrainingRequests.ViewOwn, "Training", "ดูคำขออบรมของตนเอง", "View Own Training Requests"),
+            (PermissionConstants.TrainingRequests.CreateOwn, "Training", "ยื่นคำขออบรมของตนเอง", "Submit Own Training Requests"),
+            (PermissionConstants.TrainingRequests.UpdateOwn, "Training", "แก้ไขคำขออบรมของตนเอง", "Edit Own Training Requests"),
+            (PermissionConstants.TrainingRequests.ViewAll, "Training", "ดูคำขออบรมและงบประมาณทั้งหมด", "View All Training Requests & Budgets"),
+            (PermissionConstants.TrainingRequests.Verify, "Training", "ตรวจสอบคำขออบรม (เจ้าหน้าที่)", "Verify Training Requests"),
+            (PermissionConstants.TrainingRequests.Approve, "Training", "บันทึกการอนุมัติหลังคณบดีลงนาม", "Approve Training Requests (Dean Signed)"),
+            (PermissionConstants.TrainingRequests.ViewBankAccount, "Training", "ดูข้อมูลเลขบัญชีธนาคารสำหรับเบิกจ่าย (PDPA)", "View Reimbursement Bank Account (PDPA)"),
+            (PermissionConstants.TrainingRequests.Export, "Training", "ส่งออกรายงานการอบรมและงบประมาณ", "Export Training & Budget Reports"),
+            (PermissionConstants.TrainingBudgetPolicies.Manage, "Training", "ตั้งค่าวงเงินงบประมาณอบรมประจำปีงบประมาณ", "Manage Training Budget Policies"),
+
+            (PermissionConstants.SeniorProjects.ViewAll, "SeniorProjects", "ดูโครงงานนิสิตทั้งหมด", "View All Senior Projects"),
+            (PermissionConstants.SeniorProjects.Manage, "SeniorProjects", "จัดการโครงงานนิสิต", "Manage Senior Projects"),
+            (PermissionConstants.SeniorProjects.UploadPdf, "SeniorProjects", "อัปโหลดไฟล์ PDF เล่มโครงงาน", "Upload Senior Project PDF"),
+            (PermissionConstants.SeniorProjects.DownloadPdf, "SeniorProjects", "ดาวน์โหลดไฟล์ PDF เล่มโครงงาน", "Download Senior Project PDF"),
+            (PermissionConstants.SeniorProjects.Publish, "SeniorProjects", "กำหนดสถานะเผยแพร่โครงงาน", "Publish Senior Projects"),
+            (PermissionConstants.SeniorProjects.CompileAbstract, "SeniorProjects", "รวมเล่ม Abstract ประจำปี", "Compile Annual Abstract Book"),
+            (PermissionConstants.SeniorProjects.ViewAdvised, "SeniorProjects", "ดูโครงงานที่ตนเองเป็นที่ปรึกษา", "View Advised Senior Projects"),
+            (PermissionConstants.SeniorProjects.SubmitUtilization, "SeniorProjects", "บันทึกการนำไปใช้ประโยชน์ของโครงงาน", "Submit Project Utilization"),
+
+            (PermissionConstants.Security.UsersManage, "Security", "จัดการบัญชีผู้ใช้งาน", "Manage User Accounts"),
+            (PermissionConstants.Security.RolesManage, "Security", "จัดการบทบาทและสิทธิ์การใช้งาน", "Manage Roles & Permissions"),
+        };
+
+        var existingCodes = await _context.Permissions
+            .Select(x => x.Code)
+            .ToListAsync(cancellationToken);
+        var existingSet = new HashSet<string>(existingCodes, StringComparer.OrdinalIgnoreCase);
+
+        foreach (var item in catalog)
+        {
+            if (!existingSet.Contains(item.Code))
+            {
+                _context.Permissions.Add(new Permission(item.Code, item.Module, item.NameTh, item.NameEn));
+            }
+        }
+
+        await _context.SaveChangesAsync(cancellationToken);
+
+        var allPermissions = await _context.Permissions.ToListAsync(cancellationToken);
+        var permByCode = allPermissions.ToDictionary(x => x.Code, x => x.Id, StringComparer.OrdinalIgnoreCase);
+
+        if (!await _context.RolePermissions.AnyAsync(cancellationToken))
+        {
+            var adminCodes = catalog.Select(x => x.Code).ToArray();
+            var staffCodes = new[]
+            {
+                PermissionConstants.ReferenceData.View,
+                PermissionConstants.Faculty.ViewAll,
+                PermissionConstants.Faculty.EditAll,
+                PermissionConstants.Faculty.ExportAll,
+                PermissionConstants.Faculty.NotifyUpdate,
+                PermissionConstants.Students.View,
+                PermissionConstants.Students.Edit,
+                PermissionConstants.Students.Export,
+                PermissionConstants.EmployerEvaluations.View,
+                PermissionConstants.TrainingRequests.ViewAll,
+                PermissionConstants.TrainingRequests.Verify,
+                PermissionConstants.TrainingRequests.Approve,
+                PermissionConstants.TrainingRequests.ViewBankAccount,
+                PermissionConstants.TrainingRequests.Export,
+                PermissionConstants.SeniorProjects.ViewAll,
+                PermissionConstants.SeniorProjects.Manage,
+                PermissionConstants.SeniorProjects.UploadPdf,
+                PermissionConstants.SeniorProjects.DownloadPdf,
+                PermissionConstants.SeniorProjects.Publish,
+                PermissionConstants.SeniorProjects.CompileAbstract
+            };
+            var facultyCodes = new[]
+            {
+                PermissionConstants.ReferenceData.View,
+                PermissionConstants.Faculty.ViewOwn,
+                PermissionConstants.Faculty.EditOwn,
+                PermissionConstants.Faculty.ExportOwn,
+                PermissionConstants.TrainingRequests.ViewOwn,
+                PermissionConstants.TrainingRequests.CreateOwn,
+                PermissionConstants.TrainingRequests.UpdateOwn,
+                PermissionConstants.SeniorProjects.ViewAdvised,
+                PermissionConstants.SeniorProjects.SubmitUtilization
+            };
+
+            foreach (var code in adminCodes)
+                _context.RolePermissions.Add(new RolePermission(RoleConstants.Admin, permByCode[code]));
+
+            foreach (var code in staffCodes)
+                _context.RolePermissions.Add(new RolePermission(RoleConstants.Staff, permByCode[code]));
+
+            foreach (var code in facultyCodes)
+                _context.RolePermissions.Add(new RolePermission(RoleConstants.Faculty, permByCode[code]));
+
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+
+        if (!await _context.UserAccounts.AnyAsync(cancellationToken))
+        {
+            var deptPp = await _context.Departments.FirstOrDefaultAsync(x => x.Code == "PP", cancellationToken);
+            var somchai = await _context.FacultyMembers.FirstOrDefaultAsync(x => x.PersonnelCode == "PHARM-1001", cancellationToken);
+
+            _context.UserAccounts.AddRange(
+                new UserAccount(
+                    "admin",
+                    "admin@pharm.chula.ac.th",
+                    "ผู้ดูแลระบบ (Admin คณะ)",
+                    "System Administrator (Faculty)",
+                    _passwordHasher.HashPassword("Admin@1234"),
+                    RoleConstants.Admin),
+                new UserAccount(
+                    "staff.pharmcare",
+                    "staff.pp@pharm.chula.ac.th",
+                    "น.ส.ฐิติกานต์ ม่วงมะเริง (ฝ่ายวิชาการ)",
+                    "Ms. Thitikan Muangmaroeng (Dept. Staff — Pharmacy Practice)",
+                    _passwordHasher.HashPassword("Staff@1234"),
+                    RoleConstants.Staff,
+                    departmentId: deptPp?.Id),
+                new UserAccount(
+                    "somchai.p",
+                    "somchai.p@pharm.chula.ac.th",
+                    "รศ.ดร.ภก.สมชาย เภสัชศาสตร์",
+                    "Assoc. Prof. Dr. Somchai Phesatchasat",
+                    _passwordHasher.HashPassword("Faculty@1234"),
+                    RoleConstants.Faculty,
+                    departmentId: deptPp?.Id,
+                    facultyMemberId: somchai?.Id));
+
+            await _context.SaveChangesAsync(cancellationToken);
         }
     }
 }

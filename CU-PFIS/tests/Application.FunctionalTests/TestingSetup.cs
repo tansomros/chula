@@ -53,6 +53,8 @@ public sealed class TestingSetup
 
     internal static FakeCuppepDataSource CuppepDataSource { get; } = new();
 
+    internal static FakeCuppepReferenceSyncService CuppepReferenceSync { get; } = new();
+
     [OneTimeSetUp]
     public async Task OneTimeSetUpAsync()
     {
@@ -72,6 +74,7 @@ public sealed class TestingSetup
         services.AddInfrastructureServices(configuration);
         services.AddSingleton<ICurrentUserService>(CurrentUser);
         services.AddSingleton<ICuppepDataSource>(CuppepDataSource);
+        services.AddSingleton<ICuppepReferenceSyncService>(CuppepReferenceSync);
 
         var provider = services.BuildServiceProvider();
         ScopeFactory = provider.GetRequiredService<IServiceScopeFactory>();
@@ -111,11 +114,14 @@ public abstract class FunctionalTestBase
 
     protected FakeCuppepDataSource CuppepDataSource => TestingSetup.CuppepDataSource;
 
+    protected FakeCuppepReferenceSyncService CuppepReferenceSync => TestingSetup.CuppepReferenceSync;
+
     [SetUp]
     public void ResetUser()
     {
         CurrentUser.RunAsAdmin();
         CuppepDataSource.Reset();
+        CuppepReferenceSync.Reset();
     }
 
     protected static async Task<TResponse> SendAsync<TResponse>(IRequest<TResponse> request)

@@ -59,4 +59,10 @@ public static class PermissionConstants
         public const string ViewAdvised = "senior-projects.view-advised";
         public const string SubmitUtilization = "senior-projects.submit-utilization";
     }
+
+    public static class Security
+    {
+        public const string UsersManage = "security.users.manage";
+        public const string RolesManage = "security.roles.manage";
+    }
 }

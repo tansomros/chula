@@ -1,6 +1,10 @@
 import '@mdi/font/css/materialdesignicons.css'
+import '@fortawesome/fontawesome-free/css/all.css'
 import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
+import { aliases, mdi } from 'vuetify/iconsets/mdi'
+import { fa } from 'vuetify/iconsets/fa'
+import { ion } from './ionicons'
 
 const cuPfisLightTheme = {
   dark: false,
@@ -24,6 +28,15 @@ const cuPfisLightTheme = {
 }
 
 export default createVuetify({
+  icons: {
+    defaultSet: 'mdi',
+    aliases,
+    sets: {
+      mdi,
+      ion,
+      fa,
+    },
+  },
   theme: {
     defaultTheme: 'cuPfisLightTheme',
     themes: {

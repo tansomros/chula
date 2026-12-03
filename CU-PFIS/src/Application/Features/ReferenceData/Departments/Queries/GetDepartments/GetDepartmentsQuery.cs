@@ -13,7 +13,9 @@ public sealed record DepartmentDto(
     string Code,
     string NameTh,
     string NameEn,
-    bool IsActive);
+    bool IsActive,
+    int? CuppepRecordId = null,
+    DateTimeOffset? LastSyncedToCuppepAt = null);
 
 public sealed class GetDepartmentsQueryHandler : IRequestHandler<GetDepartmentsQuery, IReadOnlyList<DepartmentDto>>
 {
@@ -36,7 +38,14 @@ public sealed class GetDepartmentsQueryHandler : IRequestHandler<GetDepartmentsQ
 
         return await query
             .OrderBy(x => x.Code)
-            .Select(x => new DepartmentDto(x.ExternalId, x.Code, x.NameTh, x.NameEn, x.IsActive))
+            .Select(x => new DepartmentDto(
+                x.ExternalId,
+                x.Code,
+                x.NameTh,
+                x.NameEn,
+                x.IsActive,
+                x.CuppepRecordId,
+                x.LastSyncedToCuppepAt))
             .ToListAsync(cancellationToken);
     }
 }

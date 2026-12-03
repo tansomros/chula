@@ -34,7 +34,7 @@ The parent repository `D:\Projects\Chula` groups three Faculty of Pharmaceutical
                                               ▼ (ImportBatch → DataConflictQueue)
                                       [PostgreSQL: cupharm]
 ```
-- **Contract isolation:** Application and Domain layers never touch SQL Server directly; they depend only on `ICuppepDataSource`, implemented in Infrastructure by `SqlCuppepDataSource` (`Microsoft.Data.SqlClient` + Dapper).
+- **Contract isolation:** Application and Domain layers never touch SQL Server directly; they depend only on `ICuppepDataSource` (read-only student/advisor/internship pulls via `SqlCuppepDataSource`) and `ICuppepReferenceSyncService` (non-destructive master reference data upsert push via `SqlCuppepReferenceSyncService` for `Prefix` → `dbo.Prefixs`, `Department` → `dbo.Departments`, `Major` → `dbo.Major`, `AcademicPosition` → `dbo.Positions`), both using `Microsoft.Data.SqlClient` + Dapper.
 - **Single EF Core DbContext:** `ChulaDbContext` remains strictly PostgreSQL-only (no dual-DbContext migration friction).
 - **Non-destructive sync:** Incoming pulls never overwrite staff-verified student records; conflicts are routed to `DataConflictQueue` (`P01`).
 

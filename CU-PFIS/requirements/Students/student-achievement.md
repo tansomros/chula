@@ -7,7 +7,7 @@
 | ผู้เขียน | ทีมวิเคราะห์ระบบ (อ้างอิง `.doc/req071169.pdf` หน้า 5–6 และหน้า 11) |
 | วันที่เขียน | 2026-11-18 |
 | Roadmap Phase (ถ้ามี) | Phase 3 — Student Achievements, Employment Recheck, Employer Evaluation & License |
-| คำถามที่รอยืนยันจากลูกค้า (ถ้ามี) | ยืนยันแล้ว: `A02` (นิสิตกรอกที่ CUPPEP), `A08` (ไม่ต้องแนบไฟล์เกียรติบัตร ใช้รายการให้นิสิตเลือกยืนยันด้วยตนเอง) — รอสรุปช่องทางซิงก์เทคนิคกับ CUPPEP (`O01`) |
+| คำถามที่รอยืนยันจากลูกค้า (ถ้ามี) | ยืนยันแล้ว: `A02` (นิสิตกรอกที่ CUPPEP), `A08` (ไม่ต้องแนบไฟล์เกียรติบัตร ใช้รายการให้นิสิตเลือกยืนยันด้วยตนเอง), `D11 / Option 1B` (Read-Only Sync ผ่าน `SqlCuppepDataSource`) — **อัปเดต 2026-12-01:** ฝั่ง `CU-PPEP` พัฒนาเสร็จแล้ว (`StudentAchievement.aspx`, `StudentAchievementModify.aspx`, `dbo.StudentAchievements`) พร้อมเชื่อมซิงก์ใน `CU-PFIS` Phase 3 |
 
 ## 1. เป้าหมายและบริบท (Goal & Context)
 

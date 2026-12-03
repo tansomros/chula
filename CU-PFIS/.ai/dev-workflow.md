@@ -100,3 +100,36 @@ cd src/vuewebui && pnpm run lint && pnpm run build
 dotnet ef migrations add InitialCreate --project src/Infrastructure --startup-project src/API -o Data/Migrations
 dotnet ef database update --project src/Infrastructure --startup-project src/API
 ```
+
+---
+
+## ส่วนที่ 4 — ชุดไอคอนและฟอนต์ใน Frontend (`src/vuewebui`)
+
+โปรเจกต์ `vuewebui` (Vue 3 + Vuetify 3) ลงทะเบียนชุดไอคอนไว้ทั้งหมด **3 ชุด** ใน [`src/vuewebui/src/plugins/vuetify.js`](../src/vuewebui/src/plugins/vuetify.js) สามารถใช้ผสมกันได้ทุกหน้า (ทำงานแบบออฟไลน์ทั้งหมด ไม่พึ่ง CDN):
+
+| ชุดไอคอน | แพ็กเกจ | Prefix ใน Vuetify | ตัวอย่างการใช้งาน | แหล่งดูรูปไอคอน |
+| --- | --- | --- | --- | --- |
+| **Material Design Icons (ค่าเริ่มต้น)** | `@mdi/font` | `mdi-` (ไม่ต้องเติม prefix) | `mdi-account`, `mdi-school-outline` | ออนไลน์: https://pictogrammers.com/library/mdi/ <br> ออฟไลน์: `src/vuewebui/node_modules/@mdi/font/preview.html` |
+| **Ionicons (SVG)** | `ionicons` | `ion:` | `ion:school-outline`, `ion:medkit`, `ion:heart-sharp` | ออนไลน์: https://ionic.io/ionicons <br> ออฟไลน์: `src/vuewebui/node_modules/ionicons/dist/cheatsheet.html` |
+| **Font Awesome Classic (Free)** | `@fortawesome/fontawesome-free` | `fa:` | `fa:fa-solid fa-user-doctor`, `fa:fa-regular fa-heart`, `fa:fa-brands fa-google` | ออนไลน์: https://fontawesome.com/icons/packs/classic *(เลือกตัวกรอง Free: Solid, Regular, Brands)* |
+
+### ตัวอย่างการเรียกใช้ในไฟล์ `.vue`
+
+```html
+<!-- MDI (ค่าเริ่มต้น) -->
+<v-icon icon="mdi-school-outline" color="primary" />
+<v-btn prepend-icon="mdi-plus">เพิ่มข้อมูล</v-btn>
+
+<!-- Ionicons (ตั้งค่า custom icon set ไว้ใน src/plugins/ionicons.js และสไตล์ใน src/styles/main.css) -->
+<v-icon icon="ion:school-outline" color="primary" size="24" />
+<v-btn prepend-icon="ion:add-circle-outline">เพิ่มข้อมูล</v-btn>
+
+<!-- Font Awesome Classic (ใช้ได้ทั้งผ่าน Vuetify ด้วย fa: หรือแท็ก <i> ตรง ๆ) -->
+<v-icon icon="fa:fa-solid fa-user-doctor" color="primary" />
+<v-btn prepend-icon="fa:fa-regular fa-calendar-check">นัดหมาย</v-btn>
+<i class="fa-solid fa-capsules"></i>
+```
+
+### ฟอนต์ข้อความ (Webfonts) ที่ใช้อยู่
+- **เนื้อหาหลัก (`--cu-font-sans`):** `Sarabun` (Google Fonts ใน `src/vuewebui/index.html`)
+- **หัวข้อ (`h1`–`h6`, `.text-h1`–`.text-h6`, `--cu-font-heading`):** `CHULALONGKORN` (`src/vuewebui/src/assets/fonts/CHULALONGKORNReg.otf`, `CHULALONGKORNBold.otf` ประกาศใน `src/vuewebui/src/styles/main.css`)

@@ -1,179 +1,155 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { httpClient, setAuthHeaderProvider } from '@/api/httpClient'
+import { httpClient, setAuthHeaderProvider, setUnauthorizedHandler } from '@/api/httpClient'
 import { updateAbilityForPermissions } from '@/plugins/casl'
 
-const PERSONA_STORAGE_KEY = 'cu-pfis-demo-persona'
+const TOKEN_STORAGE_KEY = 'cu-pfis-access-token'
+const USER_STORAGE_KEY = 'cu-pfis-auth-user'
 
 export const PDPA_POLICY_VERSION = '2026.1'
 
-export const DEMO_PERSONAS = {
-  admin: {
-    id: 'admin',
-    userId: 'dev-admin',
-    loginName: 'admin.pfis',
-    displayNameTh: 'ผู้ดูแลระบบ (Admin คณะ)',
-    displayNameEn: 'System Administrator (Faculty)',
-    role: 'Admin',
-    departmentCode: null,
-    departmentNameTh: 'สำนักงานคณะ (ทุกภาควิชา)',
-    departmentNameEn: 'Faculty Office (All Departments)',
-    facultyPersonnelCode: null,
-    permissions: [
-      'reference-data.view',
-      'reference-data.manage',
-      'faculty.view-all',
-      'faculty.edit-all',
-      'faculty.export-all',
-      'faculty.notify-update',
-      'students.view',
-      'students.edit',
-      'students.export',
-      'employer-evaluations.view',
-      'training-requests.view-all',
-      'training-requests.verify',
-      'training-requests.approve',
-      'training-requests.view-bank-account',
-      'training-requests.export',
-      'training-budget-policies.manage',
-    ],
-  },
-  staffDept: {
-    id: 'staffDept',
-    userId: 'dev-staff-pp',
-    loginName: 'staff.pharmcare',
-    displayNameTh: 'น.ส.ฐิติกานต์ ม่วงมะเริง (ฝ่ายวิชาการ)',
-    displayNameEn: 'Ms. Supawadee Wichakarn (Dept. Staff — Pharmacy Practice)',
-    role: 'Staff',
-    departmentCode: 'PP',
-    departmentNameTh: 'ภาควิชาเภสัชกรรมปฏิบัติ',
-    departmentNameEn: 'Department of Pharmacy Practice',
-    facultyPersonnelCode: null,
-    permissions: [
-      'reference-data.view',
-      'faculty.view-all',
-      'faculty.edit-all',
-      'faculty.export-all',
-      'faculty.notify-update',
-      'students.view',
-      'students.edit',
-      'students.export',
-      'employer-evaluations.view',
-      'training-requests.view-all',
-      'training-requests.verify',
-      'training-requests.approve',
-      'training-requests.view-bank-account',
-      'training-requests.export',
-    ],
-  },
-  faculty: {
-    id: 'faculty',
-    userId: 'dev-faculty-somchai',
-    loginName: 'somchai.p',
-    displayNameTh: 'รศ.ดร.ภก.สมชาย เภสัชศาสตร์ (อาจารย์)',
-    displayNameEn: 'Assoc. Prof. Dr. Somchai Phesatchasat (Faculty)',
-    role: 'Faculty',
-    departmentCode: 'PP',
-    departmentNameTh: 'ภาควิชาเภสัชกรรมปฏิบัติ',
-    departmentNameEn: 'Department of Pharmacy Practice',
-    facultyPersonnelCode: 'PHARM-1001',
-    permissions: [
-      'reference-data.view',
-      'faculty.view-own',
-      'faculty.edit-own',
-      'faculty.export-own',
-      'training-requests.view-own',
-      'training-requests.create-own',
-      'training-requests.update-own',
-    ],
-  },
+function loadStoredUser() {
+  try {
+    const raw = localStorage.getItem(USER_STORAGE_KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
 }
 
 export const useAuthStore = defineStore('auth', () => {
-  const personaKey = ref(localStorage.getItem(PERSONA_STORAGE_KEY) || 'admin')
+  const accessToken = ref(localStorage.getItem(TOKEN_STORAGE_KEY) || '')
+  const user = ref(loadStoredUser())
+  const initialized = ref(false)
   const pdpaStatus = ref({ hasAccepted: false, policyVersion: PDPA_POLICY_VERSION, acceptedAt: null })
   const pdpaLoaded = ref(false)
-  const resolvedDepartmentExternalId = ref(null)
-  const resolvedFacultyExternalId = ref(null)
   const apiError = ref(null)
 
-  const currentUser = computed(() => DEMO_PERSONAS[personaKey.value] || DEMO_PERSONAS.admin)
+  const isAuthenticated = computed(() => Boolean(accessToken.value && user.value))
+
+  const currentUser = computed(() => {
+    const u = user.value
+    if (!u) {
+      return {
+        externalId: null,
+        loginName: '',
+        email: '',
+        displayNameTh: '',
+        displayNameEn: '',
+        role: '',
+        departmentCode: null,
+        departmentNameTh: '',
+        departmentNameEn: '',
+        facultyPersonnelCode: null,
+        permissions: [],
+      }
+    }
+
+    return {
+      ...u,
+      role: u.roleName,
+      departmentNameTh: u.departmentNameTh || 'สำนักงานคณะ (ทุกภาควิชา)',
+      departmentNameEn: u.departmentNameEn || 'Faculty Office (All Departments)',
+      permissions: u.permissions || [],
+    }
+  })
+
+  const personaKey = computed(() => user.value?.loginName || 'anonymous')
   const hasAcceptedPdpa = computed(() => Boolean(pdpaStatus.value?.hasAccepted))
   const pdpaRecord = computed(() => (hasAcceptedPdpa.value ? pdpaStatus.value : null))
+  const resolvedDepartmentExternalId = computed(() => user.value?.departmentExternalId || null)
+  const resolvedFacultyExternalId = computed(() => user.value?.facultyMemberExternalId || null)
 
-  const isAdmin = computed(() => currentUser.value.role === 'Admin')
-  const isStaff = computed(() => currentUser.value.role === 'Staff')
-  const isFaculty = computed(() => currentUser.value.role === 'Faculty')
+  const isAdmin = computed(() => user.value?.roleName === 'Admin')
+  const isStaff = computed(() => user.value?.roleName === 'Staff')
+  const isFaculty = computed(() => user.value?.roleName === 'Faculty')
 
-  // Wire live Dev Auth headers into httpClient (maps to DevelopmentHeaderAuthMiddleware in CU-PFIS API)
   setAuthHeaderProvider(() => {
-    const user = currentUser.value
-    const headers = {
-      'X-Dev-Role': user.role,
-      'X-Dev-User-Id': user.userId,
-      'X-Dev-Login': user.loginName,
-    }
-    if (user.role === 'Staff' && resolvedDepartmentExternalId.value) {
-      headers['X-Dev-Department-Id'] = resolvedDepartmentExternalId.value
-    }
-    if (user.role === 'Faculty' && resolvedFacultyExternalId.value) {
-      headers['X-Dev-Faculty-Id'] = resolvedFacultyExternalId.value
-    }
-    return headers
+    if (!accessToken.value) return {}
+    return { Authorization: `Bearer ${accessToken.value}` }
   })
 
   function syncAbility() {
-    updateAbilityForPermissions(currentUser.value.permissions)
+    updateAbilityForPermissions(user.value?.permissions || [])
   }
 
-  // Resolve real seeded UUIDv7s for Staff dept & Faculty own-CV from the live PostgreSQL backend
-  async function resolveLiveScopeIds() {
-    const user = currentUser.value
-    resolvedDepartmentExternalId.value = null
-    resolvedFacultyExternalId.value = null
+  function clearSession() {
+    accessToken.value = ''
+    user.value = null
+    pdpaStatus.value = { hasAccepted: false, policyVersion: PDPA_POLICY_VERSION, acceptedAt: null }
+    pdpaLoaded.value = false
+    apiError.value = null
+    localStorage.removeItem(TOKEN_STORAGE_KEY)
+    localStorage.removeItem(USER_STORAGE_KEY)
+    syncAbility()
+  }
 
-    if (user.role === 'Admin') return
+  setUnauthorizedHandler(() => {
+    clearSession()
+  })
+
+  async function login(loginNameOrEmail, password) {
+    apiError.value = null
+    const session = await httpClient.login(loginNameOrEmail, password, PDPA_POLICY_VERSION)
+    accessToken.value = session.accessToken
+    user.value = session.user
+    localStorage.setItem(TOKEN_STORAGE_KEY, session.accessToken)
+    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(session.user))
+    pdpaStatus.value = {
+      hasAccepted: Boolean(session.hasAcceptedPdpa),
+      policyVersion: PDPA_POLICY_VERSION,
+      acceptedAt: session.pdpaAcceptedAt || null,
+    }
+    pdpaLoaded.value = true
+    initialized.value = true
+    syncAbility()
+    return session
+  }
+
+  async function hydrateSession() {
+    if (!accessToken.value) {
+      clearSession()
+      initialized.value = true
+      return false
+    }
 
     try {
-      // Temporarily read reference/faculty lookup as Admin to map demo code -> real DB ExternalId
-      const adminHeaders = {
-        'X-Dev-Role': 'Admin',
-        'X-Dev-User-Id': 'dev-admin',
-        'X-Dev-Login': 'admin.pfis',
+      apiError.value = null
+      const session = await httpClient.getCurrentUser(PDPA_POLICY_VERSION)
+      user.value = session.user
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(session.user))
+      pdpaStatus.value = {
+        hasAccepted: Boolean(session.hasAcceptedPdpa),
+        policyVersion: PDPA_POLICY_VERSION,
+        acceptedAt: session.pdpaAcceptedAt || null,
       }
-
-      if (user.departmentCode) {
-        const res = await fetch('/api/departments?activeOnly=true', { headers: adminHeaders })
-        if (res.ok) {
-          const depts = await res.json()
-          const matched = depts.find((d) => d.code === user.departmentCode)
-          if (matched) resolvedDepartmentExternalId.value = matched.externalId
-        }
+      pdpaLoaded.value = true
+      initialized.value = true
+      syncAbility()
+      return true
+    } catch (err) {
+      if (err.status === 401 || err.status === 403) {
+        clearSession()
+      } else {
+        apiError.value = err.message
       }
-
-      if (user.facultyPersonnelCode) {
-        const res = await fetch(`/api/faculty-members?search=${encodeURIComponent(user.facultyPersonnelCode)}`, {
-          headers: adminHeaders,
-        })
-        if (res.ok) {
-          const list = await res.json()
-          const matched = list.find((f) => f.personnelCode === user.facultyPersonnelCode)
-          if (matched) resolvedFacultyExternalId.value = matched.externalId
-        }
-      }
-    } catch {
-      // Handled by main API error banner
+      initialized.value = true
+      return false
     }
   }
 
   async function fetchPdpaStatus() {
+    if (!accessToken.value) {
+      pdpaStatus.value = { hasAccepted: false, policyVersion: PDPA_POLICY_VERSION, acceptedAt: null }
+      pdpaLoaded.value = true
+      return
+    }
     try {
       apiError.value = null
       const status = await httpClient.getMyPdpaConsent(PDPA_POLICY_VERSION)
       pdpaStatus.value = status
     } catch (err) {
       apiError.value = err.message
-      pdpaStatus.value = { hasAccepted: false, policyVersion: PDPA_POLICY_VERSION, acceptedAt: null }
     } finally {
       pdpaLoaded.value = true
     }
@@ -187,21 +163,28 @@ export const useAuthStore = defineStore('auth', () => {
     return status
   }
 
-  async function setPersona(key) {
-    if (!DEMO_PERSONAS[key]) return
-    personaKey.value = key
-    localStorage.setItem(PERSONA_STORAGE_KEY, key)
-    syncAbility()
-    await resolveLiveScopeIds()
-    await fetchPdpaStatus()
+  async function changePassword(currentPassword, newPassword) {
+    await httpClient.changePassword(currentPassword, newPassword)
+    if (user.value) {
+      user.value = { ...user.value, mustChangePassword: false }
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user.value))
+    }
+  }
+
+  function logout() {
+    clearSession()
+    initialized.value = true
   }
 
   function resetPdpaLocalPreview() {
-    // Allows previewing the PDPA screen again in UI (actual DB consents are append-only!)
     pdpaStatus.value = { hasAccepted: false, policyVersion: PDPA_POLICY_VERSION, acceptedAt: null }
   }
 
   return {
+    accessToken,
+    user,
+    initialized,
+    isAuthenticated,
     personaKey,
     currentUser,
     pdpaRecord,
@@ -214,10 +197,12 @@ export const useAuthStore = defineStore('auth', () => {
     isStaff,
     isFaculty,
     syncAbility,
-    resolveLiveScopeIds,
+    login,
+    hydrateSession,
     fetchPdpaStatus,
     acceptPdpa,
-    setPersona,
+    changePassword,
+    logout,
     resetPdpaLocalPreview,
   }
 })

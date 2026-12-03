@@ -23,11 +23,21 @@ public sealed class Department : SoftDeletableEntityBase, IHasActiveFlag
 
     public bool IsActive { get; private set; } = true;
 
+    public int? CuppepRecordId { get; private set; }
+
+    public DateTimeOffset? LastSyncedToCuppepAt { get; private set; }
+
     public void Update(string code, string nameTh, string nameEn)
     {
         Code = Guard.Against.NullOrWhiteSpace(code, nameof(code)).Trim().ToUpperInvariant();
         NameTh = Guard.Against.NullOrWhiteSpace(nameTh, nameof(nameTh)).Trim();
         NameEn = Guard.Against.NullOrWhiteSpace(nameEn, nameof(nameEn)).Trim();
+    }
+
+    public void MarkSyncedToCuppep(int cuppepRecordId, DateTimeOffset syncedAt)
+    {
+        CuppepRecordId = Guard.Against.NegativeOrZero(cuppepRecordId, nameof(cuppepRecordId));
+        LastSyncedToCuppepAt = syncedAt;
     }
 
     public void Activate()

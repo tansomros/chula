@@ -60,20 +60,31 @@ graph TD
 ## Project Structure
 
 ```
-Chula-PPS/
-├── Controllers/              # Data Access Layer (29 files)
-│   ├── ApplicationBaseClass.vb   # Base DB connection class
-│   ├── modGlobals.vb             # Global utility module (1132 lines)
-│   ├── UserController.vb         # User CRUD + authentication
-│   ├── StudentController.vb      # Student management
-│   ├── LocationController.vb     # Practice location management
-│   ├── AssessmentController.vb   # Assessment engine (largest controller!)
-│   ├── CourseController.vb       # Course management
-│   ├── CryptographyEngine.vb     # Password encryption
-│   ├── SupervisorController.vb   # Supervisor management
-│   ├── PC2Controller.vb          # "Phase Choice 2" selection system
-│   ├── ... (15+ more controllers)
-│   └── ReportServerCredentials.vb
+CU-PPEP/
+├── sql/                          # Extension SQL scripts on chula_pps (01–05)
+│   ├── 01_create_student_achievements.sql
+│   ├── 02_create_student_senior_projects.sql
+│   ├── 03_create_student_employment.sql
+│   ├── 04_alter_students_add_admission_round.sql
+│   └── 05_create_student_senior_project_coadvisors.sql
+│
+└── Chula-PPS/
+    ├── Controllers/              # Data Access Layer (32 files)
+    │   ├── ApplicationBaseClass.vb   # Base DB connection class
+    │   ├── modGlobals.vb             # Global utility module (1132 lines)
+    │   ├── UserController.vb         # User CRUD + authentication
+    │   ├── StudentController.vb      # Student management
+    │   ├── StudentAchievementController.vb   # Student achievements CRUD
+    │   ├── StudentSeniorProjectController.vb # Senior project & co-advisors CRUD
+    │   ├── StudentEmploymentController.vb    # Graduate employment (1st round) CRUD
+    │   ├── LocationController.vb     # Practice location management
+    │   ├── AssessmentController.vb   # Assessment engine (largest controller!)
+    │   ├── CourseController.vb       # Course management
+    │   ├── CryptographyEngine.vb     # Password encryption
+    │   ├── SupervisorController.vb   # Supervisor management
+    │   ├── PC2Controller.vb          # "Phase Choice 2" selection system
+    │   ├── ... (18+ more controllers)
+    │   └── ReportServerCredentials.vb
 │
 ├── Models/                   # Data models (DTOs)
 │   ├── PersonInfo.vb
@@ -137,13 +148,15 @@ Chula-PPS/
 | Pages | Purpose |
 |---|---|
 | `Student.aspx`, `StudentData.aspx` | Student list & data management |
-| `Student_Reg.aspx`, `Student_Bio.aspx` | Student registration & biography |
+| `Student_Reg.aspx`, `Student_Bio.aspx` | Student registration & biography (includes 2-tier `AdmissionRound` saved in `dbo.Students.AdmissionRound`) |
 | `StudentRegister.aspx`, `StudentNoRegister.aspx` | Registration status tracking |
 | `StudentLocation.aspx`, `StudentLocation_Manage.aspx` | Student-location assignments |
 | `StudentPrintBio.aspx`, `StudentPrintCert.aspx` | Print bios & certificates |
 | `StudentCert.aspx` | Certificate management |
 | `StudentAsmStatus.aspx` | Assessment status overview |
+| `StudentSeniorProject.aspx` | Student senior project title (TH/EN), main advisor & 1:N co-advisors (`dbo.StudentSeniorProjects`, `dbo.StudentSeniorProjectCoAdvisors`) |
 | `StudentAchievement.aspx`, `StudentAchievementModify.aspx` | Student achievements & awards list and self-entry (`dbo.StudentAchievements`) |
+| `StudentEmployment.aspx` | 1st-round graduate employment self-entry (`dbo.StudentEmployment`) |
 | `COVIDScreening.aspx`, `COVIDList.aspx` | COVID-19 screening (pandemic feature) |
 
 ### 3. 🏥 Practice Location Management
@@ -429,7 +442,7 @@ If only some pages look wrong, check which master page they use and that its `<l
 
 ## Notable Characteristics
 
-1. **Massive codebase** — 130+ ASPX pages, 29 controllers, 533+ files
+1. **Massive codebase** — 130+ ASPX pages, 32 controllers, 533+ files (modernized with Chula-PPEP UI design system stylesheets `css/ppep-*.css` & `css/student-achievement.css`)
 2. **Thai-centric** — Buddhist Era date handling (พ.ศ.), Thai month names, Thai number conversion
 3. **Email notifications** — SMTP via Gmail for alerts to preceptors
 4. **Multi-language support** — Thai (`ucMenu.ascx`) and English (`ucMenuEn.ascx`) menus, toggled by `LANG` cookie
